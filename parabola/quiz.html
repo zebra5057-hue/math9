@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 7h20l-8 18H2z' fill='%23FFC94D' stroke='%2314284B' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן תרגול: פרבולה</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<style>
+:root{
+  --paper:#F6F8F5;
+  --white:#FFFFFF;
+  --ink:#14284B;
+  --ink-2:#52606D;
+  --line:#C9D6E5;
+  --line-2:#AEBBB0;
+  --land:#2B8A3E;  --land-bg:#D3F2DA;
+  --sea:#1971C2;   --sea-bg:#D6EAFB;  --sea-tint:#EDF5FD;
+  --up:#E8590C;    --up-bg:#FFE3CC;
+  --down:#7048E8;  --down-bg:#E7DEFF;
+  --sun:#FAB005;
+  --err:#E03131;   --err-bg:#FFE3E3;
+  --display:'Secular One','Arial Hebrew',Arial,sans-serif;
+  --text:'IBM Plex Sans Hebrew','Segoe UI',Arial,sans-serif;
+  --gutter:120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:20px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0}
+p{margin:0 0 .85em}
+b,strong{font-weight:600}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* math */
+.k{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.k .katex{font-size:1.14em}
+.or{margin:0 .4em;font-weight:600}
+
+/* meaning colours, used for words that carry the colour code */
+.w{font-weight:600;white-space:nowrap}
+.w-pos{color:var(--land)}.w-neg{color:var(--sea)}.w-up{color:var(--up)}.w-down{color:var(--down)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(246,248,245,.94);backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
+.bar-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px 28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:1.2rem;white-space:nowrap}
+.stations{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.stations::-webkit-scrollbar{display:none}
+.stations a{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:600;white-space:nowrap}
+.stations a:hover{background:#E1EAF4}
+.stations a span{font-family:var(--display);font-size:.95rem;color:var(--ink-2)}
+
+/* trail blaze marker: white / colour / white, like painted trail marks */
+.blaze{display:inline-grid;grid-template-rows:1fr 1.25fr 1fr;width:58px;height:58px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--white);flex:none}
+.blaze i{display:block}
+.blaze i:nth-child(2){background:var(--ink);color:#fff;font-style:normal;font-family:var(--display);font-size:1.25rem;line-height:1;display:grid;place-items:center}
+.logo .blaze{width:30px;height:30px;border-width:1.5px;border-radius:6px}
+.logo .blaze i:nth-child(2){background:var(--up)}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+/* hero */
+.hero{padding:36px 0 40px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 48px;margin-bottom:24px}
+.hero h1{font-size:clamp(3rem,7.2vw,6.4rem);letter-spacing:-.01em}
+.hero .sub{font-size:1.35rem;max-width:21em;margin:0 0 .5em}
+.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:1.05rem}
+.keys li{display:flex;gap:12px;align-items:baseline}
+.keys li::before{content:"";width:26px;height:10px;border-radius:3px;background:var(--c);flex:none;transform:translateY(-1px)}
+.scene{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.scene-btn{position:absolute;inset-inline-end:16px;top:14px}
+.hero-cta{display:flex;gap:16px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.hero-cta p{margin:0;color:var(--ink-2)}
+
+/* stations along the trail */
+.trail{position:relative;padding-inline-start:var(--gutter)}
+.trail::before{content:"";position:absolute;top:0;bottom:60px;inset-inline-start:36px;border-inline-start:4px dotted var(--line-2)}
+.station{position:relative;padding:72px 0 64px}
+.station>.blaze{position:absolute;inset-inline-start:calc(8px - var(--gutter));top:70px}
+.station h2{font-size:clamp(2.2rem,4.4vw,3.5rem);margin-bottom:12px}
+.lead{font-size:1.25rem;max-width:38em;color:var(--ink-2)}
+
+.duo{display:grid;grid-template-columns:minmax(300px,.8fr) 1.35fr;gap:48px;align-items:start;margin-top:30px}
+.duo .text p{font-size:1.1rem;max-width:32em}
+.note{border-inline-start:4px solid var(--c,var(--ink));padding:2px 18px 2px 0;padding-inline-start:18px;padding-inline-end:0;margin:22px 0;max-width:32em;font-size:1.05rem}
+.note h3{font-family:var(--text);font-weight:600;font-size:1.05rem;margin-bottom:2px}
+.note p{margin:0;font-size:1.05rem!important}
+
+/* graph insets */
+.inset{background:var(--white);border:2px solid var(--ink);border-radius:16px;overflow:hidden}
+.plot{display:block;width:100%;height:auto;direction:ltr}
+.readout{display:grid;grid-template-columns:auto 7.5em 1fr;align-items:center;gap:10px 22px;padding:14px 20px;border-bottom:1.5px solid var(--line);font-size:1.2rem}
+.readout>.chip{grid-column:1/-1;justify-self:start;width:16em;justify-content:center}
+#mono-x{grid-column:2 / -1}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:1.05rem;padding:3px 14px;border-radius:999px;background:var(--c-bg,#EEF1EE);color:var(--c,var(--ink-2))}
+.chip.pos{--c:var(--land);--c-bg:var(--land-bg)}
+.chip.neg{--c:var(--sea);--c-bg:var(--sea-bg)}
+.chip.up{--c:var(--up);--c-bg:var(--up-bg)}
+.chip.down{--c:var(--down);--c-bg:var(--down-bg)}
+.controls-row{display:flex;align-items:center;gap:16px;padding:12px 20px 16px;border-top:1.5px solid var(--line)}
+.controls-row label{font-weight:600;white-space:nowrap}
+input[type=range]{flex:1;min-width:0;height:34px;accent-color:var(--ink);direction:ltr;cursor:pointer}
+.answers{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:1.2rem}
+.answers li{display:flex;gap:14px;align-items:baseline;padding:6px 2px;border-bottom:1.5px solid var(--line)}
+.answers li .w{min-width:4.2em}
+
+/* svg */
+.gridline{stroke:#E3EBF4;stroke-width:1}
+.axis{stroke:var(--ink);stroke-width:2}
+.tick{font:15px KaTeX_Main,'Times New Roman',serif;fill:var(--ink-2)}
+.axname{font:italic 21px KaTeX_Math,'Times New Roman',serif;fill:var(--ink)}
+.sealbl{font:600 14px var(--text);fill:var(--sea)}
+.curve{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.c-ink{stroke:var(--ink)}.c-pos{stroke:var(--land)}.c-neg{stroke:var(--sea)}
+.f-pos{fill:var(--land-bg);opacity:.7}.f-neg{fill:var(--sea-bg);opacity:.85}
+.band{stroke-width:11;opacity:.95}
+.b-pos{stroke:var(--land)}.b-neg{stroke:var(--sea)}.b-up{stroke:var(--up)}.b-down{stroke:var(--down)}
+.ptlabel{font:600 16px var(--text);fill:var(--ink)}
+.strip-sym{font:600 22px var(--text);text-anchor:middle;dominant-baseline:central}
+.strip-lbl{font:600 15px var(--text);text-anchor:middle;dominant-baseline:central}
+.dash{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 5;opacity:.5}
+.hiker{fill:var(--ink);stroke:var(--ink)}
+
+/* buttons */
+.btn{cursor:pointer;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:.42em 1.2em;font-weight:600;font-size:1rem;line-height:1.4;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:#E1EAF4}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#2E3F4F}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* lab */
+.lab{display:grid;grid-template-columns:380px 1fr;gap:32px;margin-top:30px;align-items:start}
+.lab-side{display:grid;gap:22px}
+.formula{font-size:1.45rem;text-align:center;padding:16px 8px;background:var(--white);border:1.5px solid var(--line);border-radius:14px;min-height:76px;display:grid;place-items:center}
+.params{display:grid;gap:10px}
+.param{display:grid;grid-template-columns:40px 1fr 64px;gap:12px;align-items:center}
+.param label{text-align:center;font-size:1.3rem}
+.param output{text-align:center;background:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:1px 0;font-size:1.1rem}
+.fx-read{font-weight:600}
+.lab-help{margin:0;font-size:1.05rem}
+.msg{min-height:1.5em;color:var(--err);font-size:.95rem;font-weight:600}
+.card h3{font-size:1.45rem;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.switch{display:flex;gap:8px;align-items:center;font-family:var(--text);font-size:.9rem;font-weight:600;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--ink);cursor:pointer}
+.idrow{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1.5px solid var(--line);font-size:1.05rem}
+.idrow .lbl{font-weight:600}
+.reveal{cursor:pointer;background:transparent;border:1.5px dashed var(--line-2);border-radius:8px;padding:1px 12px;font-size:.9rem;color:var(--ink-2)}
+.reveal:hover{border-style:solid;border-color:var(--ink);color:var(--ink)}
+
+/* recipe */
+.examples{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 8px}
+.examples .btn{font-weight:400;padding:.3em 1em}
+.recipe{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px;align-items:start}
+.steps{list-style:none;margin:0 0 20px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 0 16px;padding-inline-start:58px;border-bottom:1.5px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:1.15rem}
+.steps li h3{font-family:var(--text);font-weight:600;font-size:1.15rem;margin-bottom:4px}
+.steps li .body{font-size:1.1rem}
+.steps li.locked{color:var(--ink-2)}
+.steps li.locked::before{border-color:var(--line-2);color:var(--line-2)}
+.steps li.locked .body{display:none}
+.steps li.now::before{background:var(--ink);color:#fff}
+.sketch-empty{aspect-ratio:1/1;display:grid;place-items:center;color:var(--ink-2);font-size:1.1rem;text-align:center;padding:24px}
+
+/* special cases */
+.cases{display:grid;grid-template-columns:150px repeat(3,1fr);gap:18px;margin-top:30px}
+.cases .colh{font-family:var(--display);font-size:1.3rem;text-align:center;align-self:end}
+.cases .rowh{display:flex;flex-direction:column;justify-content:center;gap:4px;font-family:var(--display);font-size:1.25rem}
+.case{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:8px 14px 12px}
+.case .fx{text-align:center;margin:4px 0 6px;font-size:1.05rem}
+.case .l{display:flex;justify-content:space-between;gap:8px;border-top:1.5px solid var(--line);padding-top:5px;margin-top:5px;font-size:1rem}
+
+/* practice */
+.practice{display:grid;grid-template-columns:1fr 300px;gap:32px;margin-top:30px;align-items:start}
+.qbox{padding:26px 30px 28px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qnum{font-family:var(--display);font-size:1.3rem}
+.qfx{text-align:center;font-size:clamp(1.6rem,3.4vw,2.3rem);margin:22px 0 6px}
+.qtext{text-align:center;font-size:1.4rem;font-weight:600;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{cursor:pointer;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:14px 14px;min-height:74px;font-size:1.2rem;display:flex;align-items:center;justify-content:center;gap:14px;position:relative}
+.opt:hover:not(:disabled){background:#EEF4FB}
+.opt .n{position:absolute;inset-inline-start:12px;top:8px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--land);background:var(--land-bg)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg)}
+.opt.dim{opacity:.4}
+.mark{font-weight:600;font-size:1.3rem}
+.fb{display:none;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin-top:24px;padding-top:20px;border-top:1.5px solid var(--line)}
+.fb.show{display:grid}
+.fb h3{font-size:1.7rem;margin-bottom:6px}
+.fb.ok h3{color:var(--land)}.fb.bad h3{color:var(--err)}
+.fb ul{margin:0;padding-inline-start:1.1em;font-size:1.08rem}
+.fb li{margin-bottom:3px}
+.fbplot{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.hint{display:none}
+.hint.show{display:block}
+.qfoot{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.score{padding:24px}
+.score h3{font-size:1.4rem;margin-bottom:10px}
+.big{font-family:var(--display);font-size:4rem;line-height:1}
+.big small{font-family:var(--text);font-size:1.15rem;color:var(--ink-2)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;min-height:18px}
+.dots i{width:18px;height:18px;border-radius:50%;display:block}
+.dots i.d-ok{background:var(--land)}.dots i.d-no{background:var(--err)}
+.streak{margin-bottom:16px}
+.cheer{display:none;border-inline-start:4px solid var(--sun);padding-inline-start:14px;font-weight:600;margin-bottom:14px}
+.cheer.show{display:block}
+
+footer{color:var(--ink-2);text-align:center;padding:24px 20px 50px;font-size:.92rem}
+
+@media (max-width:1150px){
+  .lab,.practice{grid-template-columns:1fr}
+}
+@media (max-width:920px){
+  .duo,.recipe{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr 1fr}
+  .cases .colh{display:none}
+  .cases .rowh{grid-column:1/-1;flex-direction:row;gap:12px;align-items:baseline;padding-top:8px}
+}
+@media (max-width:700px){
+  body{font-size:18px}
+  :root{--gutter:0px}
+  .trail::before{display:none}
+  .station{padding:48px 0 40px}
+  .station>.blaze{position:static;margin-bottom:14px}
+  .wrap,.bar-in{padding-inline:16px}
+  .logo span{display:none}
+  .keys{grid-template-columns:1fr 1fr;font-size:.95rem}
+  .opts{grid-template-columns:1fr}
+  .fb.show{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .qbox{padding:20px 18px}
+  .idrow{grid-template-columns:92px 1fr}
+  .scene-btn{position:static;margin:10px 12px 12px}
+  .readout{grid-template-columns:6.5em 1fr;font-size:1.05rem;padding:12px 14px}
+  .readout>.fx-read{grid-column:1/-1}
+  .readout>.chip{width:100%}
+  #mono-x{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.qwrap{max-width:980px;margin:0 auto;padding:36px 24px 60px}
+.qhero h1{font-size:clamp(2.4rem,5.5vw,4.2rem);margin-bottom:10px}
+.qhero p{font-size:1.25rem;color:var(--ink-2);max-width:36em}
+.stages{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:8px;font-size:1.1rem;counter-reset:st}
+.stages li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.stages li::before{counter-increment:st;content:counter(st);width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display)}
+.stages li span:last-child{color:var(--ink-2);font-size:.95rem}
+.progress{height:10px;background:#E3E9E4;border-radius:999px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qmeta .num{font-family:var(--display);font-size:1.5rem}
+.stagechip{font-weight:600;font-size:.95rem;padding:3px 14px;border-radius:999px;background:#E1EAF4}
+.qcard{margin-top:10px;padding:26px 28px}
+.qq{font-size:1.4rem;font-weight:600;margin-bottom:8px}
+.qf{text-align:center;font-size:1.7rem;margin:10px 0 6px}
+.qg{max-width:420px;margin:6px auto 4px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.qopt{cursor:pointer;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:14px;min-height:70px;font-size:1.18rem;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;text-align:center}
+.qopt:hover{background:#EEF4FB}
+.qopt .n{position:absolute;inset-inline-start:12px;top:8px;font-size:.8rem;font-weight:600;color:var(--ink-2)}
+.qopt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.qopt[aria-pressed="true"] .n{color:#cfd6dc}
+.qopt[aria-pressed="true"] .katex{color:#fff}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.grid50{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin-top:22px}
+.grid50 button{aspect-ratio:1;border:1.5px solid var(--line-2);background:var(--white);border-radius:5px;font-size:.62rem;cursor:pointer;padding:0;color:var(--ink-2)}
+.grid50 button.done{background:#C9D3CB;border-color:#C9D3CB;color:var(--ink)}
+.grid50 button.cur{border-color:var(--ink);border-width:2.5px;color:var(--ink);font-weight:700}
+.warn{color:var(--err);font-weight:600;min-height:1.5em;margin-top:10px}
+.score{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:10px 0 6px}
+.score .big{font-family:var(--display);font-size:5rem;line-height:1}
+.score .of{font-size:1.4rem;color:var(--ink-2)}
+.verdict{font-size:1.3rem;font-weight:600;margin-bottom:18px}
+.bystage{list-style:none;padding:0;margin:10px 0 26px;display:grid;gap:8px}
+.bystage li{display:grid;grid-template-columns:200px 1fr 110px;gap:14px;align-items:center;font-size:1.05rem}
+.bystage .bar{height:12px;background:#E3E9E4;border-radius:999px;overflow:hidden}
+.bystage .bar i{display:block;height:100%;background:var(--land)}
+.review{display:grid;gap:16px;margin-top:14px}
+.rv{background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:center}
+.rv h3{font-family:var(--text);font-weight:600;font-size:1.1rem;margin-bottom:4px}
+.rv .yours{color:var(--err);font-weight:600}
+.rv .right{color:var(--land);font-weight:600}
+.rv .ex{color:var(--ink-2);margin-top:6px;font-size:1rem}
+.rv .gbox{border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.allright{font-size:1.2rem;font-weight:600;color:var(--land)}
+.hidden{display:none!important}
+@media (max-width:760px){
+  .qopts{grid-template-columns:1fr}
+  .grid50{grid-template-columns:repeat(10,1fr)}
+  .rv{grid-template-columns:1fr}
+  .bystage li{grid-template-columns:1fr 70px}
+  .bystage li .bar{grid-column:1/-1;grid-row:2}
+  .qcard{padding:20px 16px}
+}
+
+
+
+/* ---- התאמה לעיצוב של אתר המתמטיקה ---- */
+:root{--paper:#F4F8FC;--ink:#14284B;--ink-2:#51617F;--line:#C9D6E5;--line-2:#9FB2CA;--sun:#FFC94D;--blue:#1F4FD8;--fire:#C9480A;--soft:#51617F;
+ --display:"Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;--text:var(--display)}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{background:var(--paper);background-image:linear-gradient(#DDE8F3 1px,transparent 1px),linear-gradient(90deg,#DDE8F3 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-weight:700}
+:focus-visible{outline-color:var(--blue)}
+header.bar{background:rgba(244,248,252,.96)}
+.home{color:var(--blue);font-weight:700;font-size:1rem;white-space:nowrap;text-underline-offset:3px}
+.btn{border-radius:12px;background:#fff;justify-content:center}
+.btn.solid,.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.solid:hover{background:#1A43B8}
+.btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem)}
+.station h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+@media (max-width:700px){.bar-in{gap:14px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="home" href="../index.html#/parabola">לעמוד הפרבולה</a>
+    <nav class="stations" aria-label="ניווט"><a href="index.html">ללימוד</a><a href="practice.html">לתרגול</a></nav>
+  </div>
+</header>
+<main class="qwrap">
+  <section id="start" class="qhero">
+    <h1>מבחן תרגול: פרבולה</h1>
+    <p>50 שאלות אמריקאיות על פרבולות בצורת קודקוד. השאלות מתחילות קלות ונעשות קשות יותר. עונים על הכול, ובסוף רואים כמה הצלחתם ואיפה טעיתם.</p>
+    <ol class="stages">
+      <li><span>קוראים את הנוסחה</span><span>שאלות 1–10</span></li>
+      <li><span>עולה או יורדת</span><span>שאלות 11–20</span></li>
+      <li><span>חיובית או שלילית</span><span>שאלות 21–30</span></li>
+      <li><span>מקרים מיוחדים וגרפים</span><span>שאלות 31–40</span></li>
+      <li><span>אתגר</span><span>שאלות 41–50</span></li>
+    </ol>
+    <button class="btn solid" id="btn-start" type="button" style="font-size:1.2rem">מתחילים</button>
+  </section>
+
+  <section id="run" class="hidden" aria-live="polite">
+    <div class="qmeta"><span class="num" id="q-num"></span><span class="stagechip" id="q-stage"></span></div>
+    <div class="progress" aria-hidden="true"><i id="q-bar"></i></div>
+    <div class="inset qcard">
+      <div class="qq" id="q-text"></div>
+      <div class="qf" id="q-fx"></div>
+      <div class="qg inset" id="q-graph"><svg class="plot" role="img" aria-label="גרף הפונקציה שבשאלה"></svg></div>
+      <div class="qopts" id="q-opts"></div>
+      <div class="warn" id="q-warn" role="status"></div>
+      <div class="qnav"><button class="btn" id="q-prev" type="button">הקודמת</button><button class="btn solid" id="q-next" type="button">הבאה</button></div>
+    </div>
+    <div class="grid50" id="q-grid" aria-label="מעבר לשאלה"></div>
+  </section>
+
+  <section id="done" class="hidden">
+    <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">התוצאה שלכם</h1>
+    <div class="score"><span class="big" id="r-score"></span><span class="of">מתוך 50</span></div>
+    <div class="verdict" id="r-verdict"></div>
+    <ul class="bystage" id="r-stages"></ul>
+    <div class="row"><button class="btn solid" id="r-again" type="button">לנסות שוב את אותן שאלות</button><button class="btn" id="r-new" type="button">מבחן חדש עם שאלות אחרות</button><a class="btn" href="practice.html">חזרה לתרגול</a></div>
+    <h2 id="r-title" style="font-size:2rem;margin-top:34px"></h2>
+    <div class="review" id="r-list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const INF=Infinity;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs){const v=attrs[k];if((k==='fill'||k==='stroke')&&String(v).includes('var('))e.style[k]=v;else e.setAttribute(k,v);}if(parent)parent.appendChild(e);return e;}
+
+/* ---------- math typesetting (KaTeX, with a plain fallback) ---------- */
+function fallback(t){
+  return t.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g,'($1)/($2)').replace(/\\neq/g,'≠').replace(/\\approx/g,'≈').replace(/\\,/g,' ')
+    .replace(/\\text\{([^}]*)\}/g,'$1').replace(/_\{?(\w)\}?/g,'<sub>$1</sub>').replace(/\^\{?(\w)\}?/g,'<sup>$1</sup>')
+    .replace(/</g,'&lt;').replace(/&lt;(\/?)(sub|sup)>/g,'<$1$2>').replace(/>(?![^<]*<\/(sub|sup)>)(?=[^<]*$)/g,'&gt;')
+    .replace(/\b([a-z])\b/g,'<i>$1</i>').replace(/-/g,'−');
+}
+function TEX(t){
+  if(window.katex){try{return katex.renderToString(t,{throwOnError:false,output:'html'});}catch(e){}}
+  return `<span style="font-family:'Times New Roman',serif">${fallback(t)}</span>`;
+}
+const K=t=>`<span class="k" dir="ltr">${TEX(t)}</span>`;
+function renderStatic(root=document){$$('[data-tex]',root).forEach(el=>{el.setAttribute('dir','ltr');el.innerHTML=TEX(el.dataset.tex);});}
+
+/* numbers */
+function tnum(v){
+  if(Math.abs(v)<1e-9)v=0;
+  const r=Math.round(v*100)/100;
+  const exact=Math.abs(v*100-Math.round(v*100))<1e-6;
+  return (exact?'':'\\approx ')+String(r===0?0:r);
+}
+function ineq(lo,hi){
+  if(lo===-INF)return K(`x<${tnum(hi)}`);
+  if(hi===INF)return K(`x>${tnum(lo)}`);
+  return K(`${tnum(lo)}<x<${tnum(hi)}`);
+}
+function fmtSet(set){
+  if(!set.length)return 'אין';
+  if(set.length===1&&set[0][0]===-INF&&set[0][1]===INF)return `לכל ${K('x')}`;
+  if(set.length===2&&set[0][0]===-INF&&set[1][1]===INF&&Math.abs(set[0][1]-set[1][0])<1e-9)return K(`x\\neq ${tnum(set[0][1])}`);
+  return set.map(([l,h])=>ineq(l,h)).join('<span class="or">או</span>');
+}
+function intersect(A,B){
+  const out=[];
+  for(const [a1,a2] of A)for(const [b1,b2] of B){const lo=Math.max(a1,b1),hi=Math.min(a2,b2);if(hi-lo>1e-9)out.push([lo,hi]);}
+  return out.sort((p,q)=>p[0]-q[0]);
+}
+const lead=a=>a===1?'':a===-1?'-':tnum(a);
+const shift=p=>p===0?'x':`(x${p>0?'-':'+'}${tnum(Math.abs(p))})`;
+function vertexTeX(a,p,k){
+  let s=lead(a)+(p===0?'x^2':`${shift(p)}^2`);
+  if(Math.abs(k)>1e-12)s+=(k>0?'+':'-')+tnum(Math.abs(k));
+  return s;
+}
+
+/* ---------- analysis of f(x)=ax²+bx+c ---------- */
+function analyze(a,b,c){
+  const f=x=>a*x*x+b*x+c;
+  const p=-b/(2*a),k=f(p),D=b*b-4*a*c;
+  let roots=[];
+  if(D>1e-9){const s=Math.sqrt(D);roots=[(-b-s)/(2*a),(-b+s)/(2*a)].sort((u,v)=>u-v);}
+  else if(Math.abs(D)<=1e-9)roots=[p];
+  const ALL=[[-INF,INF]];
+  let pos,neg;
+  if(roots.length===2){const out=[[-INF,roots[0]],[roots[1],INF]],ins=[[roots[0],roots[1]]];[pos,neg]=a>0?[out,ins]:[ins,out];}
+  else if(roots.length===1){const r=roots[0],ne=[[-INF,r],[r,INF]];[pos,neg]=a>0?[ne,[]]:[[],ne];}
+  else [pos,neg]=a>0?[ALL,[]]:[[],ALL];
+  const L=[[-INF,p]],R=[[p,INF]];
+  const [inc,dec]=a>0?[R,L]:[L,R];
+  return {a,b,c,f,p,k,D,roots,pos,neg,inc,dec};
+}
+
+/* ---------- plotting ---------- */
+let uid=0;
+const tickTxt=v=>String(v).replace('-','−');
+class Plot{
+  constructor(svg,o){
+    Object.assign(this,{xmin:-5,xmax:5,ymin:-5,ymax:5,W:800,H:560,ml:28,mr:28,mt:26,mb:30,strips:0,stripH:52,step:1,labels:true,sea:true},o);
+    if(!this.ystep)this.ystep=this.step;
+    this.svg=svg;svg.innerHTML='';svg.setAttribute('viewBox',`0 0 ${this.W} ${this.H}`);
+    this.pw=this.W-this.ml-this.mr;this.ph=this.H-this.mt-this.mb-this.strips*this.stripH;
+    const id='p'+(++uid);this.id=id;
+    const defs=S('defs',{},svg);
+    const top=this.mt,bot=this.mt+this.ph,yA=Math.min(Math.max(this.Y(0),top),bot);
+    const mk=(n,x,y,w,h)=>{const cp=S('clipPath',{id:id+n},defs);S('rect',{x,y,width:Math.max(0,w),height:Math.max(0,h)},cp);return `url(#${id+n})`;};
+    this.clip=mk('a',this.ml,top,this.pw,this.ph);
+    this.clipUp=mk('u',this.ml,top,this.pw,yA-top);
+    this.clipDn=mk('d',this.ml,yA,this.pw,bot-yA);
+    const mkr=S('marker',{id:id+'arr',viewBox:'0 0 10 10',refX:7,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'},defs);
+    S('path',{d:'M0,0 L10,5 L0,10 z',fill:'#14284B'},mkr);
+    if(this.sea)S('rect',{x:this.ml,y:yA,width:this.pw,height:Math.max(0,bot-yA),fill:'var(--sea-tint)'},svg);
+    this.gGrid=S('g',{},svg);this.gFill=S('g',{'clip-path':this.clip},svg);this.gAxes=S('g',{},svg);
+    this.gBand=S('g',{},svg);this.gCurve=S('g',{'clip-path':this.clip},svg);this.gStrip=S('g',{},svg);this.gTop=S('g',{},svg);
+    this.drawGrid();
+  }
+  X(x){return this.ml+(x-this.xmin)/(this.xmax-this.xmin)*this.pw;}
+  Y(y){return this.mt+(this.ymax-y)/(this.ymax-this.ymin)*this.ph;}
+  ix(px){return this.xmin+(px-this.ml)/this.pw*(this.xmax-this.xmin);}
+  cx(x){return Math.min(Math.max(x,this.xmin),this.xmax);}
+  drawGrid(){
+    const g=this.gGrid,t=this.mt,b=this.mt+this.ph,l=this.ml,r=this.ml+this.pw;
+    const gx=this.step>2?this.step:1,gy=this.ystep>2?this.ystep:1;
+    for(let x=Math.ceil(this.xmin/gx)*gx;x<=this.xmax;x+=gx)S('line',{x1:this.X(x),x2:this.X(x),y1:t,y2:b,class:'gridline'},g);
+    for(let y=Math.ceil(this.ymin/gy)*gy;y<=this.ymax;y+=gy)S('line',{y1:this.Y(y),y2:this.Y(y),x1:l,x2:r,class:'gridline'},g);
+    const a=this.gAxes,y0=this.Y(0),x0=this.X(0);
+    if(y0>=t&&y0<=b){
+      S('line',{x1:l,x2:r+8,y1:y0,y2:y0,class:'axis','marker-end':`url(#${this.id}arr)`},a);
+      S('text',{x:r+2,y:y0-11,class:'axname','text-anchor':'end'},a).textContent='x';
+    }
+    if(x0>=l&&x0<=r){
+      S('line',{x1:x0,x2:x0,y1:b,y2:t-8,class:'axis','marker-end':`url(#${this.id}arr)`},a);
+      S('text',{x:x0+11,y:t+8,class:'axname'},a).textContent='y';
+    }
+    if(!this.labels)return;
+    const st=this.step;
+    for(let x=Math.ceil(this.xmin/st)*st;x<this.xmax;x+=st){
+      if(x===0||x<=this.xmin)continue;
+      S('line',{x1:this.X(x),x2:this.X(x),y1:y0-5,y2:y0+5,stroke:'#14284B','stroke-width':1.5},a);
+      S('text',{x:this.X(x),y:y0+22,class:'tick','text-anchor':'middle'},a).textContent=tickTxt(x);
+    }
+    const sy=this.ystep;
+    for(let y=Math.ceil(this.ymin/sy)*sy;y<this.ymax;y+=sy){
+      if(y===0||y<=this.ymin)continue;
+      S('line',{x1:x0-5,x2:x0+5,y1:this.Y(y),y2:this.Y(y),stroke:'#14284B','stroke-width':1.5},a);
+      S('text',{x:x0-9,y:this.Y(y)+5,class:'tick','text-anchor':'end'},a).textContent=tickTxt(y);
+    }
+    S('text',{x:x0-8,y:y0+20,class:'tick','text-anchor':'end'},a).textContent='0';
+  }
+  path(f,x0=this.xmin,x1=this.xmax,n=320){
+    const span=this.ymax-this.ymin;let d='';
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=Math.min(Math.max(f(x),this.ymin-span),this.ymax+span);d+=(i?'L':'M')+this.X(x).toFixed(2)+','+this.Y(y).toFixed(2);}
+    return d;
+  }
+  area(f,x0=this.xmin,x1=this.xmax){const y0=Math.min(Math.max(this.Y(0),this.mt-50),this.mt+this.ph+50);return this.path(f,x0,x1)+`L${this.X(x1).toFixed(2)},${y0}L${this.X(x0).toFixed(2)},${y0}Z`;}
+  signCurve(f,cls=''){
+    const d=this.path(f);
+    const gu=S('g',{'clip-path':this.clipUp},this.gCurve),gd=S('g',{'clip-path':this.clipDn},this.gCurve);
+    return [S('path',{d,class:'curve c-pos '+cls},gu),S('path',{d,class:'curve c-neg '+cls},gd)];
+  }
+  signFill(f){const d=this.area(f);S('path',{d,class:'f-pos','clip-path':this.clipUp},this.gFill);S('path',{d,class:'f-neg','clip-path':this.clipDn},this.gFill);}
+  band(set,cls,g=this.gBand){const y=this.Y(0);for(const [l,h] of set){const a=this.X(this.cx(l)),b=this.X(this.cx(h));if(b-a>.5)S('line',{x1:a,x2:b,y1:y,y2:y,class:'band '+cls},g);}}
+  dot(x,y,r=6,fill='#14284B',g=this.gTop){return S('circle',{cx:this.X(x),cy:this.Y(y),r,fill,stroke:'#fff','stroke-width':2.5},g);}
+  label(x,y,text,dx=0,dy=-14,anchor='middle'){const t=S('text',{x:this.X(x)+dx,y:this.Y(y)+dy,class:'ptlabel','text-anchor':anchor},this.gTop);t.textContent=text;return t;}
+  seaLabel(){if(!this.sea)return;const y=this.Y(0);if(y<this.mt||y>this.mt+this.ph)return;S('text',{x:this.ml+this.pw-6,y:y+40,class:'sealbl','text-anchor':'end'},this.gAxes).textContent='מתחת לפני הים';}
+  strips2(info){
+    const g=this.gStrip,top=this.mt+this.ph+12,h=this.stripH-12;
+    const rows=[
+      {y:top,parts:[[info.pos,'var(--land-bg)','var(--land)','+'],[info.neg,'var(--sea-bg)','var(--sea)','−']],lbl:['חיובית','שלילית']},
+      {y:top+this.stripH,parts:[[info.inc,'var(--up-bg)','var(--up)','↗'],[info.dec,'var(--down-bg)','var(--down)','↘']],lbl:['עולה','יורדת']}
+    ];
+    for(const row of rows){
+      S('rect',{x:this.ml,y:row.y,width:this.pw,height:h,rx:7,fill:'#fff',stroke:'#C9D6E5','stroke-width':1.5},g);
+      for(const [set,bg,fg,sym] of row.parts)for(const [l,hh] of set){
+        const a=this.X(this.cx(l)),b=this.X(this.cx(hh));if(b-a<1)continue;
+        S('rect',{x:a+1.5,y:row.y+1.5,width:b-a-3,height:h-3,rx:6,fill:bg},g);
+        if(b-a>34)S('text',{x:(a+b)/2,y:row.y+h/2,class:'strip-sym',fill:fg},g).textContent=sym;
+      }
+      const lx=this.ml+this.pw+this.mr/2;
+      S('text',{x:lx,y:row.y+h/2-9,class:'strip-lbl',fill:row.parts[0][2]},g).textContent=row.lbl[0];
+      S('text',{x:lx,y:row.y+h/2+10,class:'strip-lbl',fill:row.parts[1][2]},g).textContent=row.lbl[1];
+    }
+    for(const r of info.roots){
+      if(r<this.xmin||r>this.xmax)continue;
+      S('line',{x1:this.X(r),x2:this.X(r),y1:this.Y(0),y2:top+h,class:'dash'},g);
+      S('text',{x:this.X(r),y:top+h/2,class:'strip-sym',fill:'#14284B',style:'font-size:16px'},g).textContent='0';
+    }
+    if(info.p>=this.xmin&&info.p<=this.xmax)S('line',{x1:this.X(info.p),x2:this.X(info.p),y1:this.Y(Math.min(Math.max(info.k,this.ymin),this.ymax)),y2:top+this.stripH+h,class:'dash'},g);
+  }
+}
+function hiker(parent,scale=1){
+  const g=S('g',{class:'hiker'},parent);
+  const b=S('g',{transform:`scale(${scale})`},g);
+  S('circle',{cx:2,cy:-31,r:5,stroke:'none'},b);
+  S('rect',{x:-8,y:-25,width:6,height:11,rx:2,stroke:'none'},b);
+  S('path',{d:'M1,-25 L-1,-12 L-6,0 M-1,-12 L5,0 M0,-22 L6,-15 L9,-19 M0,-21 L-4,-14',fill:'none','stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'},b);
+  S('path',{d:'M9,-21 L13,0',fill:'none','stroke-width':2,'stroke-linecap':'round'},b);
+  return g;
+}
+function svgX(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).x;}
+const rnd1=v=>Math.round(v*10)/10;
+
+
+/* ================= quiz ================= */
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let R=Math.random;
+const ri=(lo,hi)=>lo+Math.floor(R()*(hi-lo+1));
+const pick=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const coef=(a,p,k)=>[a,-2*a*p,a*p*p+k];
+const INFO=(a,p,k)=>Object.assign(analyze(...coef(a,p,k)),{P:p,K:k});
+const FXK=(a,p,k,name='f')=>K(`${name}(x)=`+vertexTeX(a,p,k));
+const VX=(p,k)=>K(`(${tnum(p)},\\,${tnum(k)})`);
+const SH=a=>a>0?'ישרה ∪':'הפוכה ∩';
+const W={pos:'חיובית',neg:'שלילית',inc:'עולה',dec:'יורדת'};
+const WC={pos:'w-pos',neg:'w-neg',inc:'w-up',dec:'w-down'};
+const word=t=>`<span class="w ${WC[t]}">${W[t]}</span>`;
+const setKey=s=>JSON.stringify(s.map(([l,h])=>[l===-INF?'-':Math.round(l*1000),h===INF?'+':Math.round(h*1000)]));
+const used=new Set();
+function twoRoot(amax=1,prange=[-4,4]){
+  for(let t=0;t<60;t++){
+    const a=pick(amax>1?[1,-1,2,-2,1,-1]:[1,-1]),p=ri(...prange),d=ri(1,3),k=-a*d*d;
+    const key=`${a},${p},${k}`;
+    if(!used.has(key)&&p!==d&&p!==-d){used.add(key);return [a,p,k];}
+  }
+  return [1,2,-4];
+}
+function anyF(){
+  for(let t=0;t<60;t++){
+    const a=pick([1,-1,2,-2,1,-1,3]),p=pick([-5,-4,-3,-2,-1,1,2,3,4,5]),k=pick([-7,-5,-3,-2,-1,1,2,3,4,6]);
+    const key=`${a},${p},${k}`;
+    if(!used.has(key)&&Math.abs(k)!==Math.abs(p)){used.add(key);return [a,p,k];}
+  }
+  return [1,3,-2];
+}
+// options from candidate HTML strings (first = correct)
+function mk(correct,cands,n=4){
+  const seen=new Set([correct]),opts=[correct];
+  for(const c of cands){if(opts.length>=n)break;if(c&&!seen.has(c)){seen.add(c);opts.push(c);}}
+  const order=shuf(opts.map((_,i)=>i));
+  return {options:order.map(i=>opts[i]),correct:order.indexOf(0)};
+}
+function explainBase(I){
+  const lines=[`${K(`a=${tnum(I.a)}`)}, לכן הפרבולה ${SH(I.a)}.`,`הקודקוד: ${VX(I.P,I.K)}.`];
+  lines.push(I.roots.length?`חיתוך עם ציר x: ${I.roots.map(r=>K(`x=${tnum(r)}`)).join(', ')}.`:'הפרבולה לא חותכת את ציר x.');
+  return lines;
+}
+/* ---- templates: each returns {text, fx?, graph?:I, options, correct, explain:[...], band?:{set,cls}} ---- */
+const T={
+  shapeVertex(){const [a,p,k]=anyF(),I=INFO(a,p,k);
+    const c=`פרבולה ${SH(a)}, קודקוד ${VX(p,k)}`;
+    const o=mk(c,[`פרבולה ${SH(-a)}, קודקוד ${VX(p,k)}`,`פרבולה ${SH(a)}, קודקוד ${VX(-p,k)}`,`פרבולה ${SH(-a)}, קודקוד ${VX(-p,k)}`]);
+    return {text:'מה נכון לגבי הפונקציה?',fx:FXK(a,p,k),...o,I,explain:[`בצורה ${K('a(x-p)^2+k')} הקודקוד הוא ${K('(p,\\,k)')}, והסימן של ${K('a')} קובע את הצורה.`,...explainBase(I).slice(0,2)]};},
+  vertexTrap(){let [a,p,k]=anyF();if(p>0)p=-p;used.add(`${a},${p},${k}`);const I=INFO(a,p,k);
+    const o=mk(VX(p,k),[VX(-p,k),VX(k,p),VX(p,-k),VX(-p,-k)]);
+    return {text:'מהו הקודקוד של הפרבולה?',fx:FXK(a,p,k),...o,I,explain:[`שימו לב לסימן: ${K(`x+${tnum(-p)}=x-(${tnum(p)})`)}, ולכן ${K(`p=${tnum(p)}`)}.`,`הקודקוד: ${VX(p,k)}.`]};},
+  vertexZero(){const a=pick([2,3,-2,-1,4]),k=pick([-6,-5,-3,2,5,7]),p=0,I=INFO(a,p,k);
+    const o=mk(VX(0,k),[VX(k,0),VX(a,k),VX(0,-k),VX(0,a)]);
+    return {text:'מהו הקודקוד של הפרבולה?',fx:FXK(a,p,k),...o,I,explain:[`אין סוגריים עם מספר, כלומר ${K('p=0')}. לכן הקודקוד הוא ${VX(0,k)}.`]};},
+  graphVertex(){const [a,p,k]=twoRoot(),I=INFO(a,p,k);
+    const o=mk(VX(p,k),[VX(-p,k),VX(k,p),VX(p,-k),VX(I.roots[0],0)]);
+    return {text:'מהו הקודקוד של הפרבולה שבגרף?',graph:I,...o,I,explain:[`הקודקוד הוא הנקודה הכי ${a>0?'נמוכה':'גבוהה'} של הגרף: ${VX(p,k)}.`]};},
+  mono(){const [a,p,k]=anyF(),I=INFO(a,p,k),t=pick(['inc','dec']),M=INFO(a,-p,k),o2=t==='inc'?'dec':'inc';
+    const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet(M[t]),fmtSet([[k,INF]]),fmtSet([[-INF,k]]),fmtSet(M[o2])]);
+    return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,k),...o,I,band:{set:I[t],cls:t==='inc'?'b-up':'b-down'},
+      explain:[`הפרבולה ${SH(a)} והקודקוד ב־${K(`x=${tnum(p)}`)}.`,`${a>0?'ישרה: יורדת ואחר כך עולה.':'הפוכה: עולה ואחר כך יורדת.'} לכן ${W[t]} כאשר ${fmtSet(I[t])}.`,`התחום נקבע לפי ה־x של הקודקוד, לא לפי ה־y שלו (${tnum(k)}).`]};},
+  monoGraph(){const [a,p,k]=twoRoot(),I=INFO(a,p,k),t=pick(['inc','dec']),o2=t==='inc'?'dec':'inc';
+    const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet([[k,INF]]),fmtSet([[-INF,k]]),fmtSet([[p+1,INF]]),fmtSet(INFO(a,-p,k)[t])]);
+    return {text:`לפי הגרף, באיזה תחום הפונקציה ${word(t)}?`,graph:I,...o,I,band:{set:I[t],cls:t==='inc'?'b-up':'b-down'},
+      explain:[`הולכים על הגרף משמאל לימין. נקודת המפנה היא הקודקוד ${VX(p,k)}.`,`${W[t]} כאשר ${fmtSet(I[t])}.`]};},
+  count(){const a=pick([1,-1,2,-2]),p=ri(-4,4),k=pick([-6,-4,-1,0,2,3,5]);const I=INFO(a,p,k);
+    const n=I.roots.length,names=['אף פעם','פעם אחת','פעמיים'];
+    const o=mk(names[n],names.filter((_,i)=>i!==n).concat(['שלוש פעמים']));
+    return {text:'כמה פעמים הגרף חותך את ציר x?',fx:FXK(a,p,k),...o,I,
+      explain:[`הפרבולה ${SH(a)} והקודקוד ${VX(p,k)} ${k===0?'נמצא על ציר x':k>0?'מעל ציר x':'מתחת לציר x'}.`,`לכן: ${names[n]}.`]};},
+  rootsQ(){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),[r1,r2]=I.roots;
+    const rs=(u,v)=>`${K(`x=${tnum(u)}`)} ו־${K(`x=${tnum(v)}`)}`;
+    const o=mk(rs(r1,r2),[rs(-r2,-r1),rs(p,k),rs(r1-1,r2+1),'אין נקודות חיתוך']);
+    const q=-k/a,d=Math.sqrt(q);
+    return {text:'באילו נקודות הגרף חותך את ציר x?',fx:FXK(a,p,k),...o,I,
+      explain:[`פותרים ${K(vertexTeX(a,p,k)+'=0')}: ${K(`${p===0?'x^2':shift(p)+'^2'}=${tnum(q)}`)}, ולכן ${K(`x-(${tnum(p)})=\\pm${tnum(d)}`)}.`,`מקבלים ${rs(r1,r2)}.`]};},
+  sign(){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),t=pick(['pos','neg']),o2=t==='pos'?'neg':'pos',M=INFO(a,-p,k);
+    const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet(M[t]),fmtSet([[-INF,I.roots[0]]]),fmtSet([[I.roots[1],INF]]),fmtSet(M[o2])]);
+    return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,k),...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
+      explain:[...explainBase(I),`${W[t]} כאשר ${fmtSet(I[t])}.`]};},
+  signGraph(){const [a,p,k]=twoRoot(),I=INFO(a,p,k),t=pick(['pos','neg']),o2=t==='pos'?'neg':'pos';
+    const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet([[-INF,I.roots[0]]]),fmtSet([[I.roots[1],INF]]),fmtSet(INFO(a,-p,k)[t])]);
+    return {text:`לפי הגרף, באיזה תחום הפונקציה ${word(t)}?`,graph:I,...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
+      explain:[`${t==='pos'?'חיובית: הגרף מעל ציר x':'שלילית: הגרף מתחת לציר x'}. נקודות החיתוך: ${I.roots.map(r=>K(`x=${tnum(r)}`)).join(', ')}.`,`לכן: ${fmtSet(I[t])}.`]};},
+  special(){const a=pick([1,-1,2,-2]),p=ri(-4,4),k=pick([0,0,1,2,3,-1,-3])*(R()<.5?1:1);
+    const kk=k===0?0:(a>0?Math.abs(k):-Math.abs(k))*(R()<.25?-1:1);const I=INFO(a,p,kk),t=pick(['pos','neg']);
+    const o=mk(fmtSet(I[t]),['אין',`לכל ${K('x')}`,fmtSet([[-INF,p],[p,INF]]),fmtSet([[p,INF]]),fmtSet([[-INF,p]])]);
+    return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,kk),...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
+      explain:[...explainBase(I),`לכן ${W[t]}: ${fmtSet(I[t])}.`]};},
+  graphFormula(){const [a,p,k]=twoRoot(),I=INFO(a,p,k),y=(A,P,Kk)=>K('y='+vertexTeX(A,P,Kk));
+    const o=mk(y(a,p,k),[y(a,-p,k),y(-a,p,-k),y(a,p,-k),y(-a,-p,k)]);
+    return {text:'איזו נוסחה מתאימה לגרף?',graph:I,...o,I,explain:[`בגרף הפרבולה ${SH(a)} והקודקוד ${VX(p,k)}.`,`לכן ${K(`a${a>0?'>':'<'}0`)}, ${K(`p=${tnum(p)}`)}, ${K(`k=${tnum(k)}`)}.`]};},
+  statement(){const [a,p,k]=anyF(),I=INFO(a,p,k);
+    const st=[
+      [`הפונקציה עולה כאשר ${K(`x>${tnum(p)}`)}`,a>0],[`הפונקציה יורדת כאשר ${K(`x>${tnum(p)}`)}`,a<0],
+      [`הקודקוד הוא ${VX(-p,k)}`,p===0],[`הקודקוד הוא ${VX(p,k)}`,true],
+      [`הפונקציה חיובית לכל ${K('x')}`,a>0&&k>0],[`הפונקציה שלילית לכל ${K('x')}`,a<0&&k<0],
+      [`הגרף חותך את ציר x פעמיים`,I.roots.length===2],[`הפונקציה עולה כאשר ${K(`x<${tnum(p)}`)}`,a<0],
+      [`הפרבולה ${a>0?'הפוכה':'ישרה'}`,false],...(a>0&&k<=p?[]:[[`הפונקציה יורדת כאשר ${K(`x<${tnum(k)}`)}`,false]])];
+    const tr=shuf(st.filter(s=>s[1])),fl=shuf(st.filter(s=>!s[1]));
+    const o=mk(tr[0][0],fl.map(s=>s[0]));
+    return {text:'איזו טענה נכונה?',fx:FXK(a,p,k),...o,I,explain:[...explainBase(I),`הטענה הנכונה: ${tr[0][0]}.`]};},
+  combo(amax=1){const [a,p,k]=twoRoot(amax),I=INFO(a,p,k),s1=pick(['pos','neg']),s2=pick(['inc','dec']);
+    const c=intersect(I[s1],I[s2]);const others=[];
+    for(const x of ['pos','neg'])for(const y of ['inc','dec'])if(x!==s1||y!==s2)others.push(fmtSet(intersect(I[x],I[y])));
+    const o=mk(fmtSet(c),others.concat([fmtSet(I[s1]),fmtSet(I[s2])]));
+    return {text:`באיזה תחום הפונקציה גם ${word(s1)} וגם ${word(s2)}?`,fx:FXK(a,p,k),...o,I,band:{set:c,cls:'b-pos'},
+      explain:[`${W[s1]}: ${fmtSet(I[s1])}.`,`${W[s2]}: ${fmtSet(I[s2])}.`,`החלק המשותף: ${fmtSet(c)}.`]};},
+  reverseVertex(){const p=ri(-3,4),d=ri(1,4),up=R()<.5;
+    const o=mk(K(`x=${p}`),[K(`x=${p-d}`),K(`x=${p+d}`),K(`x=${d}`),K(`x=${2*d}`)]);
+    const I=INFO(up?1:-1,p,up?-d*d:d*d);
+    return {text:`פרבולה ${up?'ישרה':'הפוכה'} ${up?'שלילית':'חיובית'} רק בתחום ${K(`${p-d}<x<${p+d}`)}. מהו שיעור ה־x של הקודקוד?`,...o,I,
+      explain:[`הקצוות ${K(`x=${p-d}`)} ו־${K(`x=${p+d}`)} הם נקודות החיתוך, והקודקוד תמיד באמצע ביניהן:`,K(`\\frac{${p-d}+${p+d}}{2}=${p}`.replace('+-','-'))]};},
+  reverseInc(){const p=ri(-3,4),d=ri(1,3),up=R()<.5,I=INFO(up?1:-1,p,up?-d*d:d*d);
+    const o=mk(fmtSet(I.inc),[fmtSet(I.dec),fmtSet([[p-d,p+d]]),fmtSet([[p+d,INF]]),fmtSet([[-INF,p-d]])]);
+    return {text:`פרבולה ${up?'ישרה':'הפוכה'} ${up?'שלילית':'חיובית'} רק בתחום ${K(`${p-d}<x<${p+d}`)}. באיזה תחום היא ${word('inc')}?`,...o,I,band:{set:I.inc,cls:'b-up'},
+      explain:[`הקודקוד באמצע: ${K(`x=${p}`)}. הפרבולה ${up?'ישרה, ולכן עולה מימין לקודקוד':'הפוכה, ולכן עולה משמאל לקודקוד'}.`,`עולה: ${fmtSet(I.inc)}.`]};},
+  build(){const c=pick([-3,-2,-1,1,2,3,4]),incFirst=R()<.5,kk=pick([1,2,3,-2]),A=incFirst?-1:1;
+    const y=(a,p,k)=>K('f(x)='+vertexTeX(a,p,k));
+    const o=mk(y(A,c,kk),[y(-A,c,kk),y(A,-c,kk),y(-A,-c,kk),y(A,kk,c)]);
+    const I=INFO(A,c,kk);
+    return {text:`איזו פונקציה ${incFirst?'עולה':'יורדת'} כאשר ${K(`x<${c}`)} ו${incFirst?'יורדת':'עולה'} כאשר ${K(`x>${c}`)}?`,...o,I,
+      explain:[`נקודת המפנה ב־${K(`x=${c}`)}, ולכן ${K(`p=${c}`)}.`,`${incFirst?'קודם עולה ואחר כך יורדת: פרבולה הפוכה, a<0.':'קודם יורדת ואחר כך עולה: פרבולה ישרה, a>0.'}`]};},
+  trail(){const p=ri(3,6),d=ri(2,3),I=INFO(-1,p,d*d),t=pick(['pos','inc']);
+    const o=t==='pos'?mk(fmtSet(I.pos),[fmtSet(I.neg),fmtSet([[-INF,p]]),fmtSet([[0,d*d]]),fmtSet([[p-1,p+1]])]):mk(fmtSet(I.inc),[fmtSet(I.dec),fmtSet([[p-d,p+d]]),fmtSet([[-INF,d*d]])]);
+    return {text:`הגובה של שביל, במטרים מעל פני הים, הוא ${K('h(x)='+vertexTeX(-1,p,d*d))}. ${t==='pos'?'באיזה תחום השביל מעל פני הים?':'באיזה תחום השביל מטפס?'}`,...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-up'},
+      explain:[`מעל פני הים = הפונקציה חיובית. מטפס = הפונקציה עולה.`,...explainBase(I),`התשובה: ${fmtSet(I[t])}.`]};},
+  kparam(){const p=pick([-3,-2,2,3,4]),neg=R()<.5,A=neg?-1:1;
+    const ftex=(A<0?'-':'')+shift(p)+'^2+k';
+    const o=mk(K(neg?'k<0':'k>0'),[K(neg?'k\\le 0':'k\\ge 0'),K(neg?'k>0':'k<0'),K(`k${neg?'<':'>'}${p}`)]);
+    const I=INFO(A,p,neg?-2:2);
+    return {text:`עבור אילו ערכים של ${K('k')} הפונקציה ${K('f(x)='+ftex)} ${neg?'שלילית':'חיובית'} לכל ${K('x')}?`,...o,I,
+      explain:[`הפרבולה ${SH(A)}, ולכן ${neg?'שלילית לכל x אם הקודקוד מתחת לציר':'חיובית לכל x אם הקודקוד מעל הציר'}: ${K(neg?'k<0':'k>0')}.`,`כש־${K('k=0')} הפונקציה שווה 0 ב־${K(`x=${p}`)}, ולכן ${K('k=0')} לא מתאים.`]};},
+  reverseFormula(){const p=pick([-2,-1,1,2,3]),d=ri(1,3),y=(a,P,k)=>K('f(x)='+vertexTeX(a,P,k));
+    const o=mk(y(-1,p,d*d),[y(1,p,-d*d),y(-1,-p,d*d),y(-1,p,-d*d),y(-1,d,p)]);
+    const I=INFO(-1,p,d*d);
+    return {text:`פרבולה הפוכה עם ${K('a=-1')} חיובית רק בתחום ${K(`${p-d}<x<${p+d}`)}. איזו נוסחה מתאימה?`,...o,I,band:{set:I.pos,cls:'b-pos'},
+      explain:[`הקודקוד באמצע בין ${K(`${p-d}`)} ל־${K(`${p+d}`)}: ${K(`p=${p}`)}.`,`כדי שהפרבולה ההפוכה תחתוך את הציר בנקודות האלה צריך ${K(`k=${d*d}`)}, כי ${K(vertexTeX(-1,p,d*d)+'=0')} נותן ${K(`x-(${p})=\\pm${d}`)}.`]};},
+};
+const PLAN=[
+  ...Array(3).fill(['shapeVertex',0]),...Array(3).fill(['vertexTrap',0]),...Array(2).fill(['vertexZero',0]),...Array(2).fill(['graphVertex',0]),
+  ...Array(4).fill(['mono',1]),...Array(3).fill(['monoGraph',1]),...Array(3).fill(['count',1]),
+  ...Array(3).fill(['rootsQ',2]),...Array(4).fill(['sign',2]),...Array(3).fill(['signGraph',2]),
+  ...Array(3).fill(['special',3]),...Array(3).fill(['graphFormula',3]),...Array(4).fill(['statement',3]),
+  ['combo',4],['combo',4],['reverseVertex',4],['reverseInc',4],['build',4],['build',4],['trail',4],['kparam',4],['reverseFormula',4],['combo2',4]];
+const STAGES=['קוראים את הנוסחה','עולה או יורדת','חיובית או שלילית','מקרים מיוחדים וגרפים','אתגר'];
+function makeQuiz(seed){
+  R=mulberry(seed);used.clear();
+  return PLAN.map(([t,s])=>{
+    let q;
+    for(let tries=0;tries<20;tries++){q=t==='combo2'?T.combo(2):T[t]();if(q.options.length===4&&new Set(q.options).size===4)break;}
+    q.stage=s;q.type=t;return q;
+  });
+}
+
+/* ---- UI ---- */
+let quiz=[],ans=[],cur=0,seed=0;
+const show=id=>{['start','run','done'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'instant'});};
+function qGraph(svg,I,band){
+  const xs=[...I.roots,I.P,0];
+  const span=Math.max(3.4,...I.roots.map(r=>Math.abs(r-I.P)+1.6));
+  let xmin=Math.floor(Math.min(I.P-span,-1)),xmax=Math.ceil(Math.max(I.P+span,1));
+  const ys=I.a>0?[Math.min(I.K,0)-1.5,null]:[null,Math.max(I.K,0)+1.5];
+  const h=Math.max(7,Math.abs(I.K)+4);
+  const ymin=ys[0]!==null?ys[0]:ys[1]-h, ymax=ys[1]!==null?ys[1]:ys[0]+h;
+  const P=new Plot(svg,{xmin,xmax,ymin:Math.floor(ymin),ymax:Math.ceil(ymax),W:520,H:420,step:(xmax-xmin)>10?2:1,ystep:(ymax-ymin)>10?2:1,mb:26});
+  if(band){P.signFill(I.f);P.signCurve(I.f);P.band(band.set,band.cls);}
+  else S('path',{d:P.path(I.f),class:'curve c-ink'},P.gCurve);
+  for(const r of I.roots)P.dot(r,0,6);
+  P.dot(I.P,I.K,6.5);
+  return P;
+}
+function render(){
+  const q=quiz[cur];
+  $('#q-num').textContent=`שאלה ${cur+1} מתוך ${quiz.length}`;
+  $('#q-stage').textContent=STAGES[q.stage];
+  $('#q-bar').style.width=`${(ans.filter(x=>x!==null).length)/quiz.length*100}%`;
+  $('#q-text').innerHTML=q.text;
+  $('#q-fx').innerHTML=q.fx||'';$('#q-fx').classList.toggle('hidden',!q.fx);
+  const g=$('#q-graph');g.classList.toggle('hidden',!q.graph);
+  if(q.graph)qGraph($('svg',g),q.graph,null);
+  $('#q-opts').innerHTML=q.options.map((o,i)=>`<button class="qopt" type="button" data-i="${i}" aria-pressed="${ans[cur]===i}"><span class="n">${i+1}</span><span>${o}</span></button>`).join('');
+  $$('.qopt').forEach(b=>b.addEventListener('click',()=>{ans[cur]=+b.dataset.i;render();}));
+  $('#q-prev').disabled=cur===0;
+  $('#q-next').textContent=cur===quiz.length-1?'סיום ובדיקה':'הבאה';
+  $('#q-grid').innerHTML=quiz.map((_,i)=>`<button type="button" class="${ans[i]!==null?'done':''} ${i===cur?'cur':''}" data-i="${i}" aria-label="שאלה ${i+1}">${i+1}</button>`).join('');
+  $$('#q-grid button').forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;$('#q-warn').textContent='';render();}));
+}
+function start(newSeed){
+  if(newSeed)seed=(Math.random()*1e9)|0;
+  quiz=makeQuiz(seed);ans=quiz.map(()=>null);cur=0;$('#q-warn').textContent='';delete $('#q-next').dataset.force;show('run');render();
+}
+function finish(force){
+  const empty=ans.filter(x=>x===null).length;
+  if(empty&&!force){$('#q-warn').innerHTML=`נשארו ${empty} שאלות בלי תשובה. אפשר לחזור אליהן בעזרת המספרים למטה, או ללחוץ שוב על "סיום ובדיקה" כדי לבדוק בכל זאת.`;$('#q-next').dataset.force='1';return;}
+  const ok=quiz.map((q,i)=>ans[i]===q.correct),score=ok.filter(Boolean).length;
+  $('#r-score').textContent=score;
+  const pct=Math.round(score/quiz.length*100);
+  $('#r-verdict').textContent=pct>=90?'מצוין! שולטים בחומר.':pct>=75?'יפה מאוד. כדאי לעבור על הטעויות.':pct>=55?'התחלה טובה. עברו על הטעויות ונסו שוב.':'כדאי לחזור לתחנות באתר ולנסות שוב.';
+  $('#r-stages').innerHTML=STAGES.map((s,si)=>{const idx=quiz.map((q,i)=>q.stage===si?i:-1).filter(i=>i>=0),c=idx.filter(i=>ok[i]).length;
+    return `<li><span>${s}</span><span class="bar"><i style="width:${c/idx.length*100}%"></i></span><span>${c} מתוך ${idx.length}</span></li>`;}).join('');
+  const wrong=quiz.map((q,i)=>[q,i]).filter(([q,i])=>!ok[i]);
+  $('#r-title').textContent=wrong.length?`איפה טעיתם (${wrong.length})`:'';
+  $('#r-list').innerHTML=wrong.length?wrong.map(([q,i])=>`<div class="rv"><div><h3>שאלה ${i+1}: ${q.text}</h3>${q.fx?`<div>${q.fx}</div>`:''}
+    <div>התשובה שלכם: <span class="yours">${ans[i]===null?'לא עניתם':q.options[ans[i]]}</span></div>
+    <div>התשובה הנכונה: <span class="right">${q.options[q.correct]}</span></div>
+    <div class="ex">${q.explain.join('<br>')}</div></div>
+    <div class="gbox"><svg class="plot" data-i="${i}" role="img" aria-label="גרף הפונקציה של שאלה ${i+1}"></svg></div></div>`).join(''):'<p class="allright">כל התשובות נכונות!</p>';
+  $$('#r-list svg').forEach(svg=>{const q=quiz[+svg.dataset.i];qGraph(svg,q.I,q.band||{set:[],cls:''});});
+  show('done');
+}
+$('#btn-start').addEventListener('click',()=>start(true));
+$('#q-prev').addEventListener('click',()=>{if(cur>0){cur--;render();}});
+$('#q-next').addEventListener('click',e=>{
+  if(cur<quiz.length-1){cur++;$('#q-warn').textContent='';delete e.target.dataset.force;render();}
+  else finish(e.target.dataset.force==='1');
+});
+$('#r-again').addEventListener('click',()=>start(false));
+$('#r-new').addEventListener('click',()=>start(true));
+document.addEventListener('keydown',e=>{
+  if($('#run').classList.contains('hidden')||e.target.matches('input,textarea'))return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=4){ans[cur]=n-1;render();}
+  else if(e.key==='ArrowLeft'&&cur<quiz.length-1){cur++;render();}
+  else if(e.key==='ArrowRight'&&cur>0){cur--;render();}
+});
+window.__quiz={get quiz(){return quiz;},get ans(){return ans;},makeQuiz,analyze};
+})();
+
+</script>
+<style>
+#tnotes[hidden]{display:none}
+#tnotes .veil{position:fixed;inset:0;z-index:50;cursor:crosshair;background:rgba(31,79,216,.05);box-shadow:inset 0 0 0 4px var(--blue)}
+#tnotes .pin{position:absolute;z-index:51;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center}
+#tnotes .pin span{width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--fire);border:2px solid #fff;box-shadow:0 1px 5px rgba(20,40,75,.5);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center}
+#tnotes .pin.new span{background:var(--blue)}
+#tnotes .panel{position:fixed;z-index:52;bottom:12px;left:12px;right:12px;max-width:620px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px rgba(20,40,75,.28)}
+#tnotes .panel p{font-size:16px}
+#tnotes .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#tnotes .acts .btn{width:auto;flex:1 1 auto;min-height:46px;font-size:16px;padding:6px 14px}
+#tnotes textarea{display:block;width:100%;min-height:84px;margin-top:8px;padding:10px;font:inherit;border:2px solid var(--soft);border-radius:10px;resize:vertical}
+body.noting{padding-bottom:210px}
+</style>
+<div id="tnotes" hidden></div>
+<script>
+/* ---------- מצב הערות למורה: מקש N ---------- */
+(()=>{
+const KEY='makbilit-notes',box=document.getElementById('tnotes');let L=[],on=false,cur=null,flash='';
+try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){flash='הדפדפן לא מאפשר לשמור. העתיקו את ההערות לפני שסוגרים.'}};
+const app=document.querySelector('main'),page=()=>'parabola/quiz';
+const PARA={parabola:'עמוד הפרבולה','parabola/learn':'לימוד פרבולה','parabola/practice':'תרגול פרבולה','parabola/quiz':'מבחן פרבולה'};
+const where=p=>{const a=p.split('/'),t=a[0]==='t';return t?'תרגול מקבילית':a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':p==='makbilit/practice'?'עמוד התרגול':PARA[p]||'דף הבית'};
+const path=el=>{const r=[];while(el!==app&&el.parentElement){r.unshift([...el.parentElement.children].indexOf(el)+1);el=el.parentElement}return r.join('.')};
+const find=p=>{let e=app;if(p)for(const i of p.split('.')){const c=e.children[i-1];if(!c)return e;e=c}return e};
+const spot=n=>{const r=find(n.el).getBoundingClientRect();return[r.left+scrollX+r.width*n.x,r.top+scrollY+r.height*n.y]};
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;if(tag==='button')e.type='button';return e};
+const btn=(t,f,main)=>{const b=mk('button','btn'+(main?' main':''),t);b.onclick=f;return b};
+function text(){return'הערות לאתר ('+L.length+')\n'+L.map((n,i)=>`\n${i+1}. ${where(n.page)}${n.about?` | על: "${n.about}"`:''}\n   הערה: ${n.text}\n   [${n.page} @ ${n.el||'0'}]`).join('\n')}
+async function copy(){const t=text();let ok=false;
+ try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=mk('textarea');a.value=t;box.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
+ flash=ok?'ההערות הועתקו. עכשיו הדביקו אותן בשיחה עם Claude.':'ההעתקה לא הצליחה. נסו שוב.';draw()}
+function draw(){
+ box.hidden=!on;document.body.classList.toggle('noting',on);box.textContent='';if(!on)return;
+ const v=mk('div','veil');v.onclick=add;box.append(v);
+ L.concat(cur&&!L.includes(cur)?[cur]:[]).forEach((n,i)=>{if(n.page!==page())return;const b=mk('button','pin'+(n===cur?' new':'')),s=spot(n);b.append(mk('span','',''+(i+1)));b.style.left=s[0]+'px';b.style.top=s[1]+'px';b.setAttribute('aria-label',`הערה ${i+1}: ${n.text||'חדשה'}`);b.onclick=()=>{keep();cur=n;draw()};box.append(b)});
+ const p=mk('div','panel');p.setAttribute('role','dialog');p.setAttribute('aria-label','הערות');const acts=mk('div','acts');
+ if(cur){const isNew=!L.includes(cur);p.append(mk('b','',`הערה ${isNew?L.length+1:L.indexOf(cur)+1} · ${where(cur.page)}`));
+  const a=mk('textarea');a.value=cur.text;a.placeholder='מה לשנות כאן?';a.setAttribute('aria-label','תוכן ההערה');
+  a.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();done()}};
+  const done=()=>{keep();cur=null;draw()};
+  acts.append(btn('שמירה',done,1),btn(isNew?'ביטול':'מחיקת ההערה',()=>{L=L.filter(n=>n!==cur);save();cur=null;draw()}));
+  p.append(a,acts);box.append(p);a.focus({preventScroll:true})}
+ else{const s=mk('p','',flash||'לחצו על כל מקום בדף כדי לכתוב עליו הערה. כדי לעבור לדף אחר צאו ממצב הערות (N), עברו דף ולחצו שוב N.');s.setAttribute('role','status');flash='';p.append(mk('b','','מצב הערות'+(L.length?` · ${L.length===1?'הערה אחת':L.length+' הערות'} בכל האתר`:'')),s);
+  if(L.length)acts.append(btn('העתקת כל ההערות',copy,1),btn('מחיקת כולן',()=>{if(confirm('למחוק את כל ההערות? אי אפשר לבטל את זה.')){L=[];save();draw()}}));
+  acts.append(btn('יציאה',toggle));p.append(acts);box.append(p)}}
+function keep(){const a=box.querySelector('textarea');if(!cur||!a)return;const t=a.value.trim();if(!t)return;cur.text=t;if(!L.includes(cur))L.push(cur);save()}
+function add(e){if(cur){keep();cur=null;draw();return}
+ const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>app.contains(x))||app;
+ const el=hit.closest('.plot,.chip,.ctl,li,h3,.why,.topic,.opt,.f,.msg,.btn,button,p,h1,h2,.card,main')||app,r=el.getBoundingClientRect();
+ const lab=el.matches('svg')?(el.matches('.fig')?'הסרטוט':'הגרף'):el===app?'':el.textContent.replace(/[‎‏]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+ cur={page:page(),el:path(el),x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3),about:lab,text:''};draw()}
+function toggle(){keep();cur=null;on=!on;draw()}
+addEventListener('keydown',e=>{
+ if(on&&e.key==='Escape'){e.preventDefault();if(cur){cur=null;draw()}else toggle();return}
+ if(e.code!=='KeyN'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('textarea'))return;
+ if(e.target.closest('input:not([type=range])')&&e.target.value)return;
+ e.preventDefault();toggle()});
+addEventListener('hashchange',()=>{if(on){keep();cur=null;draw()}});
+addEventListener('resize',()=>{if(on&&!cur)draw()});
+})();
+</script>
+</body>
+</html>
