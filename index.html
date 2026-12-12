@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מקבילית – תרגול לכיתה ט׳</title>
-<meta name="description" content="50 תרגילים על מקבילית עם משוב מיידי, רמזים ופתרונות">
+<title>מתמטיקה לכיתה ט׳</title>
+<meta name="description" content="לומדים מתמטיקה עם שרטוטים אינטראקטיביים ומתרגלים עם משוב מיידי">
 <meta name="theme-color" content="#14284B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 7h20l-8 18H2z' fill='%23FFC94D' stroke='%2314284B' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -28,24 +28,58 @@ button{cursor:pointer;touch-action:manipulation}
 .btn[hidden]{display:none}
 .stack{display:grid;gap:12px}
 .stack>*{min-width:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* math */
 .m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:"Times New Roman",Times,"Noto Serif",serif;font-size:1.1em}
 .m svg{height:.74em;width:auto;vertical-align:-.04em;margin:0 .06em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* home */
-.play{margin:18px 0 26px;padding:14px}
-.play svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.play .knob{cursor:grab;touch-action:none}
-.play .knob:focus{outline:none}.play .knob:focus-visible .ring{stroke:var(--blue);stroke-width:4}
-.seg{display:flex;gap:6px;margin-bottom:8px}
-.seg button{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:600;padding:4px}
-.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.say{font-size:17px;min-height:3.1em}
 .topic{display:grid;grid-template-columns:52px 1fr auto;gap:2px 14px;align-items:center;width:100%;text-align:start;padding:14px 16px;background:#fff;border:2px solid var(--ink);border-radius:16px;min-height:84px}
 .topic svg{width:52px;grid-row:1/3}
 .topic b{font-size:19px;line-height:1.25}
 .topic small{font-size:15px;color:var(--soft);grid-column:2}
 .topic .pts{grid-row:1/3;grid-column:3;font-weight:700;font-variant-numeric:tabular-nums}
 .sec{margin:0 0 12px}
+/* unit + lab */
+.hero{display:grid;gap:12px;width:100%;text-align:start;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px;margin:18px 0 28px}
+.hero b{font-size:23px;line-height:1.25}
+.hero svg{width:100%;max-width:420px;height:auto;justify-self:center}
+.hero .cta{justify-self:start;background:var(--sun);color:var(--ink);font-weight:700;border-radius:10px;padding:8px 18px}
+main.wide{max-width:1180px}
+.lab{display:grid;gap:14px;margin-top:10px}
+.lab>div{min-width:0;display:grid;gap:14px;align-content:start}
+.stage{padding:10px 12px 12px}
+.stage svg.big-fig{display:block;width:100%;height:auto;direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.knob{cursor:grab;touch-action:none}.knob:active{cursor:grabbing}
+.knob:focus{outline:none}.knob:focus-visible .ring{stroke:var(--blue);stroke-width:8}
+.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kinds button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px;padding:4px 2px}
+.kinds button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.why{min-height:1.55em;margin-top:8px;font-size:17px}
+.seg{display:flex;gap:6px}
+.seg button,.chips button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:600;padding:4px 10px}
+.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips button{padding:4px 2px}
+.chips button[aria-pressed=true]{border-color:var(--blue);background:#E9EFFE;color:var(--blue)}
+.ctl{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:0 10px;align-items:center;margin-top:14px}
+.ctl label{grid-column:1/3;font-weight:600}
+.ctl output{text-align:end;font-weight:700;direction:ltr;font-size:20px;white-space:nowrap;justify-self:end}
+.ctl button{height:46px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-size:24px;line-height:1;font-weight:700;padding:0}
+.ctl input{width:100%;height:46px;margin:0;direction:ltr;accent-color:var(--blue);touch-action:pan-y}
+.facts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:17px;line-height:1.45}
+.facts li::before{content:"✗";font-weight:700;color:#8A97AE;text-align:center}
+.facts li.y::before{content:"✓";color:#fff;background:var(--ok);border-radius:50%;height:26px;line-height:26px}
+.facts small{display:block;color:var(--soft);font-size:16px}
+.card h3{font-size:19px;line-height:1.3}
+.card h3+.note{margin-top:2px}
+.facts+h3{margin-top:18px}
+.venn{display:block;width:100%;max-width:420px;margin:10px auto 0}
+.mis .msg{margin:12px 0 0}
+.mis .btn{margin-top:12px}
+@media(max-width:899px){.lab>div{display:contents}.stage{order:1}.what{order:2}.mis{order:3}.fam{order:4}.ven{order:5}.why{min-height:3.1em}}
+@media(max-width:899px) and (min-height:700px){.stage{position:sticky;top:6px;z-index:5;box-shadow:0 6px 16px rgba(20,40,75,.14)}}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}.stage{padding:18px}.kinds button{font-size:20px;min-height:54px}.why{font-size:20px}}
 /* practice */
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .link{background:none;border:0;min-height:44px;padding:4px 0;font-weight:700;color:var(--blue)}
@@ -251,47 +285,159 @@ const pts=l=>l.reduce((a,e)=>a+(done(e)?S[e.id].p:0),0), cnt=l=>l.filter(done).l
 const app=document.getElementById('app'),$=(s,r=app)=>r.querySelector(s),$$=(s,r=app)=>[...r.querySelectorAll(s)];
 const go=h=>{if(location.hash===h)route();else location.hash=h};
 function route(){
- const a=location.hash.slice(2).split('/');
+ const a=location.hash.slice(2).split('/');app.className=a[1]==='lab'?'wide':'';
  if(a[0]==='t'&&TOPICS[a[1]]){const n=+a[2];TOPICS[a[1]].e[n]?exercise(+a[1],n):topicEnd(+a[1])}
- else if(a[0]==='sum')summary();else home();
+ else if(a[0]==='sum')summary();else if(a[0]==='makbilit')a[1]==='lab'?labPage():unitPage();else home();
  scrollTo(0,0);const h=$('h1,h2');if(h&&route.ran){h.tabIndex=-1;h.focus({preventScroll:true})}route.ran=1}
 addEventListener('hashchange',route);
 const icon=i=>`<svg viewBox="0 0 52 40" fill="none" stroke="#14284B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${i.replace('class="a"','stroke="#C9480A" stroke-width="3"').replace('class="f"','fill="#FFC94D"')}</svg>`;
 const nextOpen=i=>{const n=TOPICS[i].e.findIndex(e=>!done(e));return n<0?TOPICS[i].e.length:n};
 
+/* ---------- נושאי האתר: כדי להוסיף נושא מוסיפים כאן שורה ועמוד משלו ---------- */
+const UNITS=[{id:'makbilit',t:'מקבילית',d:'מעבדה אינטראקטיבית ו־50 תרגילים',i:'<path class="f" d="M8 32 18 8h26L34 32z"/>'}];
+const UHOME='#/makbilit';
+
 function home(){
+ app.innerHTML=`<h1>מתמטיקה לכיתה ט׳</h1><p class="lead">לומדים עם שרטוטים שזזים, ואז מתרגלים.</p>
+ <h2 class="sec" style="margin-top:26px">בחרו נושא</h2><div class="stack">${UNITS.map(u=>`<button type="button" class="topic" data-u="${u.id}">${icon(u.i)}<b>${u.t}</b><span class="pts"></span><small>${u.d}</small></button>`).join('')}</div>
+ <p class="note" style="margin-top:14px">נושאים נוספים יתווספו בהמשך.</p>`;
+ $$('[data-u]').forEach(b=>b.onclick=()=>go('#/'+b.dataset.u))}
+
+function unitPage(){
  const c=cnt(ALL);
- app.innerHTML=`<h1>מקבילית</h1><p class="lead">50 תרגילים לכיתה ט׳, עם משוב מיידי ורמזים.</p>
- <section class="card play" aria-label="מקבילית שאפשר לשנות"><div class="seg">${['זוויות','צלעות','אלכסונים'].map((t,i)=>`<button type="button" data-m="${i}">${t}</button>`).join('')}</div><div id="pg"></div><p class="say" id="say"></p></section>
- <h2 class="sec">בחרו נושא</h2><div class="stack">${TOPICS.map((t,i)=>{const k=cnt(t.e);return`<button type="button" class="topic" data-t="${i}">${icon(t.i)}<b>${t.t}</b><span class="pts">${k?pts(t.e)+'/'+t.e.length*2:''}</span><small>${k?`פתרתם ${k} מתוך ${t.e.length}`:`${t.e.length} תרגילים · ${t.d}`}</small></button>`}).join('')}
+ app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לדף הבית</button></div><h1>מקבילית</h1>
+ <button type="button" class="hero" id="lab"><b>לומדים: מעבדת המקבילית</b>
+ <svg viewBox="0 0 420 84" fill="none" stroke="#FFC94D" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M28 12h66L72 72H6zM128 12h74v60h-74zM262 8l40 34-40 34-40-34zM336 12h60v60h-60z"/></svg>
+ <span>משנים צלעות, זוויות ואלכסונים, ורואים איך מקבילית הופכת למלבן, למעוין ולריבוע.</span><span class="cta">לפתוח את המעבדה</span></button>
+ <h2 class="sec">מתרגלים: 50 תרגילים</h2><div class="stack">${TOPICS.map((t,i)=>{const k=cnt(t.e);return`<button type="button" class="topic" data-t="${i}">${icon(t.i)}<b>${t.t}</b><span class="pts">${k?pts(t.e)+'/'+t.e.length*2:''}</span><small>${k?`פתרתם ${k} מתוך ${t.e.length}`:`${t.e.length} תרגילים · ${t.d}`}</small></button>`}).join('')}
  ${c?'<button type="button" class="btn" id="sum">לסיכום שלי</button>':''}</div>
  <p class="note" style="margin-top:18px">תשובה נכונה בניסיון הראשון: 2 נקודות. אחרי רמז או טעות: נקודה אחת. ההתקדמות נשמרת רק במכשיר הזה.</p>`;
+ $('#back').onclick=()=>go('#/');$('#lab').onclick=()=>go(UHOME+'/lab');
  $$('[data-t]').forEach(b=>b.onclick=()=>go(`#/t/${b.dataset.t}/${nextOpen(b.dataset.t)}`));
- if(c)$('#sum').onclick=()=>go('#/sum');
- playground()}
+ if(c)$('#sum').onclick=()=>go('#/sum')}
 
-function playground(){
- let m=0,A=[95,45],cx=215;const D=[40,165],box=$('#pg');
- const say=['גררו את הנקודות הכתומות. זוויות נגדיות נשארות שוות, וזוויות סמוכות משלימות ל־{180°}.','גררו את הנקודות הכתומות. צלעות נגדיות נשארות שוות.','גררו את הנקודות הכתומות. נקודת המפגש {O} נשארת אמצע של שני האלכסונים.'];
- box.innerHTML=`<svg viewBox="0 0 340 200" direction="ltr" font-family="Times New Roman,Times,serif" font-size="17" text-anchor="middle" stroke-linejoin="round"><g id="in"></g>${['A','C'].map(n=>`<g class="knob" data-k="${n}" tabindex="0" role="button" aria-label="נקודה ${n}, אפשר להזיז עם החצים"><circle r="24" fill="transparent"/><circle class="ring" r="11" fill="#F0762B" stroke="#14284B" stroke-width="2.5"/></g>`).join('')}</svg>`;
- const svg=$('svg',box),inn=$('#in',box);
+/* ---------- מעבדת המקבילית ---------- */
+// המצב: a=AB, b=AD, g=זווית D במעלות. מרכז המקבילית קבוע, ו־AB תמיד אופקית.
+const GEO={
+ pts({a,b,g}){const x=b*Math.cos(g*R)/2,y=b*sin(g)/2;return{A:[x-a/2,y],B:[x+a/2,y],C:[a/2-x,-y],D:[-x-a/2,-y]}},
+ diag({a,b,g}){const c=2*a*b*Math.cos(g*R),e=Math.sqrt(a*a+b*b-c),f=Math.sqrt(a*a+b*b+c);return{e,f,t:Math.acos(Math.max(-1,Math.min(1,(e*e+f*f-4*a*a)/(2*e*f))))/R}},
+ fromDiag({e,f,t}){const c=2*e*f*Math.cos(t*R),a=Math.sqrt(e*e+f*f-c)/2,b=Math.sqrt(e*e+f*f+c)/2;return{a,b,g:Math.acos((a*a+b*b-e*e)/(2*a*b))/R}},
+ fits(s){const p=GEO.pts(s);return s.a>=1.5&&s.b>=1.5&&s.g>=24&&s.g<=156&&Math.max(Math.abs(p.A[0]),Math.abs(p.B[0]))<=5.25&&2*p.A[1]<=6.55&&2*p.A[1]>=1},
+ right:s=>Math.abs(s.g-90)<.05, equal:s=>Math.abs(s.a-s.b)<.005,
+ kind:s=>(GEO.right(s)?1:0)+(GEO.equal(s)?2:0)}; // 0 מקבילית 1 מלבן 2 מעוין 3 ריבוע
+const KINDS=['מקבילית','מלבן','מעוין','ריבוע'];
+const WHY=['מרובע ששני זוגות הצלעות הנגדיות שלו מקבילים.','מקבילית שיש בה זווית ישרה. לכן כל הזוויות בנות {90°}.','מקבילית ששתי צלעות סמוכות בה שוות. לכן כל הצלעות שוות.','גם מלבן וגם מעוין: כל הזוויות ישרות וכל הצלעות שוות.'];
+const BASE={a:6,b:4,g:60};
+const MISSIONS=[
+ {q:'שנו רק את הזווית, עד שכל ארבע הזוויות יהיו שוות. איזו צורה קיבלתם?',k:[1,3],m:0,r:'מלבן! הצלעות לא השתנו. מספיק שזווית אחת תהיה {90°}, וכל השאר חייבות להיות {90°} גם הן.'},
+ {q:'החזרנו את המקבילית. עכשיו שנו רק אורך של צלע, עד שכל הצלעות יהיו שוות.',k:[2],m:0,r:'מעוין! הזוויות לא השתנו. כששתי צלעות סמוכות שוות, כל ארבע הצלעות שוות.'},
+ {q:'הפכו את המקבילית לריבוע. כמה דברים צריך לשנות?',k:[3],m:0,r:'שני דברים: זווית ישרה וגם צלעות סמוכות שוות. לכן כל ריבוע הוא גם מלבן וגם מעוין.'},
+ {q:'עכשיו רק עם האלכסונים: הפכו את {AC} ו־{BD} לשווים באורכם. מה קרה לזוויות?',k:[1,3],m:1,r:'מקבילית שאלכסוניה שווים היא מלבן.'},
+ {q:'ועכשיו סובבו את האלכסונים עד שיהיו מאונכים זה לזה. מה קרה לצלעות?',k:[2,3],m:1,r:'מקבילית שאלכסוניה מאונכים היא מעוין.'}];
+
+function labPage(){
+ let s={...BASE},mode=0,anim=0,mis=-1,won=false,frozen=false;const show={s:1,g:1,d:0,h:0};
+ app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לעמוד המקבילית</button></div><h1>מעבדת המקבילית</h1>
+ <p class="lead">גררו את הנקודות בשרטוט, או השתמשו בכפתורים.</p>
+ <div class="lab"><div><section class="card stage"><div class="kinds" role="group" aria-label="להפוך ל">${KINDS.map((k,i)=>`<button type="button" data-k="${i}">${k}</button>`).join('')}</div>
+ <p class="why" id="why" aria-live="polite"></p>
+ <svg class="big-fig" viewBox="-62 0 854 500" font-family="Times New Roman,Times,serif" font-size="32" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><g id="shape"></g>
+ ${[['L','הזזת הצלע AD'],['R','הזזת הצלע BC'],['A','קודקוד A'],['B','קודקוד B'],['C','קודקוד C'],['D','קודקוד D']].map(([n,l])=>`<g class="knob" data-n="${n}" tabindex="0" role="button" aria-label="${l}, אפשר להזיז עם החצים"><circle r="44" fill="transparent"/>${n==='L'||n==='R'?'<rect class="ring" x="-13" y="-22" width="26" height="44" rx="13" fill="#1F4FD8" stroke="#fff" stroke-width="4"/>':'<circle class="ring" r="19" fill="#F0762B" stroke="#14284B" stroke-width="4"/>'}</g>`).join('')}</svg>
+ <div class="chips" role="group" aria-label="מה להציג">${[['s','צלעות'],['g','זוויות'],['d','אלכסונים'],['h','גובה']].map(([k,t])=>`<button type="button" data-s="${k}">${t}</button>`).join('')}</div></section>
+ <section class="card mis" id="mis"></section>
+ <section class="card ven"><h3>המשפחה של המקבילית</h3><p class="note">הצורה שבשרטוט מסומנת בצהוב.</p><div id="venn"></div></section></div>
+ <div><section class="card what"><h3 style="margin-bottom:8px">מה משנים?</h3><div class="seg"><button type="button" data-m="0">צלעות וזוויות</button><button type="button" data-m="1">אלכסונים</button></div><div id="ctls"></div></section>
+ <section class="card fam"><h3>תמיד נכון, בכל מקבילית</h3><ul class="facts" id="always"></ul><h3>נכון רק במקרים מיוחדים</h3><ul class="facts" id="special"></ul></section>
+</div></div>
+ <button type="button" class="btn main" id="prac" style="margin-top:16px">לתרגול</button>`;
+ $('#back').onclick=$('#prac').onclick=()=>go(UHOME);
+ const svg=$('.big-fig'),U=60,X=p=>365+p[0]*U,Y=p=>250-p[1]*U,F=v=>String(+v.toFixed(1)),F2=v=>String(+v.toFixed(2));
+ const INK='#14284B',C1='#C9480A',C2='#1F4FD8',GR='#0B7150';
+
+ /* פקדים */
+ const CT=[[['a','הצלע {AB}',2,6.5,.5],['b','הצלע {BC}',2,6.5,.5],['g','הזווית {∢D}',30,150,1]],[['e','האלכסון {AC}',3,10,.5],['f','האלכסון {BD}',3,10,.5],['t','הזווית בין האלכסונים',30,150,1]]];
+ const ang=k=>k==='g'||k==='t',twin={a:'b',b:'a',e:'f',f:'e'};
+ const vals=()=>({...s,...GEO.diag(s)});
+ function set(n,user=1){if(!GEO.fits(n))return false;s=n;draw();if(user)judge();return true}
+ function put(k,v,step){ // step: לחיצה על פלוס/מינוס
+  const now=vals(),c=CT[mode].find(c=>c[0]===k);v=Math.max(c[2],Math.min(c[3],v));
+  if(ang(k)){if(!step&&Math.abs(v-90)<=2)v=90}
+  else if(Math.abs(v-now[twin[k]])<.26&&Math.abs(now[twin[k]]-now[k])>1e-6)v=now[twin[k]];
+  stop();set(k in BASE?{...s,[k]:v}:GEO.fromDiag({e:now.e,f:now.f,t:now.t,[k]:v}))||draw()}
+ function controls(){
+  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mode));
+  $('#ctls').innerHTML=CT[mode].map(([k,l,a,b,st])=>`<div class="ctl"><label for="r${k}">${math(l)}</label><output id="o${k}"></output><button type="button" data-d="${k}" data-v="1" aria-label="להגדיל">+</button><input type="range" id="r${k}" min="${a}" max="${b}" step="${ang(k)?1:.1}"><button type="button" data-d="${k}" data-v="-1" aria-label="להקטין">−</button></div>`).join('');
+  CT[mode].forEach(([k,,,,st])=>{const r=$('#r'+k);r.oninput=()=>put(k,ang(k)?+r.value:Math.round(r.value/st)*st)});
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d,q=ang(k)?5:.5,v=vals()[k]/q;put(k,(b.dataset.v>0?Math.floor(v+1e-6)+1:Math.ceil(v-1e-6)-1)*q,1)})}
+ const setMode=m=>{mode=m;if(m){show.d=1;show.s=1;show.h=0}controls();draw()};
+ $$('[data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+ $$('[data-s]').forEach(b=>b.onclick=()=>{show[b.dataset.s]^=1;draw()});
+
+ /* מעבר מונפש לצורה */
+ function stop(){cancelAnimationFrame(anim)}
+ function morph(n){stop();const o={...s},t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;
+  const step=t=>{if(!svg.isConnected)return;const q=Math.min(1,(t-t0)/T),z=q<0?0:q*q*(3-2*q);if(q>=1)s={...n};else s={a:o.a+(n.a-o.a)*z,b:o.b+(n.b-o.b)*z,g:o.g+(n.g-o.g)*z};draw();if(q<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+ $$('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,m=Math.max(2,Math.min(5.5,s.a)),slant=GEO.right(s)?60:s.g,h=GEO.equal(s);
+  morph(k===0?BASE:k===1?{a:h?6:s.a,b:h?4:s.b,g:90}:k===2?{a:m,b:m,g:slant}:{a:m,b:m,g:90})});
+
+ /* גרירה */
+ function drag(n,x,y){let v={...s};
+  if(n==='L'||n==='R'){let a=Math.round((n==='R'?2*x:-2*x)*10)/10;a=Math.max(2,Math.min(6.5,a));if(Math.abs(a-s.b)<.22)a=s.b;v.a=a}
+  else{if(n==='C'||n==='D'){x=-x;y=-y}const A=n==='A'||n==='C',dx=2*x+(A?s.a:-s.a),dy=Math.max(.3,2*y);let g=Math.atan2(dy,dx)/R,b=Math.hypot(dx,dy);
+   g=Math.abs(g-90)<3?90:Math.round(g);b=Math.abs(b-s.a)<.22?s.a:Math.round(b*10)/10;v.b=Math.max(2,Math.min(6.5,b));v.g=Math.max(30,Math.min(150,g))}
+  set(v)}
+ $$('.knob').forEach(g=>{const n=g.dataset.n;
+  g.onpointerdown=e=>{stop();g.setPointerCapture(e.pointerId);e.preventDefault();g.focus({preventScroll:true})};
+  g.onpointermove=e=>{if(!g.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect(),z=854/r.width;drag(n,((e.clientX-r.left)*z-427)/U,(250-(e.clientY-r.top)*z)/U)};
+  g.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!m)return;e.preventDefault();stop();
+   if(n==='L'||n==='R'){if(m[0])set({...s,a:Math.max(2,Math.min(6.5,Math.round((s.a+(n==='R'?.1:-.1)*m[0])*10)/10))})}
+   else{const up=n==='A'||n==='B'?1:-1;set(m[0]?{...s,g:Math.round(s.g-2*m[0]*up)}:{...s,b:Math.max(2,Math.min(6.5,Math.round((s.b+.1*m[1]*up)*10)/10))})}}});
+
+ /* ציור */
  function draw(){
-  const w=cx-D[0],B=[A[0]+w,A[1]],Cc=[cx,D[1]],d=Math.round(Math.atan2(D[1]-A[1],A[0]-D[0])/R),o=180-d,O=[(A[0]+cx)/2,(A[1]+D[1])/2];
-  const T=(x,y,t,c='#14284B')=>`<text x="${x}" y="${y}" dy=".33em" fill="${c}" font-weight="700">${t}</text>`,len=v=>(v/20).toFixed(1),f1='#C9480A',f2='#1F4FD8';
-  let s=`<path d="M${A}L${B}L${Cc}L${D}Z" fill="#FFC94D" fill-opacity=".4" stroke="#14284B" stroke-width="2.5"/>`;
-  if(m===0){const at=(v,p,q,t,c)=>{const u=unit(v,p),n=unit(v,q),b=[u[0]+n[0],u[1]+n[1]],h=Math.hypot(...b)||1,r=24+Math.abs(b[0]/h)*8;return T(v[0]+b[0]/h*r,v[1]+b[1]/h*r,t+'°',c)};s+=at(A,D,B,o,f1)+at(Cc,D,B,o,f1)+at(D,A,Cc,d,f2)+at(B,A,Cc,d,f2)}
-  else if(m===1){const a=len(w),b=len(Math.hypot(A[0]-D[0],A[1]-D[1])),u=unit(D,A);s+=T((A[0]+B[0])/2,A[1]+15,a,f1)+T((D[0]+cx)/2,D[1]-14,a,f1)+T((A[0]+D[0])/2-u[1]*-22,(A[1]+D[1])/2+u[0]*8,b,f2)+T((B[0]+cx)/2-u[1]*22,(A[1]+D[1])/2-u[0]*8,b,f2)}
-  else{const a=len(Math.hypot(A[0]-O[0],A[1]-O[1])),b=len(Math.hypot(B[0]-O[0],B[1]-O[1])),q=(p,t,c)=>{const u=unit(O,p),z=[(p[0]+O[0])/2,(p[1]+O[1])/2];return`<rect x="${z[0]-15}" y="${z[1]-10}" width="30" height="20" rx="5" fill="#fff"/>`+T(z[0],z[1],t,c)};s+=`<path d="M${A}L${Cc}M${B}L${D}" stroke="#14284B" stroke-width="1.6"/>`+q(A,a,f1)+q(Cc,a,f1)+q(B,b,f2)+q(D,b,f2)+T(O[0],O[1]-15,'O')}
-  s+=T(A[0],A[1]-24,'A')+T(B[0]+10,B[1]-13,'B')+T(cx+4,D[1]+24,'C')+T(D[0]-10,D[1]+13,'D');
-  inn.innerHTML=s;$('[data-k=A]',box).setAttribute('transform',`translate(${A})`);$('[data-k=C]',box).setAttribute('transform',`translate(${Cc})`)}
- const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
- const move=(k,x,y)=>{if(k==='A'){A=[cl(x,40,320-(cx-D[0])),cl(y,38,100)]}else cx=cl(x,130,Math.min(250,320-A[0]+D[0]));draw()};
- $$('.knob',box).forEach(g=>{const k=g.dataset.k;
-  g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);e.preventDefault()};
-  g.onpointermove=e=>{if(!g.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect(),z=340/r.width;move(k,(e.clientX-r.left)*z,(e.clientY-r.top)*z)};
-  g.onkeydown=e=>{const v={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(v){e.preventDefault();move(k,(k==='A'?A[0]:cx)+v[0],A[1]+v[1])}}});
- const mode=i=>{m=i;$$('.seg button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#say').innerHTML=math(say[i]);draw()};
- $$('.seg button').forEach((b,i)=>b.onclick=()=>mode(i));mode(0)}
+  const P=GEO.pts(s),d=GEO.diag(s),k=GEO.kind(s),rt=GEO.right(s),eq=GEO.equal(s),sd=rt||Math.abs(d.e-d.f)<.005,pp=Math.abs(d.t-90)<.05,Q={};for(const n in P)Q[n]=[X(P[n]),Y(P[n])];
+  const O=[365,250],cb=eq?C1:C2,ca=rt?C1:C2;let o='';
+  const T=(x,y,t,c,sz=38,bg)=>{const w=String(t).length*sz*.5+14;o+=(bg?`<rect x="${x-w/2}" y="${y-sz*.6}" width="${w}" height="${sz*1.2}" rx="8" fill="#fff"/>`:'')+`<text x="${x}" y="${y}" dy=".34em" fill="${c}" font-size="${sz}" font-weight="700">${t}</text>`};
+  const L=(a,b,c,w=5,x='')=>{o+=`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" ${x}/>`};
+  const sq=(v,p,q,c,r=26)=>{const u=unit(v,p),w=unit(v,q);o+=`<path d="M${v[0]+u[0]*r} ${v[1]+u[1]*r}l${w[0]*r} ${w[1]*r}L${v[0]+w[0]*r} ${v[1]+w[1]*r}" stroke="${c}" stroke-width="4" fill="none"/>`};
+  o+=`<path d="M${Q.A}L${Q.B}L${Q.C}L${Q.D}Z" fill="#FFC94D" fill-opacity=".38"/>`;
+  if(show.d){L(Q.A,Q.C,INK,3.5);L(Q.B,Q.D,INK,3.5)}
+  if(show.h){const f=[Q.A[0],Q.D[1]];if(f[0]<Q.D[0]||f[0]>Q.C[0])L(f,f[0]<Q.D[0]?Q.D:Q.C,GR,3,'stroke-dasharray="4 10"');L(Q.A,f,GR,5,'stroke-dasharray="12 10"');if(!rt)sq(f,Q.A,[f[0]+50,f[1]],GR,22)}
+  L(Q.A,Q.B,show.s?C1:INK,6);L(Q.D,Q.C,show.s?C1:INK,6);L(Q.A,Q.D,show.s?cb:INK,6);L(Q.B,Q.C,show.s?cb:INK,6);
+  if(show.g)for(const[v,p,q,t,c]of[['A','D','B',180-s.g,C1],['C','B','D',180-s.g,C1],['D','A','C',s.g,ca],['B','A','C',s.g,ca]]){
+   const u=unit(Q[v],Q[p]),w=unit(Q[v],Q[q]),b=unit([0,0],[u[0]+w[0],u[1]+w[1]]),r=42;
+   if(rt)sq(Q[v],Q[p],Q[q],c,36);else{const cr=u[0]*w[1]-u[1]*w[0];o+=`<path d="M${Q[v][0]+u[0]*r} ${Q[v][1]+u[1]*r}A${r} ${r} 0 0 ${cr>0?1:0} ${Q[v][0]+w[0]*r} ${Q[v][1]+w[1]*r}" stroke="${c}" stroke-width="4" fill="none"/>`}
+   if(show.d){const X1=v==='A'||v==='D'?-1:1,Y1=v==='A'||v==='B'?-1:1;T(Q[v][0]+X1*82,Q[v][1]+Y1*34,Math.round(t)+'°',c,35);continue}
+   const l=Math.max(82,Math.min(118,34/Math.sin(Math.min(t,180-t/2)*R/2)));T(Q[v][0]+b[0]*l*(1+.12*Math.abs(b[0])),Q[v][1]+b[1]*l,Math.round(t)+'°',c,35)}
+  if(show.s){const u=unit(Q.D,Q.A),n=[u[1]*-1,u[0]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],l=m(Q.A,Q.D),r=m(Q.B,Q.C),sg=n[0]<0?1:-1;
+   T(...((z)=>[z[0],z[1]-32])(m(Q.A,Q.B)),F(s.a),C1);T(...((z)=>[z[0],z[1]+36])(m(Q.D,Q.C)),F(s.a),C1);const il=show.h&&s.g>90?-1:1;T(l[0]+n[0]*sg*56*il,l[1]+n[1]*sg*56*il,F(s.b),cb);T(r[0]-n[0]*sg*56,r[1]-n[1]*sg*56,F(s.b),cb)}
+  if(show.d){const c=sd?C1:C2,z=(p,t,c)=>T(p[0]*.5+O[0]*.5,p[1]*.5+O[1]*.5,F(t/2),c,33,1);z(Q.A,d.e,C1);z(Q.C,d.e,C1);z(Q.B,d.f,c);z(Q.D,d.f,c);
+   if(pp)sq(O,Q.A,Q.B,GR,24);T(O[0],O[1]+34,'O',INK,32)}
+  if(show.h)T(Q.A[0]+(s.g>90?-46:46),O[1]+(show.d?58:0),F2(s.b*sin(s.g)),GR,33,1);
+  for(const n in Q){const x=n==='A'||n==='D'?-1:1,y=n==='A'||n==='B'?-1:1;T(Q[n][0]+x*26,Q[n][1]+y*34,n,INK,40)}
+  $('#shape').innerHTML=o;
+  const N={...Q,L:[(Q.A[0]+Q.D[0])/2,250],R:[(Q.B[0]+Q.C[0])/2,250]};$$('.knob').forEach(g=>g.setAttribute('transform',`translate(${N[g.dataset.n]})`));
+  svg.setAttribute('aria-label',KINDS[k]);
+  $$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!!show[b.dataset.s]));
+  const w=math(WHY[k]);if($('#why').dataset.k!=k){$('#why').dataset.k=k;$('#why').innerHTML=w}
+  const V=vals();for(const[c]of CT[mode]){const r=$('#r'+c);r.value=V[c];$('#o'+c).textContent=ang(c)?F(V[c]).replace(/\.\d$/,pp||rt?'':'$&')+'°':F(V[c])}
+  if(ang(CT[mode][2][0]))$('#o'+CT[mode][2][0]).textContent=Math.round(V[CT[mode][2][0]])+'°';
+  const li=(y,t,x)=>`<li class="${y?'y':''}"><span><span class="vh">${y?'מתקיים: ':'לא מתקיים: '}</span>${math(t)}<small>${math(x)}</small></span></li>`;
+  const g=Math.round(s.g),ne=!sd&&F(d.e)===F(d.f)?F2:F,tt=pp?90:Math.round(d.t)===90?+d.t.toFixed(1):Math.round(d.t),h=s.b*sin(s.g);
+  $('#always').innerHTML=li(1,'צלעות נגדיות מקבילות ושוות',`{AB = DC = ${F(s.a)}}, {AD = BC = ${F(s.b)}}`)+li(1,'זוויות נגדיות שוות',`{∢A = ∢C = ${180-g}°}, {∢B = ∢D = ${g}°}`)+li(1,'סכום זוויות סמוכות הוא {180°}',`{${180-g}° + ${g}° = 180°}`)+li(1,'האלכסונים חוצים זה את זה',`{AO = OC ≈ ${F2(d.e/2)}}, {BO = OD ≈ ${F2(d.f/2)}}`)+li(1,'היקף ושטח',`היקף: {2 · (${F(s.a)} + ${F(s.b)}) ≈ ${F(2*(s.a+s.b))}}, שטח: {${F(s.a)} · ${F2(h)} ≈ ${F(s.a*h)}}`);
+  $('#special').innerHTML=li(rt,'כל הזוויות ישרות',rt?'לכן זה מלבן':'קורה במלבן ובריבוע')+li(sd,'האלכסונים שווים',`{AC ≈ ${ne(d.e)}}, {BD ≈ ${ne(d.f)}} · ${sd?'לכן זה מלבן':'קורה במלבן ובריבוע'}`)+li(eq,'כל הצלעות שוות',eq?'לכן זה מעוין':'קורה במעוין ובריבוע')+li(pp,'האלכסונים מאונכים',`הזווית ביניהם: {${tt}°} · ${pp?'לכן זה מעוין':'קורה במעוין ובריבוע'}`)+li(eq,'האלכסונים חוצים את הזוויות',eq?'כל אלכסון מחלק את הזווית לשתי זוויות שוות':'קורה במעוין ובריבוע');
+  const c=i=>i===k?'#FFC94D':'#fff',tx=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+  $('#venn').innerHTML=`<svg class="venn" viewBox="0 0 420 220" role="img" aria-label="כל המלבנים והמעוינים הם מקביליות. ריבוע הוא גם מלבן וגם מעוין." font-size="20" font-weight="700" text-anchor="middle" fill="${INK}" style="direction:rtl"><rect x="3" y="3" width="414" height="214" rx="26" fill="${c(0)}" stroke="${INK}" stroke-width="3"/>${tx(210,34,'מקביליות')}<ellipse cx="275" cy="130" rx="122" ry="74" fill="${c(1)}" stroke="${INK}" stroke-width="3"/><ellipse cx="145" cy="130" rx="122" ry="74" fill="${c(2)}" stroke="${INK}" stroke-width="3"/><path d="M210 67.4A122 74 0 0 1 210 192.6A122 74 0 0 1 210 67.4Z" fill="${c(3)}" stroke="${INK}" stroke-width="3"/>${tx(333,137,'מלבנים')}${tx(87,137,'מעוינים')}${tx(210,137,'ריבועים')}</svg>`}
+
+ /* משימות */
+ function judge(){if(mis<0||won||!MISSIONS[mis])return;const M=MISSIONS[mis];if(M.k.includes(GEO.kind(s))){won=true;mission()}}
+ function start(i){mis=i;won=false;if(MISSIONS[i]){setMode(MISSIONS[i].m);stop();s={...BASE};draw()}mission()}
+ function mission(){const b=$('#mis'),M=MISSIONS[mis],n=MISSIONS.length;
+  if(mis<0)b.innerHTML=`<h3>משימות גילוי</h3><p>${n} משימות קצרות. בכל אחת משנים את המקבילית ומגלים כלל.</p><button type="button" class="btn main">להתחיל</button>`;
+  else if(!M)b.innerHTML=`<h3>גיליתם את כל הכללים</h3><p>מלבן, מעוין וריבוע הם סוגים מיוחדים של מקבילית.</p><button type="button" class="btn">להתחיל שוב</button>`;
+  else b.innerHTML=`<p class="num">משימה ${mis+1} מתוך ${n}</p><p aria-live="polite">${math(M.q)}</p>${won?`<div class="msg ok" role="status"><b>נכון!</b><p>${math(M.r)}</p></div><button type="button" class="btn main">${mis+1<n?'למשימה הבאה':'לסיום'}</button>`:'<button type="button" class="btn">לדלג</button>'}`;
+  $('.btn',b).onclick=()=>start(M||mis<0?mis+1:0)}
+ controls();draw();mission()}
 
 const num=s=>{s=s.replace(/[‎‏\s°]/g,'').replace(',','.').replace(/^[xy]=/i,'');return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
 const shuffle=a=>{a=a.slice();do{for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));return a};
@@ -338,7 +484,7 @@ function exercise(ti,n){
  $('#hint').onclick=()=>{s.h=1;save();$('#hint').hidden=true;fb.innerHTML=hintBox()};
  $('#next').onclick=()=>go(`#/t/${ti}/${n+1}`);
  $('#again').onclick=()=>{delete S[e.id];save();route()};
- $('#back').onclick=()=>go('#/');
+ $('#back').onclick=()=>go(UHOME);
  $$('[data-i]').forEach(b=>b.onclick=()=>go(`#/t/${ti}/${b.dataset.i}`));
  if(fin){end();fb.innerHTML=solBox()}else if(s.h){$('#hint').hidden=true;fb.innerHTML=hintBox()}}
 
@@ -348,7 +494,7 @@ function topicEnd(ti){
  ${left?'<button type="button" class="btn main" id="go">להשלים את התרגילים שנשארו</button>':ti+1<TOPICS.length?`<button type="button" class="btn main" id="nt">לנושא הבא: ${TOPICS[ti+1].t}</button>`:''}
  ${weak.length?`<button type="button" class="btn" id="weak">לתרגל שוב ${weak.length===1?'תרגיל אחד':weak.length+' תרגילים'} שהיו קשים</button>`:''}<button type="button" class="btn" id="sum">לסיכום שלי</button><button type="button" class="link" id="back">כל הנושאים</button></section>`;
  const on=(i,f)=>{const b=$(i);if(b)b.onclick=f};
- on('#go',()=>go(`#/t/${ti}/${nextOpen(ti)}`));on('#nt',()=>go(`#/t/${ti+1}/${nextOpen(ti+1)}`));on('#sum',()=>go('#/sum'));on('#back',()=>go('#/'));
+ on('#go',()=>go(`#/t/${ti}/${nextOpen(ti)}`));on('#nt',()=>go(`#/t/${ti+1}/${nextOpen(ti+1)}`));on('#sum',()=>go('#/sum'));on('#back',()=>go(UHOME));
  on('#weak',()=>{weak.forEach(e=>delete S[e.id]);save();go(`#/t/${ti}/${nextOpen(ti)}`)})}
 
 function summary(){
@@ -357,8 +503,8 @@ function summary(){
  <div class="sum">${TOPICS.map(t=>`<div><b>${t.t}</b><span>${pts(t.e)}/${t.e.length*2}</span><span class="track"><i style="width:${pts(t.e)/t.e.length*50}%"></i></span></div>`).join('')}</div>
  <p class="note">צלמו את המסך ושלחו למורה.</p></section>
  <div class="stack" style="margin-top:16px"><button type="button" class="btn main" id="back">להמשיך לתרגל</button><button type="button" class="btn" id="reset">למחוק הכול ולהתחיל מחדש</button></div>`;
- $('#back').onclick=()=>go('#/');
- $('#reset').onclick=()=>{if(confirm('למחוק את כל הנקודות ולהתחיל מחדש? אי אפשר לבטל את זה.')){S={};save();go('#/')}}}
+ $('#back').onclick=()=>go(UHOME);
+ $('#reset').onclick=()=>{if(confirm('למחוק את כל הנקודות ולהתחיל מחדש? אי אפשר לבטל את זה.')){S={};save();go(UHOME)}}}
 route();
 </script>
 <style>
@@ -382,13 +528,13 @@ const KEY='makbilit-notes',box=document.getElementById('tnotes');let L=[],on=fal
 try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){flash='הדפדפן לא מאפשר לשמור. העתיקו את ההערות לפני שסוגרים.'}};
 const page=()=>location.hash.replace(/^#\/?/,'')||'home';
-const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):a[0]==='sum'?'הסיכום שלי':'הדף הראשי'};
+const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':'דף הבית'};
 const path=el=>{const r=[];while(el!==app&&el.parentElement){r.unshift([...el.parentElement.children].indexOf(el)+1);el=el.parentElement}return r.join('.')};
 const find=p=>{let e=app;if(p)for(const i of p.split('.')){const c=e.children[i-1];if(!c)return e;e=c}return e};
 const spot=n=>{const r=find(n.el).getBoundingClientRect();return[r.left+scrollX+r.width*n.x,r.top+scrollY+r.height*n.y]};
 const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;if(tag==='button')e.type='button';return e};
 const btn=(t,f,main)=>{const b=mk('button','btn'+(main?' main':''),t);b.onclick=f;return b};
-function text(){return'הערות לאתר המקבילית ('+L.length+')\n'+L.map((n,i)=>`\n${i+1}. ${where(n.page)}${n.about?` | על: "${n.about}"`:''}\n   הערה: ${n.text}\n   [${n.page} @ ${n.el||'0'}]`).join('\n')}
+function text(){return'הערות לאתר ('+L.length+')\n'+L.map((n,i)=>`\n${i+1}. ${where(n.page)}${n.about?` | על: "${n.about}"`:''}\n   הערה: ${n.text}\n   [${n.page} @ ${n.el||'0'}]`).join('\n')}
 async function copy(){const t=text();let ok=false;
  try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=mk('textarea');a.value=t;box.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
  flash=ok?'ההערות הועתקו. עכשיו הדביקו אותן בשיחה עם Claude.':'ההעתקה לא הצליחה. נסו שוב.';draw()}
@@ -409,14 +555,14 @@ function draw(){
 function keep(){const a=box.querySelector('textarea');if(!cur||!a)return;const t=a.value.trim();if(!t)return;cur.text=t;if(!L.includes(cur))L.push(cur);save()}
 function add(e){if(cur){keep();cur=null;draw();return}
  const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>app.contains(x))||app;
- const el=hit.closest('.fig,.play svg,.topic,.opt,.f,.msg,.btn,button,p,h1,h2,.card,main')||app,r=el.getBoundingClientRect();
- const lab=el.matches('svg')?(el.matches('.fig')?'הסרטוט':'המקבילית שאפשר לגרור'):el===app?'':el.textContent.replace(/[‎‏]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+ const el=hit.closest('.fig,.lab svg,.ctl,li,h3,.why,.topic,.opt,.f,.msg,.btn,button,p,h1,h2,.card,main')||app,r=el.getBoundingClientRect();
+ const lab=el.matches('svg')?(el.matches('.fig')?'הסרטוט':(el.matches('.venn')?'תרשים המשפחה':'השרטוט במעבדה')):el===app?'':el.textContent.replace(/[‎‏]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
  cur={page:page(),el:path(el),x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3),about:lab,text:''};draw()}
 function toggle(){keep();cur=null;on=!on;draw()}
 addEventListener('keydown',e=>{
  if(on&&e.key==='Escape'){e.preventDefault();if(cur){cur=null;draw()}else toggle();return}
  if(e.code!=='KeyN'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('textarea'))return;
- if(e.target.closest('input')&&e.target.value)return;
+ if(e.target.closest('input:not([type=range])')&&e.target.value)return;
  e.preventDefault();toggle()});
 addEventListener('hashchange',()=>{if(on){keep();cur=null;draw()}});
 addEventListener('resize',()=>{if(on&&!cur)draw()});
