@@ -288,14 +288,15 @@ const go=h=>{if(location.hash===h)route();else location.hash=h};
 function route(){
  const a=location.hash.slice(2).split('/');app.className=a[1]==='lab'?'wide':'';
  if(a[0]==='t'&&TOPICS[a[1]]){const n=+a[2];TOPICS[a[1]].e[n]?exercise(+a[1],n):topicEnd(+a[1])}
- else if(a[0]==='sum')summary();else if(a[0]==='makbilit')a[1]==='lab'?labPage():a[1]==='practice'?practicePage():unitPage();else home();
+ else if(a[0]==='sum')summary();else if(a[0]==='makbilit')a[1]==='lab'?labPage():a[1]==='practice'?practicePage():unitPage();else if(a[0]==='parabola')parabolaPage();else home();
  scrollTo(0,0);const h=$('h1,h2');if(h&&route.ran){h.tabIndex=-1;h.focus({preventScroll:true})}route.ran=1}
 addEventListener('hashchange',route);
 const icon=i=>`<svg viewBox="0 0 52 40" fill="none" stroke="#14284B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${i.replace('class="a"','stroke="#C9480A" stroke-width="3"').replace('class="f"','fill="#FFC94D"')}</svg>`;
 const nextOpen=i=>{const n=TOPICS[i].e.findIndex(e=>!done(e));return n<0?TOPICS[i].e.length:n};
 
 /* ---------- נושאי האתר: כדי להוסיף נושא מוסיפים כאן שורה ועמוד משלו ---------- */
-const UNITS=[{id:'makbilit',t:'מקבילית',d:'לימוד ותרגול',i:'<path class="f" d="M8 32 18 8h26L34 32z"/>'}];
+const UNITS=[{id:'makbilit',t:'מקבילית',d:'לימוד ותרגול',i:'<path class="f" d="M8 32 18 8h26L34 32z"/>'},
+ {id:'parabola',t:'פרבולה',d:'לימוד ותרגול',i:'<path d="M4 27h44"/><path class="a" d="M10 5Q26 61 42 5"/>'}];
 const UHOME='#/makbilit',UPRAC=UHOME+'/practice';
 
 function home(){
@@ -312,6 +313,14 @@ function unitPage(){
  <span>משנים צלעות, זוויות ואלכסונים, ורואים איך מקבילית הופכת למלבן, למעוין ולריבוע.</span><span class="cta">ללמוד</span></button>
  <button type="button" class="hero alt" id="prac"><b>תרגול</b><span>${TOPICS.map(t=>t.t).join(' · ')}</span>${c?`<span>צברתם ${pts(ALL)} נקודות</span>`:'<span>פותרים ומקבלים משוב מיידי, רמזים ופתרונות.</span>'}<span class="cta">${c?'להמשיך לתרגל':'לתרגל'}</span></button>`;
  $('#back').onclick=()=>go('#/');$('#lab').onclick=()=>go(UHOME+'/lab');$('#prac').onclick=()=>go(UPRAC)}
+
+function parabolaPage(){
+ app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לדף הבית</button></div><h1>פרבולה</h1>
+ <button type="button" class="hero" id="learn"><b>לימוד</b>
+ <svg viewBox="0 0 420 110" fill="none" stroke="#FFC94D" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M20 66h380" stroke="#fff" stroke-width="2.5"/><path d="M50 8Q120 190 190 8M230 102Q300 -80 370 102"/></svg>
+ <span>הגרף הוא שביל וציר ה־x הוא פני הים. רואים איפה הפונקציה חיובית או שלילית, ואיפה היא עולה או יורדת.</span><span class="cta">ללמוד</span></button>
+ <button type="button" class="hero alt" id="prac"><b>תרגול</b><span>חיוביות ושליליות · עלייה וירידה · קודקוד · נקודות חיתוך</span><span>שאלות עם משוב מיידי ורמזים, ומבחן תרגול עם ציון בסוף.</span><span class="cta">לתרגל</span></button>`;
+ $('#back').onclick=()=>go('#/');$('#learn').onclick=()=>{location.href='parabola/index.html'};$('#prac').onclick=()=>{location.href='parabola/practice.html'}}
 
 function practicePage(){
  const c=cnt(ALL);
@@ -535,7 +544,8 @@ const KEY='makbilit-notes',box=document.getElementById('tnotes');let L=[],on=fal
 try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){flash='הדפדפן לא מאפשר לשמור. העתיקו את ההערות לפני שסוגרים.'}};
 const page=()=>location.hash.replace(/^#\/?/,'')||'home';
-const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':p==='makbilit/practice'?'עמוד התרגול':'דף הבית'};
+const PARA={parabola:'עמוד הפרבולה','parabola/learn':'לימוד פרבולה','parabola/practice':'תרגול פרבולה','parabola/quiz':'מבחן פרבולה'};
+const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':p==='makbilit/practice'?'עמוד התרגול':PARA[p]||'דף הבית'};
 const path=el=>{const r=[];while(el!==app&&el.parentElement){r.unshift([...el.parentElement.children].indexOf(el)+1);el=el.parentElement}return r.join('.')};
 const find=p=>{let e=app;if(p)for(const i of p.split('.')){const c=e.children[i-1];if(!c)return e;e=c}return e};
 const spot=n=>{const r=find(n.el).getBoundingClientRect();return[r.left+scrollX+r.width*n.x,r.top+scrollY+r.height*n.y]};
