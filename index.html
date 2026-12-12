@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מתמטיקה לכיתה ט׳</title>
+<title>מתמטיקה</title>
 <meta name="description" content="לומדים מתמטיקה עם שרטוטים אינטראקטיביים ומתרגלים עם משוב מיידי">
 <meta name="theme-color" content="#14284B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 7h20l-8 18H2z' fill='%23FFC94D' stroke='%2314284B' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26h28V9z' fill='%23FFC94D' stroke='%2314284B' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#14284B;--soft:#51617F;--paper:#F4F8FC;--grid:#DDE8F3;--card:#fff;--line:#C9D6E5;--blue:#1F4FD8;--sun:#FFC94D;--fire:#C9480A;--ok:#0B7150;--okbg:#E3F5EE;--bad:#B3204D;--badbg:#FCE9EF;--hint:#FFF5DA}
 *{box-sizing:border-box}
@@ -139,388 +139,42 @@ input:disabled,button:disabled{opacity:1;cursor:default;color:var(--ink);-webkit
 <noscript>כדי לתרגל צריך להפעיל JavaScript בדפדפן.</noscript>
 <script>
 'use strict';
-/* ---------- נוסחאות: טקסט בתוך {סוגריים מסולסלים} מוצג משמאל לימין ---------- */
-const SYM={
- '∢':'<svg viewBox="0 0 13 13" role="img" aria-label="זווית"><path d="M12 1.5 1 6.5l11 5M8.2 1.4q2.4 5.1 0 10.2"/></svg>',
- '△':'<svg viewBox="0 0 14 13" role="img" aria-label="משולש"><path d="M7 1 13 12H1z"/></svg>',
- '∥':'<svg viewBox="0 0 9 13" role="img" aria-label="מקביל ל"><path d="M2.5 0v13M6.5 0v13"/></svg>',
- '⊥':'<svg viewBox="0 0 13 13" role="img" aria-label="מאונך ל"><path d="M6.5 1v11M1 12h11"/></svg>',
- '≅':'<svg viewBox="0 0 13 13" role="img" aria-label="חופף ל"><path d="M1 4q2.8-3.4 5.5-1.2T12 2M1 7.6h11M1 11.4h11"/></svg>'};
-const math=s=>s.replace(/\{([^}]*)\}/g,(_,t)=>'<bdi class="m" dir="ltr">'+[...t].map(c=>c==='x'||c==='y'?`<i>${c}</i>`:SYM[c]||c).join('')+'</bdi>');
-const ps=a=>[].concat(a).map(t=>`<p>${math(t)}</p>`).join('');
-
-/* ---------- סרטוטים ---------- */
-const R=Math.PI/180, sin=d=>Math.sin(d*R), asin=v=>Math.asin(v)/R;
-const mid=(p,q,t=.5)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
-const unit=(p,q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/d,(q[1]-p[1])/d]};
-const para=(ab,ad,d)=>{const x=ad*Math.cos(d*R),y=ad*sin(d);return{A:[x,y],B:[x+ab,y],C:[ab,0],D:[0,0]}};
-const diag=(p,q,c)=>{const x=-(p*p+c*c-q*q)/(2*c),h=Math.sqrt(p*p-x*x);return{A:[x,h],B:[x+c,h],C:[-x,-h],D:[-x-c,-h],O:[0,0]}};
-class Fig{
- constructor(p,w=54,h=30){this.p=p;this.w=w;this.h=h;this.o=[];this.n={};this.fill='ABCD'}
- add(...a){this.o.push(a);return this}
- line(s){return this.add('l',s)}
- quad(){return this.line('ABCDA')}
- side(s,t,sg=1,off=3.2,at=.5){return this.add('s',s,t,sg,off,at)}
- ang(s,t='',r=4.4,tr=0){return this.add('a',s,t,r,tr)}
- right(s){return this.add('r',s)}
- tick(s,n=1,t=.5){return this.add('t',s,n,t)}
- dot(s){return this.add('d',s)}
- name(o){Object.assign(this.n,o);return this}
- grid(a){this.ax=a;return this}
- svg(label){
-  const P=this.p,V=Object.values(P),ax=this.ax;let X=V.map(v=>v[0]),Y=V.map(v=>v[1]);
-  if(ax){X.push(0,ax[0]);Y.push(0,ax[1])}
-  const x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(this.w/(x1-x0),this.h/(y1-y0));
-  const T=p=>[(p[0]-x0)*k,(y1-p[1])*k],Q={};for(const n in P)Q[n]=T(P[n]);
-  let bb=[0,0,(x1-x0)*k,(y1-y0)*k],g='',late='';const f=v=>v.toFixed(2);
-  const L=(a,b,w=.5,c='#14284B')=>{g+=`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="${c}" stroke-width="${w}"/>`};
-  const W=t=>t.length*1.95;
-  const txt=(x,y,t,c,sz=4.1)=>{const w=W(t)/2+.6;bb=[Math.min(bb[0],x-w),Math.min(bb[1],y-2.6),Math.max(bb[2],x+w),Math.max(bb[3],y+2.6)];
-   late+=`<text x="${f(x)}" y="${f(y)}" dy=".33em" fill="${c}" font-size="${sz}">${[...t].map(h=>h==='x'||h==='y'?`<tspan font-style="italic">${h}</tspan>`:h).join('')}</text>`};
-  if(ax){for(let i=0;i<=ax[0];i++)L(T([i,0]),T([i,ax[1]]),i?.18:.45,i?'#B9C8D9':'#14284B');
-   for(let j=0;j<=ax[1];j++)L(T([0,j]),T([ax[0],j]),j?.18:.45,j?'#B9C8D9':'#14284B');
-   for(let i=1;i<=ax[0];i++){const c=T([i,0]);txt(c[0],c[1]+2.8,''+i,'#51617F',3.2)}
-   for(let j=1;j<=ax[1];j++){const c=T([0,j]);txt(c[0]-2.4,c[1],''+j,'#51617F',3.2)}
-   let c=T([ax[0],0]);txt(c[0]+3,c[1],'x','#14284B');c=T([0,ax[1]]);txt(c[0],c[1]-3.2,'y','#14284B')}
-  if(this.fill)g+=`<path d="M${[...this.fill].map(n=>Q[n].map(f).join(' ')).join('L')}Z" fill="#FFC94D" fill-opacity=".28"/>`;
-  for(const o of this.o){const s=o[1];
-   if(o[0]==='l')for(let i=1;i<s.length;i++)L(Q[s[i-1]],Q[s[i]]);
-   else if(o[0]==='s'){const[,,t,sg,off,at]=o,u=unit(Q[s[0]],Q[s[1]]),m=mid(Q[s[0]],Q[s[1]],at),n=[u[1]*sg,-u[0]*sg],d=off+Math.abs(n[0])*Math.max(0,W(t)/2-1.2);txt(m[0]+n[0]*d,m[1]+n[1]*d,t,'#C9480A')}
-   else if(o[0]==='a'){const[,,t,r,tr]=o,v=Q[s[1]],A=n=>Math.atan2(Q[n][1]-v[1],Q[n][0]-v[0])/R;let a=A(s[0]),b=A(s[2]);if((b-a+720)%360>180)[a,b]=[b,a];
-    const sw=(b-a+720)%360,c=e=>[v[0]+r*Math.cos(e*R),v[1]+r*Math.sin(e*R)],p=c(a),q=c(a+sw);
-    g+=`<path d="M${p.map(f).join(' ')}A${r} ${r} 0 0 1 ${q.map(f).join(' ')}" stroke="#C9480A" stroke-width=".55"/>`;
-    if(t){const e=(a+sw/2)*R,d=tr||r+2.1+Math.abs(Math.cos(e))*Math.max(0,W(t)/2-.6);txt(v[0]+d*Math.cos(e),v[1]+d*Math.sin(e),t,'#C9480A')}}
-   else if(o[0]==='r'){const v=Q[s[1]],u=unit(v,Q[s[0]]),w=unit(v,Q[s[2]]),r=2.3,a=[v[0]+u[0]*r,v[1]+u[1]*r],b=[v[0]+w[0]*r,v[1]+w[1]*r],m=[a[0]+w[0]*r,a[1]+w[1]*r];L(a,m,.4);L(m,b,.4)}
-   else if(o[0]==='d')for(const n of s)g+=`<circle cx="${f(Q[n][0])}" cy="${f(Q[n][1])}" r=".9" fill="#14284B"/>`;
-   else if(o[0]==='t'){const u=unit(Q[s[0]],Q[s[1]]),m=mid(Q[s[0]],Q[s[1]],o[3]);for(let i=0;i<o[2];i++){const e=(i-(o[2]-1)/2)*1.1,c=[m[0]+u[0]*e,m[1]+u[1]*e];L([c[0]-u[1]*1.3,c[1]+u[0]*1.3],[c[0]+u[1]*1.3,c[1]-u[0]*1.3],.45,'#C9480A')}}}
-  const dir={A:115,B:65,C:-65,D:-115,E:-90,F:90,O:90,...this.n};
-  for(const n in Q){const a=dir[n]*R;txt(Q[n][0]+3.5*Math.cos(a),Q[n][1]-3.5*Math.sin(a),n,'#14284B')}
-  const vb=[bb[0]-1,bb[1]-1,bb[2]-bb[0]+2,bb[3]-bb[1]+2];
-  return `<svg class="fig" style="max-width:${Math.min(370,Math.round(vb[2]*5.6))}px" viewBox="${vb.map(f).join(' ')}" role="img" aria-label="${label}" fill="none" stroke-linecap="round" stroke-linejoin="round" font-family="Times New Roman,Times,serif" text-anchor="middle">${g}${late}</svg>`}
-}
-const fg=(p,w,h)=>new Fig(p,w,h).quad();
-const dg=(p,q,c,w,h)=>fg(diag(p,q,c),w,h).line('AC').line('BD');
-const wE=(p,x)=>{p.E=[x===undefined?p.A[0]:x,0];return p};
-const ht=(ab,ad,h)=>fg(wE(para(ab,ad,asin(h/ad)))).line('AE').right('AEC');
-
-/* ---------- תרגילים ---------- */
-const N=(l,a,u='')=>({k:'n',l,a,u}), G=(l,a)=>N(l,a,'°'), CM=(l,a)=>N(l,a,'ס״מ'), SQ=(l,a)=>N(l,a,'סמ״ר');
-const C=(l,o,a,row)=>({k:'c',l,o,a,row}), TF=(l,t)=>C(l,['נכון','לא נכון'],t?0:1,1), YN=(l,t)=>C(l,['כן','לא בהכרח'],t?0:1,1);
-const O=s=>({k:'o',s}); // s: [דרגה, טקסט]; סדר תקין = דרגות לא יורדות
-const P='נתונה מקבילית {ABCD}. ',K='אלכסוני המקבילית {ABCD} נפגשים בנקודה {O}. ';
-const OPPA='זוויות נגדיות במקבילית שוות',OPPS='צלעות נגדיות במקבילית שוות',ALT='זוויות מתחלפות בין ישרים מקבילים',VER='זוויות קודקודיות',COM='צלע משותפת',GIV='נתון';
-// q שאלה, f סרטוט, p שדות, h רמז, s פתרון
-const TOPICS=[
-{t:'זוויות',d:'זוויות נגדיות וסמוכות',i:'<path d="M8 32 18 8h26L34 32z"/><path class="a" d="M8 32m9 0a9 9 0 0 0-5.5-8.3"/>',e:[
- {q:[P+'{∢D = 50°}.','חשבו את שאר זוויות המקבילית.'],f:fg(para(8,5,50)).ang('ADC','50°'),p:[G('{∢A}',130),G('{∢B}',50),G('{∢C}',130)],h:'זוויות נגדיות שוות, וזוויות סמוכות משלימות ל־{180°}.',s:['{∢B = ∢D = 50°} (נגדיות)','{∢A = ∢C = 180° − 50° = 130°}']},
- {q:[P+'{∢A = 118°}.','חשבו את שאר זוויות המקבילית.'],f:fg(para(8,4.6,62)).ang('DAB','118°',3),p:[G('{∢B}',62),G('{∢C}',118),G('{∢D}',62)],h:'הזווית {∢C} נגדית ל־{∢A}. הזוויות {∢B} ו־{∢D} סמוכות לה.',s:['{∢C = ∢A = 118°}','{∢B = ∢D = 180° − 118° = 62°}']},
- {q:[P+'בכל סעיף נתונה זווית אחת. חשבו את הזווית המבוקשת.'],f:fg(para(8,5,60)),p:[G('אם {∢A = 110°}, אז {∢B =}',70),G('אם {∢B = 35°}, אז {∢A =}',145),G('אם {∢C = 142°}, אז {∢A =}',142)],h:'בכל סעיף בדקו בסרטוט: האם שתי הזוויות נגדיות או סמוכות?',s:['{∢B = 180° − 110° = 70°} (סמוכות)','{∢A = 180° − 35° = 145°} (סמוכות)','{∢A = ∢C = 142°} (נגדיות)']},
- {q:[P+'{∢A + ∢C = 220°}.','חשבו את זוויות המקבילית.'],f:fg(para(7,4.5,70)),p:[G('{∢A}',110),G('{∢B}',70)],h:'הזוויות {∢A} ו־{∢C} נגדיות, לכן הן שוות. מה חצי מ־{220°}?',s:['{∢A = ∢C = 220° : 2 = 110°}','{∢B = 180° − 110° = 70°}']},
- {q:[P+'הזווית {∢A} גדולה ב־{40°} מהזווית {∢D}.','חשבו את זוויות המקבילית.'],f:fg(para(8,5,70)),p:[G('{∢A}',110),G('{∢D}',70)],h:'סמנו {∢D = x}. אז {∢A = x + 40°}, וסכומן {180°}.',s:['{x + x + 40° = 180°}','{2x = 140°}, {x = 70°}','{∢D = 70°}, {∢A = 110°}']},
- {q:[P+'הזווית {∢A} גדולה פי {3} מהזווית {∢D}.','חשבו את זוויות המקבילית.'],f:fg(para(9,5,45)),p:[G('{∢A}',135),G('{∢D}',45)],h:'סמנו {∢D = x}. אז {∢A = 3x}, וסכומן {180°}.',s:['{x + 3x = 180°}','{4x = 180°}, {x = 45°}','{∢D = 45°}, {∢A = 135°}']},
- {q:[P+'{∢D = x}, {∢A = 2x + 30°}.','מצאו את {x} ואת זוויות המקבילית.'],f:fg(para(9,5,50)).ang('DAB','2x+30°',3).ang('ADC','x'),p:[G('{x}',50),G('{∢A}',130),G('{∢B}',50)],h:'הזוויות {∢A} ו־{∢D} סמוכות, לכן סכומן {180°}.',s:['{x + 2x + 30° = 180°}','{3x = 150°}, {x = 50°}','{∢A = 2 · 50° + 30° = 130°}, {∢B = ∢D = 50°}']},
- {q:[P+'{∢B = 3x − 10°}, {∢D = x + 50°}.','מצאו את {x} ואת זוויות המקבילית.'],f:fg(para(9,5.5,80)).ang('ADC','x+50°',3,9.5).ang('ABC','3x−10°',3,10),p:[G('{x}',30),G('{∢B}',80),G('{∢A}',100)],h:'הזוויות {∢B} ו־{∢D} נגדיות, לכן הן שוות. כתבו משוואה.',s:['{3x − 10° = x + 50°}','{2x = 60°}, {x = 30°}','{∢B = 3 · 30° − 10° = 80°}, {∢A = 180° − 80° = 100°}']},
- {q:[P+'האריכו את הצלע {DC} עד הנקודה {E}.','נתון: {∢BCE = 64°}. חשבו את זוויות המקבילית.'],f:fg(wE(para(7,4.6,64),10.2)).line('CE').ang('BCE','64°',3.6),p:[G('{∢BCD}',116),G('{∢D}',64),G('{∢A}',116)],h:'{∢BCD} ו־{∢BCE} הן זוויות צמודות, לכן סכומן {180°}.',s:['{∢BCD = 180° − 64° = 116°}','{∢A = ∢BCD = 116°} (נגדיות)','{∢D = 180° − 116° = 64°}']},
- {q:[P+'{AC} הוא אלכסון.','נתון: {∢DAC = 75°}, {∢CAB = 35°}.'],f:fg(para(sin(75)*6,sin(35)*6,70),54,32).line('AC').ang('DAC','75°',3.6,7.6).ang('CAB','35°',6),p:[G('{∢ACD}',35),G('{∢ACB}',75),G('{∢D}',70)],h:'האלכסון חותך ישרים מקבילים. חפשו זוויות מתחלפות.',s:['{∢ACD = ∢CAB = 35°} (מתחלפות, {AB ∥ DC})','{∢ACB = ∢DAC = 75°} (מתחלפות, {AD ∥ BC})','{∢D = 180° − 75° − 35° = 70°}']},
- {q:[P+'{AE} חוצה את הזווית {∢A}, והנקודה {E} נמצאת על הצלע {DC}. נתון: {∢D = 70°}.'],f:fg(wE(para(9,5,70),5),54,32).line('AE').ang('DAE').ang('EAB','',5).ang('ADC','70°',3.2),p:[G('{∢DAE}',55),G('{∢AED}',55),C('איזה סוג משולש הוא {△ADE}?',['ישר זווית','שווה צלעות','שווה שוקיים'],2)],h:'חשבו קודם את {∢A} המלאה, ואז חלקו אותה ל־{2}.',s:['{∢A = 180° − 70° = 110°}, לכן {∢DAE = 55°}','{∢AED = 180° − 70° − 55° = 55°}','שתי זוויות שוות, לכן {△ADE} שווה שוקיים: {AD = DE}']},
- {q:[P+'{AE} הוא גובה לצלע {DC}. נתון: {∢DAE = 28°}.'],f:fg(wE(para(8.5,5.4,62)),54,32).line('AE').right('AEC').ang('DAE','28°',8,16),p:[G('{∢D}',62),G('{∢DAB}',118)],h:'במשולש {△ADE} יש זווית ישרה. סכום הזוויות במשולש הוא {180°}.',s:['{∢D = 180° − 90° − 28° = 62°}','{∢DAB = 180° − 62° = 118°}']}
-]},
-{t:'צלעות והיקף',d:'צלעות נגדיות, היקף ומשוואות',i:'<path d="M8 32 18 8h26L34 32z"/><path class="a" d="M18 8h26M8 32h26"/>',e:[
- {q:[P+'{AB = 9}, {BC = 5} (בס״מ).'],f:fg(para(9,5,60)).side('AB','9').side('BC','5'),p:[CM('{DC}',9),CM('{AD}',5),CM('היקף המקבילית',28)],h:'צלעות נגדיות שוות. ההיקף הוא סכום כל ארבע הצלעות.',s:['{DC = AB = 9}, {AD = BC = 5}','היקף: {2 · (9 + 5) = 28} ס״מ']},
- {q:['היקף המקבילית {ABCD} הוא {40} ס״מ. {AB = 12} ס״מ.','חשבו את אורכי שאר הצלעות.'],f:fg(para(12,8,65)).side('AB','12'),p:[CM('{DC}',12),CM('{BC}',8)],h:'סכום שתי צלעות סמוכות הוא חצי מההיקף.',s:['{DC = AB = 12}','{AB + BC = 40 : 2 = 20}','{BC = 20 − 12 = 8}']},
- {q:[P+'{AB = 3x − 2}, {DC = x + 10}, {BC = 9} (בס״מ).'],f:fg(para(16,9,55)).side('AB','3x−2').side('DC','x+10',-1).side('BC','9'),p:[N('{x}',6),CM('היקף המקבילית',50)],h:'{AB} ו־{DC} הן צלעות נגדיות, לכן {3x − 2 = x + 10}.',s:['{3x − 2 = x + 10}','{2x = 12}, {x = 6}','{AB = 3 · 6 − 2 = 16}','היקף: {2 · (16 + 9) = 50} ס״מ']},
- {q:[P+'אורכי הצלעות רשומים בסרטוט (בס״מ).'],f:fg(para(17,10,62)).side('AB','2x+1').side('DC','x+9',-1).side('DA','y+3').side('BC','2y−4'),p:[N('{x}',8),N('{y}',7),CM('היקף המקבילית',54)],h:'כתבו שתי משוואות נפרדות: אחת לכל זוג של צלעות נגדיות.',s:['{2x + 1 = x + 9}, {x = 8}, אורך הצלע {17}','{2y − 4 = y + 3}, {y = 7}, אורך הצלע {10}','היקף: {2 · (17 + 10) = 54} ס״מ']},
- {q:['היקף מקבילית הוא {54} ס״מ. צלע אחת ארוכה ב־{7} ס״מ מהצלע הסמוכה לה.','חשבו את אורכי הצלעות.'],p:[CM('הצלע הקצרה',10),CM('הצלע הארוכה',17)],h:'סמנו את הצלע הקצרה ב־{x}. הארוכה היא {x + 7}, וסכומן חצי מההיקף.',s:['{x + x + 7 = 27}','{2x = 20}, {x = 10}','הצלעות: {10} ס״מ ו־{17} ס״מ']},
- {q:['היקף מקבילית הוא {48} ס״מ. צלע אחת ארוכה פי {3} מהצלע הסמוכה לה.','חשבו את אורכי הצלעות.'],p:[CM('הצלע הקצרה',6),CM('הצלע הארוכה',18)],h:'סמנו את הצלע הקצרה ב־{x}. הארוכה היא {3x}, וסכומן {24}.',s:['{x + 3x = 24}','{4x = 24}, {x = 6}','הצלעות: {6} ס״מ ו־{18} ס״מ']},
- {q:['היקף המקבילית {ABCD} הוא {60} ס״מ. {AB = 2x + 4}, {BC = x + 5}.'],f:fg(para(18,12,60)).side('AB','2x+4').side('BC','x+5'),p:[N('{x}',7),CM('{AB}',18),CM('{BC}',12)],h:'{AB + BC} שווה לחצי מההיקף, כלומר {30}.',s:['{2x + 4 + x + 5 = 30}','{3x = 21}, {x = 7}','{AB = 2 · 7 + 4 = 18}, {BC = 7 + 5 = 12}']},
- {q:['היחס בין שתי צלעות סמוכות במקבילית הוא {2 : 3}. היקף המקבילית הוא {70} ס״מ.'],p:[CM('הצלע הקצרה',14),CM('הצלע הארוכה',21)],h:'סמנו את הצלעות ב־{2x} וב־{3x}. סכומן {35}.',s:['{2x + 3x = 35}','{5x = 35}, {x = 7}','הצלעות: {14} ס״מ ו־{21} ס״מ']},
- {q:[P+'{AE} חוצה את הזווית {∢A}. {AD = 7} ס״מ, {EC = 4} ס״מ.'],f:fg(wE(para(11,7,65),7),54,31).line('AE').ang('DAE').ang('EAB','',5).side('DA','7').side('EC','4',-1),p:[C('מדוע {DE = AD}?',['כי אלו צלעות נגדיות במקבילית','כי {∢DAE = ∢AED}, ומול זוויות שוות במשולש יש צלעות שוות','כי {E} היא אמצע {DC}'],1),CM('היקף המקבילית',36)],h:'{∢EAB} ו־{∢AED} הן זוויות מתחלפות. מה זה אומר על {△ADE}?',s:['{∢DAE = ∢EAB} (חוצה זווית), {∢EAB = ∢AED} (מתחלפות)','לכן {∢DAE = ∢AED}, ו־{DE = AD = 7}','{DC = 7 + 4 = 11}','היקף: {2 · (11 + 7) = 36} ס״מ']},
- {q:[P+'האריכו את {DC} עד {E} כך ש־{BC = BE}.','{∢D = 60°}, {AD = 8}, {AB = 10} (בס״מ).'],f:fg(wE(para(10,8,60),18),58).line('CEB').ang('ADC','60°',3.6).side('DA','8').side('AB','10').tick('BC').tick('BE'),p:[G('{∢BCE}',60),C('איזה סוג משולש הוא {△BCE}?',['שווה צלעות','ישר זווית','שונה צלעות'],0),CM('היקף המרובע {ABED}',44)],h:'{∢BCE} ו־{∢D} הן זוויות מתאימות. מצאו את כל זוויות המשולש {△BCE}.',s:['{∢BCE = ∢D = 60°} (מתאימות)','{BC = BE}, לכן גם {∢E = 60°}, והמשולש שווה צלעות','{BE = CE = BC = 8}, {DE = 10 + 8 = 18}','היקף: {10 + 8 + 18 + 8 = 44} ס״מ']}
-]},
-{t:'אלכסונים',d:'האלכסונים חוצים זה את זה',i:'<path d="M8 32 18 8h26L34 32z"/><path class="a" d="M18 8l16 24M44 8 8 32"/>',e:[
- {q:[K+'{AC = 14}, {BD = 22} (בס״מ).'],f:dg(7,11,15.5),p:[CM('{AO}',7),CM('{OC}',7),CM('{BO}',11),CM('{OD}',11)],h:'אלכסוני המקבילית חוצים זה את זה: {O} היא אמצע כל אלכסון.',s:['{AO = OC = 14 : 2 = 7}','{BO = OD = 22 : 2 = 11}']},
- {q:[K+'{AO = 6}, {OD = 4.5} (בס״מ).'],f:dg(6,4.5,8.5),p:[CM('{AC}',12),CM('{BD}',9)],h:'כל אלכסון ארוך פי {2} מהחצי שלו.',s:['{AC = 2 · 6 = 12}','{BD = 2 · 4.5 = 9}']},
- {q:[K+'{AC = 20}, {BD = 12}, {AB = 14} (בס״מ).'],f:dg(10,6,14,54,31).side('AB','14'),p:[CM('היקף המשולש {△AOB}',30)],h:'מצאו את {AO} ואת {OB}: כל אחד מהם הוא חצי אלכסון.',s:['{AO = 10}, {OB = 6}','היקף: {10 + 6 + 14 = 30} ס״מ']},
- {q:[K+'{AO = 3x − 4}, {OC = x + 8} (בס״מ).'],f:dg(14,10,20,54,33).side('AO','3x−4',-1,2.8).side('OC','x+8',1,2.8),p:[N('{x}',6),CM('{AC}',28)],h:'{AO = OC}. כתבו משוואה, ובסוף אל תשכחו ש־{AC} הוא האלכסון המלא.',s:['{3x − 4 = x + 8}','{2x = 12}, {x = 6}','{AO = 14}, לכן {AC = 28}']},
- {q:[K+'{BO = 2x + 3}, {BD = 5x} (בס״מ).'],f:dg(10,15,21,58).side('OB','2x+3',-1,2.8,.55),p:[N('{x}',6),CM('{BD}',30)],h:'{BD} ארוך פי {2} מ־{BO}, לכן {2(2x + 3) = 5x}.',s:['{2(2x + 3) = 5x}','{4x + 6 = 5x}, {x = 6}','{BD = 5 · 6 = 30}']},
- {q:[K+'אורכי הקטעים רשומים בסרטוט (בס״מ).'],f:dg(11,7,14,58,40).side('AO','x+5',-1,2.8,.45).side('OC','2x−1',1,2.8).side('OB','y+4',-1,3,.55).side('DO','3y−2',-1,3.2),p:[N('{x}',6),N('{y}',3),CM('{AC}',22),CM('{BD}',14)],h:'משוואה אחת לכל אלכסון: {AO = OC}, {BO = OD}.',s:['{x + 5 = 2x − 1}, {x = 6}, {AC = 2 · 11 = 22}','{y + 4 = 3y − 2}, {y = 3}, {BD = 2 · 7 = 14}']},
- {q:[K+'{∢OAB = 30°}, {∢AOB = 110°}.','חשבו את זוויות המשולש {△COD}.'],f:dg(sin(40)/sin(110),sin(30)/sin(110),1,54,33).ang('OAB','30°',6).ang('AOB','110°',2.6).name({O:-90}),p:[G('{∢COD}',110),G('{∢OCD}',30),G('{∢ODC}',40)],h:'{∢COD} קודקודית ל־{∢AOB}, ו־{∢OCD} מתחלפת ל־{∢OAB}.',s:['{∢COD = 110°} (קודקודיות)','{∢OCD = 30°} (מתחלפות)','{∢ODC = 180° − 110° − 30° = 40°}']},
- {q:[K+'{AB = 12}, {BC = 8}. היקף המשולש {△AOB} הוא {26} ס״מ.'],f:dg(7+3**.5,7-3**.5,12,54,32).side('AB','12').side('BC','8'),p:[CM('{AC + BD}',28),CM('היקף המשולש {△BOC}',22)],h:'מצאו קודם את הסכום {AO + OB}. הוא חצי מסכום האלכסונים.',s:['{AO + OB = 26 − 12 = 14}','{AC + BD = 2 · 14 = 28}','{OC = AO}, לכן גם {BO + OC = 14}','היקף {△BOC}: {14 + 8 = 22} ס״מ']},
- {q:[K+'{AC} מאונך ל־{AB}. {AB = 6}, {BD = 20} (בס״מ).'],f:dg(8,10,6,54,46).right('BAC').side('AB','6').name({O:-20}),p:[CM('{BO}',10),CM('{AO}',8),CM('{AC}',16)],h:'המשולש {△AOB} ישר זווית. השתמשו במשפט פיתגורס.',s:['{BO = 20 : 2 = 10}','{AO² = 10² − 6² = 64}, {AO = 8}','{AC = 2 · 8 = 16}']}
-]},
-{t:'שטח',d:'צלע כפול הגובה אליה',i:'<path class="f" d="M8 32 18 8h26L34 32z"/><path class="a" d="M18 8v24"/>',e:[
- {q:[P+'{AE} הוא גובה לצלע {DC}. {DC = 10}, {AE = 6} (בס״מ).'],f:ht(10,7,6).side('AE','6',1,2.4),p:[SQ('שטח המקבילית',60)],h:'שטח מקבילית = צלע כפול הגובה אליה.',s:['{10 · 6 = 60} סמ״ר']},
- {q:['חשבו את שטח המקבילית בכל אחד מהמקרים (המידות בס״מ).'],p:[SQ('צלע {8}, גובה {5}',40),SQ('צלע {12}, גובה {3.5}',42),SQ('צלע {7.5}, גובה {4}',30)],h:'כפלו את אורך הצלע בגובה אליה.',s:['{8 · 5 = 40}','{12 · 3.5 = 42}','{7.5 · 4 = 30}']},
- {q:['שטח המקבילית {ABCD} הוא {72} סמ״ר. {AE} הוא גובה לצלע {DC}, {DC = 12} ס״מ.'],f:ht(12,7.2,6),p:[CM('{AE}',6)],h:'הציבו בנוסחת השטח: {12 · AE = 72}.',s:['{12 · AE = 72}','{AE = 72 : 12 = 6}']},
- {q:[P+'{AE} הוא גובה. {AD = 5}, {AE = 4}, {EC = 7} (בס״מ).'],f:ht(10,5,4).side('AE','4',1,2.4).side('DA','5').side('EC','7',-1),p:[CM('{DE}',3),SQ('שטח המקבילית',40),CM('היקף המקבילית',30)],h:'המשולש {△ADE} ישר זווית. מצאו את {DE} בעזרת פיתגורס, ואז את {DC}.',s:['{DE² = 5² − 4² = 9}, {DE = 3}','{DC = 3 + 7 = 10}','שטח: {10 · 4 = 40} סמ״ר','היקף: {2 · (10 + 5) = 30} ס״מ']},
- {q:[P+'{AE} גובה ל־{DC}, ו־{AF} גובה ל־{BC}.','{DC = 12}, {BC = 10}, {AE = 7.5} (בס״מ).'],f:(()=>{const p=wE(para(12,10,asin(.75))),u=unit(p.B,p.C),t=-12*u[0];p.F=[p.B[0]+u[0]*t,p.B[1]+u[1]*t];return fg(p,54,35).line('EAF').right('AEC').right('AFC').name({F:-10})})(),p:[SQ('שטח המקבילית',90),CM('{AF}',9)],h:'אפשר לחשב את אותו שטח בשתי דרכים: {DC · AE} וגם {BC · AF}.',s:['שטח: {12 · 7.5 = 90} סמ״ר','{10 · AF = 90}, {AF = 9}']},
- {q:['שטח המקבילית {ABCD} הוא {84} סמ״ר. {AE} גובה ל־{DC}.','{AE = 6}, {DC = 2x + 4} (בס״מ).'],f:ht(14,7,6).side('AE','6',1,2.4),p:[N('{x}',5),CM('{AB}',14)],h:'כתבו משוואה לשטח: {6(2x + 4) = 84}.',s:['{6(2x + 4) = 84}','{2x + 4 = 14}, {x = 5}','{AB = DC = 14}']},
- {q:['במערכת הצירים מסורטטת מקבילית {ABCD}.'],f:fg({A:[2,5],B:[8,5],C:[6,1],D:[0,1]},56,42).grid([9,6]).name({A:90,B:70,C:-50,D:-40}),p:[N('אורך הצלע {AB}',6),N('הגובה לצלע {AB}',4),N('שטח המקבילית',24)],h:'ספרו משבצות: {AB} מקבילה לציר {x}, והגובה הוא המרחק האנכי בין {AB} ל־{DC}.',s:['{AB = 8 − 2 = 6}','גובה: {5 − 1 = 4}','שטח: {6 · 4 = 24} יחידות שטח']},
- {q:['נתונות הנקודות {A(1, 4)}, {B(6, 4)}, {C(8, 1)}.','מצאו את הנקודה {D} כך שהמרובע {ABCD} יהיה מקבילית.'],f:(()=>{const g=new Fig({A:[1,4],B:[6,4],C:[8,1]},56,38).line('ABC').dot('ABC').grid([9,5]).name({A:90,B:70,C:60});g.fill='';return g})(),p:[N('שיעור ה־{x} של {D}',3),N('שיעור ה־{y} של {D}',1),N('שטח המקבילית',15)],h:'{DC} שווה ומקבילה ל־{AB}. לכו מ־{C} שמאלה לפי האורך של {AB}.',s:['{AB = 6 − 1 = 5}','{D} נמצאת {5} יחידות משמאל ל־{C}: {D(3, 1)}','שטח: {5 · 3 = 15} יחידות שטח']},
- {q:[P+'{BD} הוא אלכסון. שטח המשולש {△ABD} הוא {24} סמ״ר, {DC = 8} ס״מ.'],f:fg(para(8,6.6,asin(6/6.6))).line('BD').side('DC','8',-1),p:[SQ('שטח המקבילית',48),CM('הגובה לצלע {DC}',6)],h:'האלכסון מחלק את המקבילית לשני משולשים חופפים.',s:['שטח המקבילית: {2 · 24 = 48} סמ״ר','גובה: {48 : 8 = 6} ס״מ']}
-]},
-{t:'זיהוי והוכחות',d:'מתי מרובע הוא מקבילית?',i:'<path d="M8 32 18 8h26L34 32z"/><path class="a" d="m18 21 6 6 11-13"/>',e:[
- {q:['נכון או לא נכון?'],p:[TF('במקבילית כל שתי זוויות נגדיות שוות.',1),TF('בכל מקבילית האלכסונים שווים זה לזה.',0),TF('במקבילית סכום כל שתי זוויות סמוכות הוא {180°}.',1),TF('כל מרובע עם זוג אחד של צלעות מקבילות הוא מקבילית.',0),TF('במקבילית האלכסונים חוצים זה את זה.',1),TF('כל מלבן הוא מקבילית.',1)],h:'נסו לחשוב על דוגמה נגדית: טרפז, או מקבילית נטויה מאוד.',s:['האלכסונים שווים רק כשהמקבילית היא מלבן.','מרובע עם זוג אחד בלבד של צלעות מקבילות הוא טרפז.','שאר הטענות נכונות.']},
- {q:['נתון מרובע {ABCD}. האם הוא בהכרח מקבילית?'],p:[YN('{AB = DC = 9}, {AD = BC = 6}',1),YN('{AB ∥ DC}, {AB = DC}',1),YN('{AB ∥ DC}, {AD = BC}',0),YN('{∢A = ∢C = 115°}, {∢B = ∢D = 65°}',1)],h:'באחד הסעיפים אפשר לסרטט טרפז שווה שוקיים.',s:['שני זוגות צלעות נגדיות שוות: מקבילית.','זוג צלעות נגדיות שוות וגם מקבילות: מקבילית.','{AB ∥ DC}, {AD = BC}: לא בהכרח, ייתכן טרפז שווה שוקיים.','שני זוגות זוויות נגדיות שוות: מקבילית.']},
- {q:['במרובע {ABCD} נתון: {∢A = 125°}, {∢D = 55°}, {∢C = 125°}.'],f:fg(para(8,5,55)).ang('DAB','125°',3).ang('ADC','55°').ang('DCB','125°',3),p:[G('{∢B}',55),C('האם המרובע הוא מקבילית?',['לא, כי לא נתון שהצלעות שוות','אי אפשר לדעת','כן, כי יש שני זוגות של זוויות נגדיות שוות'],2)],h:'סכום הזוויות במרובע הוא {360°}.',s:['{∢B = 360° − 125° − 55° − 125° = 55°}','{∢A = ∢C} וגם {∢B = ∢D}, לכן המרובע הוא מקבילית.']},
- {q:['אלכסוני המרובע {ABCD} נפגשים בנקודה {O}. {BO = OD = 9}, {AO = x + 6}, {OC = 3x − 2}.','מה צריך להיות {x} כדי שהמרובע יהיה מקבילית?'],f:dg(10,9,15,54,31).side('AO','x+6',-1,2.8).side('OC','3x−2',1,2.8).side('OB','9',1,2.6).side('DO','9',-1,2.6),p:[N('{x}',4),N('ואז {AC}',20)],h:'מרובע שאלכסוניו חוצים זה את זה הוא מקבילית. צריך {AO = OC}.',s:['{x + 6 = 3x − 2}','{2x = 8}, {x = 4}','{AO = 10}, לכן {AC = 20}']},
- {q:['במרובע {ABCD} נתון: {AB = DC}, {∢BAC = ∢ACD}.','הוכיחו שהמרובע הוא מקבילית: סדרו את שלבי ההוכחה.'],f:fg(para(9,5.5,65),54,31).line('AC').ang('BAC','',6).ang('ACD','',6).tick('AB').tick('DC'),p:[O([[1,'{∢BAC = ∢ACD} (נתון), ואלו זוויות מתחלפות'],[2,'לכן {AB ∥ DC}'],[3,'נתון גם {AB = DC}, כלומר יש זוג צלעות נגדיות שוות ומקבילות'],[4,'לכן {ABCD} היא מקבילית']])],h:'התחילו מהזוויות הנתונות. מה אפשר להסיק מזוויות מתחלפות שוות?',s:['{∢BAC = ∢ACD}, זוויות מתחלפות שוות','לכן {AB ∥ DC}','בנוסף {AB = DC}, זוג צלעות נגדיות שוות ומקבילות','לכן {ABCD} מקבילית']},
- {q:[P+'{BD} הוא אלכסון.','הוכיחו: {△ABD ≅ △CDB}. בחרו נימוק לכל שלב.'],f:fg(para(9,5.5,65),54,31).line('BD'),p:[C('{AB = CD} וגם {AD = CB}',[COM,OPPS,GIV],1),C('{BD = DB}',[COM,OPPS,'האלכסונים חוצים זה את זה'],0),C('לכן המשולשים חופפים לפי',['צ.ז.צ','ז.צ.ז','צ.צ.צ'],2)],h:'כמה זוגות של צלעות שוות מצאתם? אילו זוויות הוזכרו?',s:['{AB = CD}, {AD = CB}: צלעות נגדיות במקבילית','{BD}: צלע משותפת','שלושה זוגות של צלעות שוות: צ.צ.צ']},
- {q:[P+'{E} אמצע {AB}, ו־{F} אמצע {DC}.','הוכיחו שהמרובע {AECF} הוא מקבילית: סדרו את שלבי ההוכחה.'],f:(()=>{const p=para(10,5.5,65);p.E=mid(p.A,p.B);p.F=mid(p.D,p.C);return fg(p,54,31).line('AF').line('EC').name({E:90,F:-90}).tick('AE').tick('EB').tick('DF').tick('FC')})(),p:[O([[1,'{AB = DC} וגם {AB ∥ DC} (צלעות נגדיות במקבילית {ABCD})'],[2,'חצאים של קטעים שווים הם שווים, לכן {AE = FC}. הם גם מקבילים: {AE ∥ FC}'],[3,'במרובע {AECF} יש זוג צלעות נגדיות שוות ומקבילות'],[4,'לכן {AECF} היא מקבילית']])],h:'התחילו ממה שידוע על המקבילית הגדולה {ABCD}.',s:['{AB = DC}, {AB ∥ DC}','לכן {AE = FC}, {AE ∥ FC}','זוג צלעות נגדיות שוות ומקבילות','לכן {AECF} מקבילית']},
- {q:[P+'{AE ⊥ DC}, {CF ⊥ AB}.','הוכיחו: {△ADE ≅ △CBF}. בחרו נימוק לכל שלב.'],f:(()=>{const p=wE(para(9,5.5,62));p.F=[9,p.A[1]];return fg(p,54,31).line('AE').line('CF').right('AEC').right('CFA')})(),p:[C('{∢D = ∢B}',[ALT,VER,OPPA],2),C('{∢AED = ∢CFB = 90°}, לכן גם {∢DAE = ∢BCF}',['סכום הזוויות במשולש הוא {180°}',OPPA,GIV],0),C('{AD = CB}',[COM,OPPS,GIV],1),C('לכן המשולשים חופפים לפי',['ז.צ.ז','צ.צ.צ','צ.ז.צ'],0)],h:'הצלע {AD} נמצאת בין {∢D} ל־{∢DAE}.',s:['{∢D = ∢B}: זוויות נגדיות במקבילית','שתי זוויות שוות בשני המשולשים, לכן גם השלישית','{AD = CB}: צלעות נגדיות','צלע ושתי הזוויות שלידה: ז.צ.ז']},
- {q:[K+'{E} ו־{F} נמצאות על {AC}, ו־{AE = CF}.','הוכיחו שהמרובע {BEDF} הוא מקבילית: סדרו את שלבי ההוכחה.'],f:(()=>{const p=diag(8,6.5,11);p.E=mid(p.A,p.C,.22);p.F=mid(p.A,p.C,.78);const g=fg(p,54,37).line('AC').line('BD').line('DEBFD').name({E:70,F:-110,O:80});g.fill='BEDF';return g})(),p:[O([[1,'{AO = OC} וגם {BO = OD} (אלכסוני {ABCD} חוצים זה את זה)'],[2,'מ־{AO} ומ־{OC} מחסרים קטעים שווים, לכן {OE = OF}'],[3,'{BO = OD} וגם {OE = OF}: אלכסוני {BEDF} חוצים זה את זה'],[4,'לכן {BEDF} היא מקבילית']])],h:'מהם האלכסונים של המרובע {BEDF}? מה צריך להראות עליהם?',s:['{AO = OC}, {BO = OD}','{OE = AO − AE = OC − CF = OF}','אלכסוני {BEDF} חוצים זה את זה','לכן {BEDF} מקבילית']},
- {q:[P+'{M} אמצע {BC}. המשך {AM} פוגש את המשך {DC} בנקודה {E}.','הוכיחו: {△ABM ≅ △ECM}, ומצאו את הקשר בין {DC} ל־{CE}.'],f:(()=>{const p=para(8,5.5,65);p.M=mid(p.B,p.C);p.E=[16,0];return fg(p,60,30).line('AEC').tick('BM',1,.4).tick('MC',1,.6).name({M:22})})(),p:[C('{∢AMB = ∢EMC}',[VER,ALT,OPPA],0),C('{∢ABM = ∢ECM}',[OPPA,ALT,VER],1),C('לכן, יחד עם {BM = CM}, המשולשים חופפים לפי',['צ.צ.צ','צ.ז.צ','ז.צ.ז'],2),C('מכאן {AB = CE}. מה נובע מזה?',['{C} היא אמצע {DE}','{DE = BC}','{AE ⊥ BC}'],0)],h:'{AB ∥ DE}. זכרו גם ש־{AB = DC}.',s:['{∢AMB = ∢EMC}: קודקודיות','{∢ABM = ∢ECM}: מתחלפות, {AB ∥ DE}','צלע בין שתי זוויות: ז.צ.ז','{AB = CE} וגם {AB = DC}, לכן {DC = CE}, ו־{C} אמצע {DE}']}
-]}];
-TOPICS.forEach((t,i)=>t.e.forEach((e,j)=>{e.id=i+'-'+j}));
-const ALL=TOPICS.flatMap(t=>t.e);
-
-/* ---------- שמירת התקדמות (רק במכשיר של התלמיד) ---------- */
-const KEY='makbilit-v1';let S={};
-try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const st=e=>S[e.id]||(S[e.id]={t:0,h:0});
-const done=e=>S[e.id]&&S[e.id].p!==undefined;
-const pts=l=>l.reduce((a,e)=>a+(done(e)?S[e.id].p:0),0), cnt=l=>l.filter(done).length;
-
-/* ---------- מסכים ---------- */
+/* ---------- הנושאים שהתלמידים רואים. נושא סגור לא נמצא באתר בכלל ---------- */
+const CLASSES=[{id:'8',t:'כיתה ח׳',c:'ח׳'},{id:'9',t:'כיתה ט׳',c:'ט׳',head:'לקראת המבחן'}];
+// g היא הכיתה שהנושא שייך אליה
+const UNITS=[
+ {g:'9',id:'parabola',t:'פרבולה',d:'לימוד, תרגול ומבחן תרגול',i:'<path d="M4 27h44"/><path class="a" d="M10 5Q26 61 42 5"/>'},
+ {g:'9',id:'triangle',url:'triangle/index.html',t:'משולש 30-60-90',d:'המשפט והמשפט ההפוך, הוכחות ותרגול',i:'<path class="f" d="M5 33h42V9z"/><path class="a" d="M47 9v24"/>'}];
+const TOPICS=[];
 const app=document.getElementById('app'),$=(s,r=app)=>r.querySelector(s),$$=(s,r=app)=>[...r.querySelectorAll(s)];
 const go=h=>{if(location.hash===h)route();else location.hash=h};
 function route(){
- const a=location.hash.slice(2).split('/');app.className=a[1]==='lab'?'wide':'';
- if(a[0]==='t'&&TOPICS[a[1]]){const n=+a[2];TOPICS[a[1]].e[n]?exercise(+a[1],n):topicEnd(+a[1])}
- else if(a[0]==='sum')summary();else if(a[0]==='makbilit')a[1]==='lab'?labPage():a[1]==='practice'?practicePage():unitPage();else if(a[0]==='parabola')parabolaPage();else home();
+ const p=location.hash.slice(2),c=CLASSES.find(x=>x.id===p&&units(x).length);p==='parabola'?parabolaPage():c?classPage(c):home();
  scrollTo(0,0);const h=$('h1,h2');if(h&&route.ran){h.tabIndex=-1;h.focus({preventScroll:true})}route.ran=1}
 addEventListener('hashchange',route);
 const icon=i=>`<svg viewBox="0 0 52 40" fill="none" stroke="#14284B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${i.replace('class="a"','stroke="#C9480A" stroke-width="3"').replace('class="f"','fill="#FFC94D"')}</svg>`;
-const nextOpen=i=>{const n=TOPICS[i].e.findIndex(e=>!done(e));return n<0?TOPICS[i].e.length:n};
 
-/* ---------- נושאי האתר: כדי להוסיף נושא מוסיפים כאן שורה ועמוד משלו ---------- */
-const UNITS=[{id:'makbilit',t:'מקבילית',d:'לימוד ותרגול',i:'<path class="f" d="M8 32 18 8h26L34 32z"/>'},
- {id:'parabola',t:'פרבולה',d:'לימוד ותרגול',i:'<path d="M4 27h44"/><path class="a" d="M10 5Q26 61 42 5"/>'}];
-const UHOME='#/makbilit',UPRAC=UHOME+'/practice';
-
+const units=c=>UNITS.filter(u=>u.g===c.id);
+const badge=c=>`<text x="26" y="31" font-size="30" font-weight="700" text-anchor="middle" fill="#14284B" stroke="none" font-family="Segoe UI,Arial,sans-serif">${c.c}</text>`;
 function home(){
- app.innerHTML=`<h1>מתמטיקה לכיתה ט׳</h1><p class="lead">לומדים עם שרטוטים שזזים, ואז מתרגלים.</p>
- <h2 class="sec" style="margin-top:26px">בחרו נושא</h2><div class="stack">${UNITS.map(u=>`<button type="button" class="topic" data-u="${u.id}">${icon(u.i)}<b>${u.t}</b><span class="pts"></span><small>${u.d}</small></button>`).join('')}</div>
- <p class="note" style="margin-top:14px">נושאים נוספים יתווספו בהמשך.</p>`;
- $$('[data-u]').forEach(b=>b.onclick=()=>go('#/'+b.dataset.u))}
+ app.innerHTML=`<h1>מתמטיקה</h1><p class="lead">לומדים עם שרטוטים שזזים, ואז מתרגלים.</p>
+ <h2 class="sec" style="margin-top:26px">באיזו כיתה אתם?</h2><div class="stack">${CLASSES.map(c=>{const n=units(c);return`<button type="button" class="topic" data-c="${c.id}" ${n.length?'':'disabled style="border-color:var(--line);color:var(--soft);-webkit-text-fill-color:var(--soft)"'}>${icon(badge(c))}<b>${c.t}</b><span class="pts"></span><small>${n.length?n.map(u=>u.t).join(' · '):'בקרוב'}</small></button>`}).join('')}</div>`;
+ $$('[data-c]').forEach(b=>b.onclick=()=>go('#/'+b.dataset.c))}
 
-function unitPage(){
- const c=cnt(ALL);
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לדף הבית</button></div><h1>מקבילית</h1>
- <button type="button" class="hero" id="lab"><b>לימוד</b>
- <svg viewBox="0 0 420 84" fill="none" stroke="#FFC94D" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M28 12h66L72 72H6zM128 12h74v60h-74zM262 8l40 34-40 34-40-34zM336 12h60v60h-60z"/></svg>
- <span>משנים צלעות, זוויות ואלכסונים, ורואים איך מקבילית הופכת למלבן, למעוין ולריבוע.</span><span class="cta">ללמוד</span></button>
- <button type="button" class="hero alt" id="prac"><b>תרגול</b><span>${TOPICS.map(t=>t.t).join(' · ')}</span>${c?`<span>צברתם ${pts(ALL)} נקודות</span>`:'<span>פותרים ומקבלים משוב מיידי, רמזים ופתרונות.</span>'}<span class="cta">${c?'להמשיך לתרגל':'לתרגל'}</span></button>`;
- $('#back').onclick=()=>go('#/');$('#lab').onclick=()=>go(UHOME+'/lab');$('#prac').onclick=()=>go(UPRAC)}
+function classPage(c){
+ app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לבחירת כיתה</button></div><h1>מתמטיקה ל${c.t}</h1>
+ <h2 class="sec" style="margin-top:26px">${c.head||'בחרו נושא'}</h2><div class="stack">${units(c).map(u=>`<button type="button" class="topic" data-u="${u.id}">${icon(u.i)}<b>${u.t}</b><span class="pts"></span><small>${u.d}</small></button>`).join('')}</div>`;
+ $('#back').onclick=()=>go('#/');
+ $$('[data-u]').forEach(b=>b.onclick=()=>{const u=UNITS.find(x=>x.id===b.dataset.u);if(u.url)location.href=u.url;else go('#/'+u.id)})}
 
 function parabolaPage(){
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לדף הבית</button></div><h1>פרבולה</h1>
+ app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לנושאי כיתה ט׳</button></div><h1>פרבולה</h1>
  <button type="button" class="hero" id="learn"><b>לימוד</b>
  <svg viewBox="0 0 420 110" fill="none" stroke="#FFC94D" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M20 66h380" stroke="#fff" stroke-width="2.5"/><path d="M50 8Q120 190 190 8M230 102Q300 -80 370 102"/></svg>
  <span>הגרף הוא שביל וציר ה־x הוא פני הים. רואים איפה הפונקציה חיובית או שלילית, ואיפה היא עולה או יורדת.</span><span class="cta">ללמוד</span></button>
  <button type="button" class="hero alt" id="prac"><b>תרגול</b><span>חיוביות ושליליות · עלייה וירידה · קודקוד · נקודות חיתוך</span><span>שאלות עם משוב מיידי ורמזים, ומבחן תרגול עם ציון בסוף.</span><span class="cta">לתרגל</span></button>`;
- $('#back').onclick=()=>go('#/');$('#learn').onclick=()=>{location.href='parabola/index.html'};$('#prac').onclick=()=>{location.href='parabola/practice.html'}}
+ $('#back').onclick=()=>go('#/9');$('#learn').onclick=()=>{location.href='parabola/index.html'};$('#prac').onclick=()=>{location.href='parabola/practice.html'}}
 
-function practicePage(){
- const c=cnt(ALL);
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לעמוד המקבילית</button>${c?`<span class="score">${pts(ALL)} נקודות</span>`:''}</div><h1>תרגול: מקבילית</h1><p class="lead" style="margin-bottom:18px">בחרו במה להתחיל.</p>
- <div class="stack">${TOPICS.map((t,i)=>{const k=cnt(t.e);return`<button type="button" class="topic" data-t="${i}">${icon(t.i)}<b>${t.t}</b><span class="pts">${k?pts(t.e)+'/'+t.e.length*2:''}</span><small>${k?`פתרתם ${k} מתוך ${t.e.length}`:`${t.e.length} תרגילים · ${t.d}`}</small></button>`}).join('')}
- ${c?'<button type="button" class="btn" id="sum">לסיכום שלי</button>':''}</div>
- <p class="note" style="margin-top:18px">תשובה נכונה בניסיון הראשון: 2 נקודות. אחרי רמז או טעות: נקודה אחת. ההתקדמות נשמרת רק במכשיר הזה.</p>`;
- $('#back').onclick=()=>go(UHOME);
- $$('[data-t]').forEach(b=>b.onclick=()=>go(`#/t/${b.dataset.t}/${nextOpen(b.dataset.t)}`));
- if(c)$('#sum').onclick=()=>go('#/sum')}
-
-/* ---------- מעבדת המקבילית ---------- */
-// המצב: a=AB, b=AD, g=זווית D במעלות. מרכז המקבילית קבוע, ו־AB תמיד אופקית.
-const GEO={
- pts({a,b,g}){const x=b*Math.cos(g*R)/2,y=b*sin(g)/2;return{A:[x-a/2,y],B:[x+a/2,y],C:[a/2-x,-y],D:[-x-a/2,-y]}},
- diag({a,b,g}){const c=2*a*b*Math.cos(g*R),e=Math.sqrt(a*a+b*b-c),f=Math.sqrt(a*a+b*b+c);return{e,f,t:Math.acos(Math.max(-1,Math.min(1,(e*e+f*f-4*a*a)/(2*e*f))))/R}},
- fromDiag({e,f,t}){const c=2*e*f*Math.cos(t*R),a=Math.sqrt(e*e+f*f-c)/2,b=Math.sqrt(e*e+f*f+c)/2;return{a,b,g:Math.acos((a*a+b*b-e*e)/(2*a*b))/R}},
- fits(s){const p=GEO.pts(s);return s.a>=1.5&&s.b>=1.5&&s.g>=24&&s.g<=156&&Math.max(Math.abs(p.A[0]),Math.abs(p.B[0]))<=5.25&&2*p.A[1]<=6.55&&2*p.A[1]>=1},
- right:s=>Math.abs(s.g-90)<.05, equal:s=>Math.abs(s.a-s.b)<.005,
- kind:s=>(GEO.right(s)?1:0)+(GEO.equal(s)?2:0)}; // 0 מקבילית 1 מלבן 2 מעוין 3 ריבוע
-const KINDS=['מקבילית','מלבן','מעוין','ריבוע'];
-const WHY=['מרובע ששני זוגות הצלעות הנגדיות שלו מקבילים.','מקבילית שכל הזוויות שלה ישרות.','מקבילית שכל הצלעות שלה שוות.','מקבילית שכל הצלעות שלה שוות וכל הזוויות שלה ישרות.'];
-const BASE={a:6,b:4,g:60};
-const MISSIONS=[
- {q:'שנו רק את הזווית, עד שכל ארבע הזוויות יהיו שוות. איזו צורה קיבלתם?',k:[1,3],m:0,r:'מלבן! הצלעות לא השתנו. מספיק שזווית אחת תהיה {90°}, וכל השאר חייבות להיות {90°} גם הן.'},
- {q:'החזרנו את המקבילית. עכשיו שנו רק אורך של צלע, עד שכל הצלעות יהיו שוות.',k:[2],m:0,r:'מעוין! הזוויות לא השתנו. כששתי צלעות סמוכות שוות, כל ארבע הצלעות שוות.'},
- {q:'הפכו את המקבילית לריבוע. כמה דברים צריך לשנות?',k:[3],m:0,r:'שני דברים: שהזוויות יהיו ישרות, ושהצלעות הסמוכות יהיו שוות.'},
- {q:'עכשיו רק עם האלכסונים: הפכו את {AC} ו־{BD} לשווים באורכם. מה קרה לזוויות?',k:[1,3],m:1,r:'מקבילית שאלכסוניה שווים היא מלבן.'},
- {q:'ועכשיו סובבו את האלכסונים עד שיהיו מאונכים זה לזה. מה קרה לצלעות?',k:[2,3],m:1,r:'מקבילית שאלכסוניה מאונכים היא מעוין.'}];
-
-function labPage(){
- let s={...BASE},mode=0,anim=0,mis=-1,won=false,frozen=false;const show={s:1,g:1,d:0,h:0};
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לעמוד המקבילית</button></div><h1>מעבדת המקבילית</h1>
- <p class="lead">גררו את הנקודות בשרטוט, או השתמשו בכפתורים.</p>
- <div class="lab"><div><section class="card stage"><div class="kinds" role="group" aria-label="להפוך ל">${KINDS.map((k,i)=>`<button type="button" data-k="${i}">${k}</button>`).join('')}</div>
- <p class="why" id="why" aria-live="polite"></p>
- <svg class="big-fig" viewBox="-62 0 854 500" font-family="Times New Roman,Times,serif" font-size="32" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><g id="shape"></g>
- ${[['L','הזזת הצלע AD'],['R','הזזת הצלע BC'],['A','קודקוד A'],['B','קודקוד B'],['C','קודקוד C'],['D','קודקוד D']].map(([n,l])=>`<g class="knob" data-n="${n}" tabindex="0" role="button" aria-label="${l}, אפשר להזיז עם החצים"><circle r="44" fill="transparent"/>${n==='L'||n==='R'?'<rect class="ring" x="-13" y="-22" width="26" height="44" rx="13" fill="#1F4FD8" stroke="#fff" stroke-width="4"/>':'<circle class="ring" r="19" fill="#F0762B" stroke="#14284B" stroke-width="4"/>'}</g>`).join('')}</svg>
- <div class="chips" role="group" aria-label="מה להציג">${[['s','צלעות'],['g','זוויות'],['d','אלכסונים'],['h','גובה']].map(([k,t])=>`<button type="button" data-s="${k}">${t}</button>`).join('')}</div></section>
- <section class="card mis" id="mis"></section>
- <section class="card ven"><h3>המשפחה של המקבילית</h3><p class="note">הצורה שבשרטוט מסומנת בצהוב.</p><div id="venn"></div></section></div>
- <div><section class="card what"><h3 style="margin-bottom:8px">מה משנים?</h3><div class="seg"><button type="button" data-m="0">צלעות וזוויות</button><button type="button" data-m="1">אלכסונים</button></div><div id="ctls"></div></section>
- <section class="card fam"><h3>תמיד נכון, בכל מקבילית</h3><ul class="facts" id="always"></ul><h3>נכון רק במקרים מיוחדים</h3><ul class="facts" id="special"></ul></section>
-</div></div>
- <button type="button" class="btn main" id="prac" style="margin-top:16px">לתרגול</button>`;
- $('#back').onclick=()=>go(UHOME);$('#prac').onclick=()=>go(UPRAC);
- const svg=$('.big-fig'),U=60,X=p=>365+p[0]*U,Y=p=>250-p[1]*U,F=v=>String(+v.toFixed(1)),F2=v=>String(+v.toFixed(2));
- const INK='#14284B',C1='#C9480A',C2='#1F4FD8',GR='#0B7150';
-
- /* פקדים */
- const CT=[[['a','הצלע {AB}',2,6.5,.5],['b','הצלע {BC}',2,6.5,.5],['g','הזווית {∢D}',30,150,1]],[['e','האלכסון {AC}',3,10,.5],['f','האלכסון {BD}',3,10,.5],['t','הזווית בין האלכסונים',30,150,1]]];
- const ang=k=>k==='g'||k==='t',twin={a:'b',b:'a',e:'f',f:'e'};
- const vals=()=>({...s,...GEO.diag(s)});
- function set(n,user=1){if(!GEO.fits(n))return false;s=n;draw();if(user)judge();return true}
- function put(k,v,step){ // step: לחיצה על פלוס/מינוס
-  const now=vals(),c=CT[mode].find(c=>c[0]===k);v=Math.max(c[2],Math.min(c[3],v));
-  if(ang(k)){if(!step&&Math.abs(v-90)<=2)v=90}
-  else if(Math.abs(v-now[twin[k]])<.26&&Math.abs(now[twin[k]]-now[k])>1e-6)v=now[twin[k]];
-  stop();set(k in BASE?{...s,[k]:v}:GEO.fromDiag({e:now.e,f:now.f,t:now.t,[k]:v}))||draw()}
- function controls(){
-  $$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mode));
-  $('#ctls').innerHTML=CT[mode].map(([k,l,a,b,st])=>`<div class="ctl"><label for="r${k}">${math(l)}</label><output id="o${k}"></output><button type="button" data-d="${k}" data-v="1" aria-label="להגדיל">+</button><input type="range" id="r${k}" min="${a}" max="${b}" step="${ang(k)?1:.1}"><button type="button" data-d="${k}" data-v="-1" aria-label="להקטין">−</button></div>`).join('');
-  CT[mode].forEach(([k,,,,st])=>{const r=$('#r'+k);r.oninput=()=>put(k,ang(k)?+r.value:Math.round(r.value/st)*st)});
-  $$('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d,q=ang(k)?5:.5,v=vals()[k]/q;put(k,(b.dataset.v>0?Math.floor(v+1e-6)+1:Math.ceil(v-1e-6)-1)*q,1)})}
- const setMode=m=>{mode=m;if(m){show.d=1;show.s=1;show.h=0}controls();draw()};
- $$('[data-m]').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
- $$('[data-s]').forEach(b=>b.onclick=()=>{show[b.dataset.s]^=1;draw()});
-
- /* מעבר מונפש לצורה */
- function stop(){cancelAnimationFrame(anim)}
- function morph(n){stop();const o={...s},t0=performance.now(),T=matchMedia('(prefers-reduced-motion:reduce)').matches?1:700;
-  const step=t=>{if(!svg.isConnected)return;const q=Math.min(1,(t-t0)/T),z=q<0?0:q*q*(3-2*q);if(q>=1)s={...n};else s={a:o.a+(n.a-o.a)*z,b:o.b+(n.b-o.b)*z,g:o.g+(n.g-o.g)*z};draw();if(q<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
- $$('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,m=Math.max(2,Math.min(5.5,s.a)),slant=GEO.right(s)?60:s.g,h=GEO.equal(s);
-  morph(k===0?BASE:k===1?{a:h?6:s.a,b:h?4:s.b,g:90}:k===2?{a:m,b:m,g:slant}:{a:m,b:m,g:90})});
-
- /* גרירה */
- function drag(n,x,y){let v={...s};
-  if(n==='L'||n==='R'){let a=Math.round((n==='R'?2*x:-2*x)*10)/10;a=Math.max(2,Math.min(6.5,a));if(Math.abs(a-s.b)<.22)a=s.b;v.a=a}
-  else{if(n==='C'||n==='D'){x=-x;y=-y}const A=n==='A'||n==='C',dx=2*x+(A?s.a:-s.a),dy=Math.max(.3,2*y);let g=Math.atan2(dy,dx)/R,b=Math.hypot(dx,dy);
-   g=Math.abs(g-90)<3?90:Math.round(g);b=Math.abs(b-s.a)<.22?s.a:Math.round(b*10)/10;v.b=Math.max(2,Math.min(6.5,b));v.g=Math.max(30,Math.min(150,g))}
-  set(v)}
- $$('.knob').forEach(g=>{const n=g.dataset.n;
-  g.onpointerdown=e=>{stop();g.setPointerCapture(e.pointerId);e.preventDefault();g.focus({preventScroll:true})};
-  g.onpointermove=e=>{if(!g.hasPointerCapture(e.pointerId))return;const r=svg.getBoundingClientRect(),z=854/r.width;drag(n,((e.clientX-r.left)*z-427)/U,(250-(e.clientY-r.top)*z)/U)};
-  g.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!m)return;e.preventDefault();stop();
-   if(n==='L'||n==='R'){if(m[0])set({...s,a:Math.max(2,Math.min(6.5,Math.round((s.a+(n==='R'?.1:-.1)*m[0])*10)/10))})}
-   else{const up=n==='A'||n==='B'?1:-1;set(m[0]?{...s,g:Math.round(s.g-2*m[0]*up)}:{...s,b:Math.max(2,Math.min(6.5,Math.round((s.b+.1*m[1]*up)*10)/10))})}}});
-
- /* ציור */
- function draw(){
-  const P=GEO.pts(s),d=GEO.diag(s),k=GEO.kind(s),rt=GEO.right(s),eq=GEO.equal(s),sd=rt||Math.abs(d.e-d.f)<.005,pp=Math.abs(d.t-90)<.05,Q={};for(const n in P)Q[n]=[X(P[n]),Y(P[n])];
-  const O=[365,250],cb=eq?C1:C2,ca=rt?C1:C2;let o='';
-  const T=(x,y,t,c,sz=38,bg)=>{const w=String(t).length*sz*.5+14;o+=(bg?`<rect x="${x-w/2}" y="${y-sz*.6}" width="${w}" height="${sz*1.2}" rx="8" fill="#fff"/>`:'')+`<text x="${x}" y="${y}" dy=".34em" fill="${c}" font-size="${sz}" font-weight="700">${t}</text>`};
-  const L=(a,b,c,w=5,x='')=>{o+=`<path d="M${a}L${b}" stroke="${c}" stroke-width="${w}" ${x}/>`};
-  const sq=(v,p,q,c,r=26)=>{const u=unit(v,p),w=unit(v,q);o+=`<path d="M${v[0]+u[0]*r} ${v[1]+u[1]*r}l${w[0]*r} ${w[1]*r}L${v[0]+w[0]*r} ${v[1]+w[1]*r}" stroke="${c}" stroke-width="4" fill="none"/>`};
-  o+=`<path d="M${Q.A}L${Q.B}L${Q.C}L${Q.D}Z" fill="#FFC94D" fill-opacity=".38"/>`;
-  if(show.d){L(Q.A,Q.C,INK,3.5);L(Q.B,Q.D,INK,3.5)}
-  if(show.h){const f=[Q.A[0],Q.D[1]];if(f[0]<Q.D[0]||f[0]>Q.C[0])L(f,f[0]<Q.D[0]?Q.D:Q.C,GR,3,'stroke-dasharray="4 10"');L(Q.A,f,GR,5,'stroke-dasharray="12 10"');if(!rt)sq(f,Q.A,[f[0]+50,f[1]],GR,22)}
-  L(Q.A,Q.B,show.s?C1:INK,6);L(Q.D,Q.C,show.s?C1:INK,6);L(Q.A,Q.D,show.s?cb:INK,6);L(Q.B,Q.C,show.s?cb:INK,6);
-  if(show.g)for(const[v,p,q,t,c]of[['A','D','B',180-s.g,C1],['C','B','D',180-s.g,C1],['D','A','C',s.g,ca],['B','A','C',s.g,ca]]){
-   const u=unit(Q[v],Q[p]),w=unit(Q[v],Q[q]),b=unit([0,0],[u[0]+w[0],u[1]+w[1]]),r=42;
-   if(rt)sq(Q[v],Q[p],Q[q],c,36);else{const cr=u[0]*w[1]-u[1]*w[0];o+=`<path d="M${Q[v][0]+u[0]*r} ${Q[v][1]+u[1]*r}A${r} ${r} 0 0 ${cr>0?1:0} ${Q[v][0]+w[0]*r} ${Q[v][1]+w[1]*r}" stroke="${c}" stroke-width="4" fill="none"/>`}
-   if(show.d){const X1=v==='A'||v==='D'?-1:1,Y1=v==='A'||v==='B'?-1:1;T(Q[v][0]+X1*82,Q[v][1]+Y1*34,Math.round(t)+'°',c,35);continue}
-   const l=Math.max(82,Math.min(118,34/Math.sin(Math.min(t,180-t/2)*R/2)));T(Q[v][0]+b[0]*l*(1+.12*Math.abs(b[0])),Q[v][1]+b[1]*l,Math.round(t)+'°',c,35)}
-  if(show.s){const u=unit(Q.D,Q.A),n=[u[1]*-1,u[0]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],l=m(Q.A,Q.D),r=m(Q.B,Q.C),sg=n[0]<0?1:-1;
-   T(...((z)=>[z[0],z[1]-32])(m(Q.A,Q.B)),F(s.a),C1);T(...((z)=>[z[0],z[1]+36])(m(Q.D,Q.C)),F(s.a),C1);const il=show.h&&s.g>90?-1:1;T(l[0]+n[0]*sg*56*il,l[1]+n[1]*sg*56*il,F(s.b),cb);T(r[0]-n[0]*sg*56,r[1]-n[1]*sg*56,F(s.b),cb)}
-  if(show.d){const c=sd?C1:C2,z=(p,t,c)=>T(p[0]*.5+O[0]*.5,p[1]*.5+O[1]*.5,F(t/2),c,33,1);z(Q.A,d.e,C1);z(Q.C,d.e,C1);z(Q.B,d.f,c);z(Q.D,d.f,c);
-   if(pp)sq(O,Q.A,Q.B,GR,24);T(O[0],O[1]+34,'O',INK,32)}
-  if(show.h)T(Q.A[0]+(s.g>90?-46:46),O[1]+(show.d?58:0),F2(s.b*sin(s.g)),GR,33,1);
-  for(const n in Q){const x=n==='A'||n==='D'?-1:1,y=n==='A'||n==='B'?-1:1;T(Q[n][0]+x*26,Q[n][1]+y*34,n,INK,40)}
-  $('#shape').innerHTML=o;
-  const N={...Q,L:[(Q.A[0]+Q.D[0])/2,250],R:[(Q.B[0]+Q.C[0])/2,250]};$$('.knob').forEach(g=>g.setAttribute('transform',`translate(${N[g.dataset.n]})`));
-  svg.setAttribute('aria-label',KINDS[k]);
-  $$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',!!show[b.dataset.s]));
-  const w=math(WHY[k]);if($('#why').dataset.k!=k){$('#why').dataset.k=k;$('#why').innerHTML=w}
-  const V=vals();for(const[c]of CT[mode]){const r=$('#r'+c);r.value=V[c];$('#o'+c).textContent=ang(c)?F(V[c]).replace(/\.\d$/,pp||rt?'':'$&')+'°':F(V[c])}
-  if(ang(CT[mode][2][0]))$('#o'+CT[mode][2][0]).textContent=Math.round(V[CT[mode][2][0]])+'°';
-  const li=(y,t,x)=>`<li class="${y?'y':''}"><span><span class="vh">${y?'מתקיים: ':'לא מתקיים: '}</span>${math(t)}<small>${math(x)}</small></span></li>`;
-  const g=Math.round(s.g),ne=!sd&&F(d.e)===F(d.f)?F2:F,tt=pp?90:Math.round(d.t)===90?+d.t.toFixed(1):Math.round(d.t),h=s.b*sin(s.g);
-  $('#always').innerHTML=li(1,'צלעות נגדיות מקבילות ושוות',`{AB = DC = ${F(s.a)}}, {AD = BC = ${F(s.b)}}`)+li(1,'זוויות נגדיות שוות',`{∢A = ∢C = ${180-g}°}, {∢B = ∢D = ${g}°}`)+li(1,'סכום זוויות סמוכות הוא {180°}',`{${180-g}° + ${g}° = 180°}`)+li(1,'האלכסונים חוצים זה את זה',`{AO = OC ≈ ${F2(d.e/2)}}, {BO = OD ≈ ${F2(d.f/2)}}`)+li(1,'היקף ושטח',`היקף: {2 · (${F(s.a)} + ${F(s.b)}) ≈ ${F(2*(s.a+s.b))}}, שטח: {${F(s.a)} · ${F2(h)} ≈ ${F(s.a*h)}}`);
-  $('#special').innerHTML=li(rt,'כל הזוויות ישרות','קורה במלבן ובריבוע')+li(sd,'האלכסונים שווים',`{AC ≈ ${ne(d.e)}}, {BD ≈ ${ne(d.f)}} · קורה במלבן ובריבוע`)+li(eq,'כל הצלעות שוות','קורה במעוין ובריבוע')+li(pp,'האלכסונים מאונכים',`הזווית ביניהם: {${tt}°} · קורה במעוין ובריבוע`)+li(eq,'האלכסונים חוצים את הזוויות','קורה במעוין ובריבוע');
-  const c=i=>i===k?'#FFC94D':'#fff',tx=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
-  $('#venn').innerHTML=`<svg class="venn" viewBox="0 0 420 220" role="img" aria-label="כל המלבנים והמעוינים הם מקביליות. ריבוע הוא גם מלבן וגם מעוין." font-size="20" font-weight="700" text-anchor="middle" fill="${INK}" style="direction:rtl"><rect x="3" y="3" width="414" height="214" rx="26" fill="${c(0)}" stroke="${INK}" stroke-width="3"/>${tx(210,34,'מקביליות')}<ellipse cx="275" cy="130" rx="122" ry="74" fill="${c(1)}" stroke="${INK}" stroke-width="3"/><ellipse cx="145" cy="130" rx="122" ry="74" fill="${c(2)}" stroke="${INK}" stroke-width="3"/><path d="M210 67.4A122 74 0 0 1 210 192.6A122 74 0 0 1 210 67.4Z" fill="${c(3)}" stroke="${INK}" stroke-width="3"/>${tx(333,137,'מלבנים')}${tx(87,137,'מעוינים')}${tx(210,137,'ריבועים')}</svg>`}
-
- /* משימות */
- function judge(){if(mis<0||won||!MISSIONS[mis])return;const M=MISSIONS[mis];if(M.k.includes(GEO.kind(s))){won=true;mission()}}
- function start(i){mis=i;won=false;if(MISSIONS[i]){setMode(MISSIONS[i].m);stop();s={...BASE};draw()}mission()}
- function mission(){const b=$('#mis'),M=MISSIONS[mis],n=MISSIONS.length;
-  if(mis<0)b.innerHTML=`<h3>משימות גילוי</h3><p>${n} משימות קצרות. בכל אחת משנים את המקבילית ומגלים כלל.</p><button type="button" class="btn main">להתחיל</button>`;
-  else if(!M)b.innerHTML=`<h3>גיליתם את כל הכללים</h3><p>מלבן, מעוין וריבוע הם סוגים מיוחדים של מקבילית.</p><button type="button" class="btn">להתחיל שוב</button>`;
-  else b.innerHTML=`<p class="num">משימה ${mis+1} מתוך ${n}</p><p aria-live="polite">${math(M.q)}</p>${won?`<div class="msg ok" role="status"><b>נכון!</b><p>${math(M.r)}</p></div><button type="button" class="btn main">${mis+1<n?'למשימה הבאה':'לסיום'}</button>`:'<button type="button" class="btn">לדלג</button>'}`;
-  $('.btn',b).onclick=()=>start(M||mis<0?mis+1:0)}
- controls();draw();mission()}
-
-const num=s=>{s=s.replace(/[‎‏\s°]/g,'').replace(',','.').replace(/^[xy]=/i,'');return/^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
-const shuffle=a=>{a=a.slice();do{for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a.every((v,i)=>v===i));return a};
-
-function exercise(ti,n){
- const T=TOPICS[ti],e=T.e[n],s=st(e),fin=done(e),val=e.p.map(p=>fin?(p.k==='o'?p.s.map((_,i)=>i):p.a):p.k==='o'?[]:null),lock=e.p.map(()=>fin);
- const pool=e.p.map(p=>p.k==='o'?shuffle(p.s.map((_,i)=>i)):0);
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">כל הנושאים</button><span class="score">${pts(T.e)} נקודות</span></div>
- <h2>${T.t}</h2><nav class="dots" aria-label="תרגילים בנושא">${T.e.map((x,i)=>`<button type="button" data-i="${i}" class="${done(x)?'p'+S[x.id].p:''}" ${i===n?'aria-current="step"':''} aria-label="תרגיל ${i+1}${done(x)?`, ${S[x.id].p} נקודות`:''}"><span>${i+1}</span></button>`).join('')}</nav>
- <section class="card"><p class="num">תרגיל ${n+1} מתוך ${T.e.length}</p><div class="q">${ps(e.q)}</div>${e.f?e.f.svg('סרטוט לתרגיל'):''}
- <form novalidate><div class="parts">${e.p.map((p,i)=>`<div data-p="${i}">${part(p,i)}</div>`).join('')}</div><div id="fb" aria-live="polite"></div>
- <div class="stack"><button class="btn main" id="check">בדיקה</button><button type="button" class="btn" id="hint">רמז</button><button type="button" class="btn main" id="next" hidden>${n+1<T.e.length?'לתרגיל הבא':'לסיום הנושא'}</button><button type="button" class="btn" id="again" hidden>לנסות שוב את התרגיל</button></div></form></section>`;
- const fb=$('#fb');
- function part(p,i){
-  if(p.k==='n')return`<div class="f"><label for="i${i}">${math(p.l)}</label><input id="i${i}" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done"><span class="u">${p.u}</span><span class="mark"></span></div>`;
-  if(p.k==='c')return`<div role="radiogroup" aria-labelledby="l${i}"><p class="lab" id="l${i}">${math(p.l)}</p><div class="opts ${p.row?'row':''}">${p.o.map((o,j)=>`<button type="button" class="opt" role="radio" aria-checked="false" data-o="${j}">${math(o)}</button>`).join('')}</div></div><span class="mark"></span>`;
-  return'<div class="ord"></div><span class="mark"></span>'}
- const el=i=>$(`[data-p="${i}"]`);
- function paint(i){const p=e.p[i],r=el(i);
-  if(p.k==='n'){const b=$('input',r);b.disabled=lock[i];if(lock[i])b.value=p.a}
-  else if(p.k==='c')$$('.opt',r).forEach((b,j)=>{b.setAttribute('aria-checked',val[i]===j);b.disabled=lock[i]});
-  else{const v=val[i],rest=pool[i].filter(x=>!v.includes(x)),b=x=>`<button type="button" class="opt" data-x="${x}" ${lock[i]?'disabled':''}>${math(p.s[x][1])}</button>`;
-   $('.ord',r).innerHTML=(v.length?`<ol class="mine">${v.map(x=>`<li>${b(x)}</li>`).join('')}</ol>`:'<p class="empty">לחצו על השלב הראשון בהוכחה, ואחריו על השלבים הבאים. לחיצה נוספת על שלב מחזירה אותו.</p>')+(rest.length?`<div class="opts">${rest.map(b).join('')}</div>`:'');
-   $$('[data-x]',r).forEach(q=>q.onclick=()=>{const x=+q.dataset.x;val[i]=v.includes(x)?v.filter(y=>y!==x):[...v,x];clear(i);paint(i)})}}
- const clear=i=>{const r=el(i);r.classList.remove('wrong');$('.mark',r).textContent=''};
- e.p.forEach((p,i)=>{paint(i);if(p.k==='n')$('input',el(i)).oninput=()=>clear(i);
-  if(p.k==='c')$$('.opt',el(i)).forEach((b,j)=>b.onclick=()=>{val[i]=j;clear(i);paint(i)})});
- const right=i=>{const p=e.p[i],v=val[i];return p.k==='n'?Math.abs(v-p.a)<1e-6:p.k==='c'?v===p.a:v.every((x,j)=>!j||p.s[v[j-1]][0]<=p.s[x][0])};
- const hintBox=()=>`<div class="msg hi"><b>רמז</b>${ps(e.h)}</div>`,solBox=()=>`<div class="msg hi"><b>הפתרון</b>${ps(e.s)}</div>`;
- function end(){$('#check').hidden=$('#hint').hidden=true;$('#next').hidden=false;$('#again').hidden=S[e.id].p===2;e.p.forEach((_,i)=>{lock[i]=true;val[i]=e.p[i].k==='o'?e.p[i].s.map((_,j)=>j):e.p[i].a;paint(i)})}
- function finish(p){s.p=p;save();$('.score').textContent=pts(T.e)+' נקודות';const d=$(`[data-i="${n}"]`);d.className='p'+p;d.setAttribute('aria-label',`תרגיל ${n+1}, ${p} נקודות`);end()}
- $('form').onsubmit=ev=>{ev.preventDefault();if(done(e))return;
-  let miss=null;e.p.forEach((p,i)=>{if(lock[i])return;if(p.k==='n')val[i]=num($('input',el(i)).value);
-   const bad=p.k==='n'?isNaN(val[i]):p.k==='c'?val[i]===null:val[i].length<p.s.length;
-   if(bad){if(miss===null)miss=i;$('.mark',el(i)).textContent=p.k==='n'&&$('input',el(i)).value.trim()?'כתבו כאן מספר בלבד':p.k==='o'?'השתמשו בכל השלבים':'חסרה תשובה'}});
-  if(miss!==null){const t=$('input,.opt',el(miss));t.focus();return}
-  if(document.activeElement)document.activeElement.blur();
-  const ok=e.p.map((_,i)=>lock[i]||right(i));s.t++;
-  ok.forEach((g,i)=>{const r=el(i);r.classList.toggle('good',g);r.classList.toggle('wrong',!g);$('.mark',r).textContent=g?'✓ נכון':'✗ לא נכון'});
-  if(ok.every(Boolean)){const p=s.t===1&&!s.h?2:1;finish(p);fb.innerHTML=`<div class="msg ok"><b>${p===2?'מצוין! 2 נקודות':'נכון! נקודה אחת'}</b></div>`+solBox()}
-  else if(s.t===1){ok.forEach((g,i)=>{if(g){lock[i]=true;paint(i)}});s.h=1;save();$('#hint').hidden=true;fb.innerHTML=`<div class="msg no"><b>עוד לא. יש לכם ניסיון נוסף</b><p>תקנו את מה שמסומן באדום.</p></div>`+hintBox()}
-  else{finish(0);fb.innerHTML=`<div class="msg no"><b>לא הפעם</b><p>התשובות הנכונות מופיעות למעלה. עברו על הפתרון ונסו שוב.</p></div>`+solBox();}
-  fb.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
- $('#hint').onclick=()=>{s.h=1;save();$('#hint').hidden=true;fb.innerHTML=hintBox()};
- $('#next').onclick=()=>go(`#/t/${ti}/${n+1}`);
- $('#again').onclick=()=>{delete S[e.id];save();route()};
- $('#back').onclick=()=>go(UPRAC);
- $$('[data-i]').forEach(b=>b.onclick=()=>go(`#/t/${ti}/${b.dataset.i}`));
- if(fin){end();fb.innerHTML=solBox()}else if(s.h){$('#hint').hidden=true;fb.innerHTML=hintBox()}}
-
-function topicEnd(ti){
- const T=TOPICS[ti],left=T.e.length-cnt(T.e),weak=T.e.filter(e=>done(e)&&S[e.id].p<2),max=T.e.length*2,p=pts(T.e);
- app.innerHTML=`<section class="card stack"><h2>${left?`נשארו לכם ${left} תרגילים ב${T.t}`:`סיימתם את הנושא ${T.t}`}</h2><p><span class="big">${p}</span> מתוך ${max} נקודות</p>
- ${left?'<button type="button" class="btn main" id="go">להשלים את התרגילים שנשארו</button>':ti+1<TOPICS.length?`<button type="button" class="btn main" id="nt">לנושא הבא: ${TOPICS[ti+1].t}</button>`:''}
- ${weak.length?`<button type="button" class="btn" id="weak">לתרגל שוב ${weak.length===1?'תרגיל אחד':weak.length+' תרגילים'} שהיו קשים</button>`:''}<button type="button" class="btn" id="sum">לסיכום שלי</button><button type="button" class="link" id="back">כל הנושאים</button></section>`;
- const on=(i,f)=>{const b=$(i);if(b)b.onclick=f};
- on('#go',()=>go(`#/t/${ti}/${nextOpen(ti)}`));on('#nt',()=>go(`#/t/${ti+1}/${nextOpen(ti+1)}`));on('#sum',()=>go('#/sum'));on('#back',()=>go(UPRAC));
- on('#weak',()=>{weak.forEach(e=>delete S[e.id]);save();go(`#/t/${ti}/${nextOpen(ti)}`)})}
-
-function summary(){
- app.innerHTML=`<section class="card"><h2>הסיכום שלי</h2><p class="note">${new Date().toLocaleDateString('he-IL')} · מקבילית, כיתה ט׳</p>
- <p style="margin-top:14px"><span class="big">${pts(ALL)}</span> מתוך 100 נקודות</p><p>פתרתם ${cnt(ALL)} מתוך ${ALL.length} תרגילים</p>
- <div class="sum">${TOPICS.map(t=>`<div><b>${t.t}</b><span>${pts(t.e)}/${t.e.length*2}</span><span class="track"><i style="width:${pts(t.e)/t.e.length*50}%"></i></span></div>`).join('')}</div>
- <p class="note">צלמו את המסך ושלחו למורה.</p></section>
- <div class="stack" style="margin-top:16px"><button type="button" class="btn main" id="back">להמשיך לתרגל</button><button type="button" class="btn" id="reset">למחוק הכול ולהתחיל מחדש</button></div>`;
- $('#back').onclick=()=>go(UPRAC);
- $('#reset').onclick=()=>{if(confirm('למחוק את כל הנקודות ולהתחיל מחדש? אי אפשר לבטל את זה.')){S={};save();go(UPRAC)}}}
 route();
 </script>
 <style>
@@ -545,7 +199,7 @@ try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){flash='הדפדפן לא מאפשר לשמור. העתיקו את ההערות לפני שסוגרים.'}};
 const page=()=>location.hash.replace(/^#\/?/,'')||'home';
 const PARA={parabola:'עמוד הפרבולה','parabola/learn':'לימוד פרבולה','parabola/practice':'תרגול פרבולה','parabola/quiz':'מבחן פרבולה'};
-const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':p==='makbilit/practice'?'עמוד התרגול':PARA[p]||'דף הבית'};
+const where=p=>{const a=p.split('/'),t=a[0]==='t'&&TOPICS[a[1]];return t?t.t+(t.e[a[2]]?`, תרגיל ${+a[2]+1}`:', סיום הנושא'):PARA[p]||'דף הבית'};
 const path=el=>{const r=[];while(el!==app&&el.parentElement){r.unshift([...el.parentElement.children].indexOf(el)+1);el=el.parentElement}return r.join('.')};
 const find=p=>{let e=app;if(p)for(const i of p.split('.')){const c=e.children[i-1];if(!c)return e;e=c}return e};
 const spot=n=>{const r=find(n.el).getBoundingClientRect();return[r.left+scrollX+r.width*n.x,r.top+scrollY+r.height*n.y]};

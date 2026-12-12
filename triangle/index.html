@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משולש 30-60-90</title>
+<meta name="claude:search" content="דף לימוד אינטראקטיבי בעברית על משולש ישר זווית 30-60-90: גוררים קודקוד ומגלים את המשפט ואת המשפט ההפוך, עוברים על ההוכחה שלב אחר שלב, ומתרגלים 12 שאלות עם משוב מיידי. Interactive Hebrew geometry lesson on the 30-60-90 triangle theorem and its converse.">
+<style>
+:root{--ink:#14284B;--soft:#51617F;--paper:#F4F8FC;--grid:#DDE8F3;--line:#C9D6E5;--blue:#1F4FD8;--sun:#FFC94D;--fire:#C9480A;--ok:#0B7150;--okbg:#E3F5EE;--bad:#B3204D;--badbg:#FCE9EF;--hint:#FFF5DA}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 18px/1.55 "Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;line-height:1.15}h2{font-size:22px;line-height:1.3}
+.home{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--blue);text-decoration:none}
+.lead{color:var(--soft);margin-top:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:600;padding:4px 12px}
+.tabs,.seg{display:flex;gap:6px}
+.tabs{margin:16px 0}
+.tabs button,.seg button{flex:1}
+.tabs button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.stack{display:grid;gap:14px;align-content:start}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:"Times New Roman",Times,serif;font-size:1.1em}
+svg.fig{display:block;width:100%;height:auto;margin:auto;direction:ltr;user-select:none;-webkit-user-select:none}
+.knob{cursor:grab;touch-action:none}.knob:focus{outline:none}.knob:focus-visible circle{stroke:var(--blue);stroke-width:5}
+label{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+input[type=range]{width:100%;height:44px;direction:ltr;accent-color:var(--blue);margin:0}
+output{direction:ltr;font-weight:700}
+.bars{display:grid;gap:6px;direction:ltr}
+.bars div{display:flex;height:34px}
+.bars span{display:grid;place-items:center;overflow:hidden;color:#fff;background:var(--ink);font-weight:700;font-size:15px;border-radius:6px;flex:none}
+.bars .b{background:var(--fire);border:1px solid #fff}
+.msg{border-radius:12px;padding:12px 14px;background:var(--hint)}
+.msg b{font-size:19px}
+.msg.ok{background:var(--okbg)}.msg.no{background:var(--badbg)}
+.msg.ok>b{color:var(--ok)}.msg.no>b{color:var(--bad)}
+.law{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px}
+.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.row{display:flex;gap:8px}.row button{flex:1}
+button:disabled{opacity:.45;cursor:default}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{padding:8px 12px;border-radius:10px;border:2px solid var(--line)}
+.steps li[aria-current]{border-color:var(--ink);background:var(--hint)}
+.steps small{display:block;color:var(--soft);font-size:16px}
+#prac{max-width:640px;margin:0 auto}
+.dots{display:flex;gap:4px;margin-bottom:14px;direction:rtl}
+.dots i{flex:1;height:10px;border-radius:5px;background:#fff;border:2px solid var(--line)}
+.dots .p2{background:var(--ok);border-color:var(--ok)}.dots .p1{background:var(--sun);border-color:var(--sun)}.dots .p0{background:var(--bad);border-color:var(--bad)}.dots .cur{border-color:var(--ink)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 100px 46px;gap:4px 8px;align-items:center}
+.f label{display:block}
+.f input{width:100px;height:48px;border:2px solid var(--soft);border-radius:10px;text-align:center;direction:ltr;font-size:20px;font-weight:700;background:#fff}
+.f.good input,.good [aria-checked=true]{border-color:var(--ok);background:var(--okbg)}
+.f.bad input,.bad [aria-checked=true]{border-color:var(--bad);background:var(--badbg)}
+.opts{display:grid;gap:8px}.opts p{font-weight:600}
+.opts button{text-align:start;font-weight:400;padding:8px 14px}
+.opts [aria-checked=true]{border-color:var(--blue);background:#E9EFFE;font-weight:700}
+.big{font-size:60px;line-height:1.1;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../index.html#/9">לנושאי כיתה ט׳</a>
+<h1>משולש ישר זווית <bdi dir="ltr">30°-60°-90°</bdi></h1>
+<p class="lead">חוקרים, מוכיחים ומתרגלים את המשפט ואת המשפט ההפוך</p>
+<div class="tabs" role="tablist" id="tabs">
+<button role="tab" id="t-lab" aria-controls="lab" aria-selected="true">חוקרים</button>
+<button role="tab" id="t-proof" aria-controls="proof" aria-selected="false">מוכיחים</button>
+<button role="tab" id="t-prac" aria-controls="prac" aria-selected="false">מתרגלים</button>
+</div>
+
+<section id="lab" role="tabpanel" aria-labelledby="t-lab">
+<div class="two">
+ <div class="card stack">
+  <div class="seg" id="mode"><button aria-pressed="true">המשפט</button><button aria-pressed="false">המשפט ההפוך</button></div>
+  <p id="task"></p>
+  <div id="labfig" style="width:100%;max-width:460px;margin:auto"></div>
+  <div><label for="rng"><span id="rl"></span><output id="ro" for="rng"></output></label><input type="range" id="rng"></div>
+ </div>
+ <div class="stack">
+  <div class="card stack"><h2>האם שני ניצבים <bdi class="m">BC</bdi> מכסים בדיוק את היתר?</h2><div class="bars" id="bars" aria-hidden="true"></div><div id="labmsg" class="msg" aria-live="polite"></div></div>
+  <div class="law" id="law"></div>
+ </div>
+</div>
+</section>
+
+<section id="proof" role="tabpanel" aria-labelledby="t-proof" hidden>
+<div class="two">
+ <div class="card stack">
+  <div class="seg" id="pmode"><button aria-pressed="true">המשפט</button><button aria-pressed="false">המשפט ההפוך</button></div>
+  <p id="pgiven"></p><div id="pfig"></div>
+  <div class="row"><button id="pprev">הקודם</button><button id="pnext" class="main">השלב הבא</button></div>
+ </div>
+ <ol class="steps" id="psteps" aria-live="polite"></ol>
+</div>
+</section>
+
+<section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden></section>
+<noscript>כדי להשתמש בדף צריך להפעיל JavaScript בדפדפן.</noscript>
+</main>
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+// טקסט בתוך {סוגריים מסולסלים} הוא ביטוי מתמטי ומוצג משמאל לימין
+const math=s=>s.replace(/\{([^}]*)\}/g,(_,t)=>'<bdi class="m" dir="ltr">'+t.replace(/[xa]/g,'<i>$&</i>')+'</bdi>');
+const R=Math.PI/180,S3=Math.sqrt(3),f=v=>v.toFixed(1),num=v=>''+Math.round(v*10)/10;
+
+/* ---------- סרטוט ---------- */
+class Fig{
+ constructor(P,w=300,h=170,k){const X=Object.values(P).map(p=>p[0]),Y=Object.values(P).map(p=>p[1]),x0=Math.min(...X),y1=Math.max(...Y);
+  k=k||Math.min(w/(Math.max(...X)-x0),h/(y1-Math.min(...Y)));this.Q={};for(const n in P)this.Q[n]=[(P[n][0]-x0)*k,(y1-P[n][1])*k];
+  const V=Object.values(this.Q);this.c=[0,1].map(i=>V.reduce((s,v)=>s+v[i],0)/V.length);this.g='';this.bb=[0,0,0,0];V.forEach(v=>this.grow(...v));this.dir={}}
+ grow(x,y,a=0,b=0){const B=this.bb;this.bb=[Math.min(B[0],x-a),Math.min(B[1],y-b),Math.max(B[2],x+a),Math.max(B[3],y+b)]}
+ fill(s,c='#FFC94D',o=.3){this.g+=`<path d="M${[...s].map(n=>this.Q[n].map(f)).join('L')}Z" fill="${c}" fill-opacity="${o}"/>`;return this}
+ line(s,c='#14284B',w=2.6,d=''){this.g+=`<path d="M${[...s].map(n=>this.Q[n].map(f)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${d&&'stroke-dasharray="7 6"'}/>`;return this}
+ text(x,y,t,c='#14284B',z=20){const w=t.length*z*.28;this.grow(x,y,w+2,z*.5);this.g+=`<text x="${f(x)}" y="${f(y+z*.33)}" font-size="${z}" text-anchor="middle" fill="${c}" font-family="Times New Roman,Times,serif">${t.replace(/[xa]/g,'<tspan font-style="italic">$&</tspan>')}</text>`}
+ side(s,t,{flip=1,at=.5}={}){const a=this.Q[s[0]],b=this.Q[s[1]],d=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[a[0]+(b[0]-a[0])*at,a[1]+(b[1]-a[1])*at];let n=[(b[1]-a[1])/d,(a[0]-b[0])/d];
+  if((m[0]-this.c[0])*n[0]+(m[1]-this.c[1])*n[1]<0)n=n.map(v=>-v);const o=(15+Math.abs(n[0])*Math.max(0,t.length*5.6-6))*flip;this.text(m[0]+n[0]*o,m[1]+n[1]*o,t,'#C9480A');return this}
+ ang(s,t='',r=34){const v=this.Q[s[1]],A=n=>Math.atan2(this.Q[n][1]-v[1],this.Q[n][0]-v[0]);let a=A(s[0]),b=A(s[2]);const T=2*Math.PI,md=x=>(x%T+T)%T;if(md(b-a)>Math.PI)[a,b]=[b,a];const w=md(b-a);
+  this.g+=`<path d="M${f(v[0]+r*Math.cos(a))} ${f(v[1]+r*Math.sin(a))}A${r} ${r} 0 0 1 ${f(v[0]+r*Math.cos(a+w))} ${f(v[1]+r*Math.sin(a+w))}" fill="none" stroke="#C9480A" stroke-width="2"/>`;
+  if(t){const e=a+w/2,d=r+13+Math.abs(Math.cos(e))*Math.max(0,t.length*4.4-5);this.text(v[0]+d*Math.cos(e),v[1]+d*Math.sin(e),t,'#C9480A',18)}return this}
+ right(s,r=14){const v=this.Q[s[1]],u=[s[0],s[2]].map(n=>{const q=this.Q[n],d=Math.hypot(q[0]-v[0],q[1]-v[1]);return[(q[0]-v[0])/d*r,(q[1]-v[1])/d*r]});
+  this.g+=`<path d="M${f(v[0]+u[0][0])} ${f(v[1]+u[0][1])}l${f(u[1][0])} ${f(u[1][1])}L${f(v[0]+u[1][0])} ${f(v[1]+u[1][1])}" fill="none" stroke="#14284B" stroke-width="1.8"/>`;return this}
+ tick(s){const a=this.Q[s[0]],b=this.Q[s[1]],d=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/d*7,(b[1]-a[1])/d*7],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];this.g+=`<path d="M${f(m[0]-u[1])} ${f(m[1]+u[0])}L${f(m[0]+u[1])} ${f(m[1]-u[0])}" stroke="#C9480A" stroke-width="2.4"/>`;return this}
+ name(o){Object.assign(this.dir,o);return this}
+ svg(label,max=420){for(const n in this.Q){const q=this.Q[n];let u;if(n in this.dir)u=[Math.cos(this.dir[n]*R),-Math.sin(this.dir[n]*R)];else{const d=Math.hypot(q[0]-this.c[0],q[1]-this.c[1])||1;u=[(q[0]-this.c[0])/d,(q[1]-this.c[1])/d]}this.text(q[0]+u[0]*17,q[1]+u[1]*17,n)}
+  const b=this.bb;return`<svg class="fig" style="max-width:${max}px" viewBox="${f(b[0]-2)} ${f(b[1]-2)} ${f(b[2]-b[0]+4)} ${f(b[3]-b[1]+4)}" role="img" aria-label="${label}">${this.g}</svg>`}
+}
+const tri=(deg=30,mir)=>{const s=mir?1:-1;return{A:[s*2*Math.cos(deg*R),0],B:[0,2*Math.sin(deg*R)],C:[0,0]}};
+const T=(mir,deg)=>new Fig(tri(deg,mir),270,160).fill('ABC').line('ABCA').right('ACB');
+
+/* ---------- לשוניות ---------- */
+const tabs=[...$('tabs').children];
+const show=i=>tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$(t.id.slice(2)).hidden=i!==j});
+tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const n=(i+d+3)%3;show(n);tabs[n].focus()}}});show(0);
+const seg=(id,fn)=>[...$(id).children].forEach((b,i,a)=>b.onclick=()=>{a.forEach((c,j)=>c.setAttribute('aria-pressed',i===j));fn(i)});
+
+/* ---------- חוקרים ---------- */
+let found=[0,0],conv=0,deg=48,bc=8;const AB=12,U=27,rng=$('rng');
+const vals=()=>conv?{d:Math.asin(bc/AB)/R,b:bc}:{d:deg,b:AB*Math.sin(deg*R)};
+function lab(){
+ const{d,b}=vals(),hit=conv?bc===6:deg===30,L=AB*U,Ax=34,Ay=300,C=[Ax+L*Math.cos(d*R),Ay],B=[C[0],Ay-b*U];
+ const P=new Fig({A:[0,0]});P.Q={A:[Ax,Ay],B,C};P.c=[(Ax+2*C[0])/3,(2*Ay+B[1])/3];P.dir={A:200,B:80,C:-25};
+ P.fill('ABC',hit?'#0B7150':'#FFC94D',hit?.16:.3).line('AC').line('AB','#14284B',4).line('BC','#C9480A',5).right('ACB').ang('CAB',num(d)+'°',d<18?70:48).side('AB','12').side('BC',num(b));
+ for(const n in P.Q){const a=P.dir[n]*R;P.text(P.Q[n][0]+19*Math.cos(a),P.Q[n][1]-19*Math.sin(a),n)}
+ const svg=$('labfig').firstChild;
+ const inner=`<path d="M${Ax+L} ${Ay}A${L} ${L} 0 0 0 ${f(Ax+L*Math.cos(80*R))} ${f(Ay-L*Math.sin(80*R))}" fill="none" stroke="#C9D6E5" stroke-width="2" stroke-dasharray="5 6"/>${P.g}`;
+ svg.firstChild.innerHTML=inner;const k=svg.lastChild;k.setAttribute('transform',`translate(${f(B[0])} ${f(B[1])})`);
+ k.setAttribute('aria-valuenow',conv?bc:deg);
+ rng.min=conv?2:10;rng.max=conv?11:80;rng.step=conv?.5:1;rng.value=conv?bc:deg;
+ $('rl').innerHTML=math(conv?'אורך הניצב {BC}':'הזווית {∢A}');$('ro').textContent=conv?num(bc):deg+'°';
+ $('task').innerHTML=math(conv?'היתר קבוע: {AB = 12}. שנו את אורך הניצב {BC}. מה צריך להיות אורכו כדי ש־{∢A} תהיה {30°}?':'היתר קבוע: {AB = 12}. גררו את הנקודה {B} ושנו את הזווית {∢A}. באיזו זווית הניצב {BC} הוא בדיוק חצי מהיתר?');
+ const w=60,p=b/AB*w;$('bars').innerHTML=`<div><span style="width:${w}%">AB = 12</span></div><div><span class="b" style="width:${p}%">${num(b)}</span><span class="b" style="width:${Math.min(p,100-p)}%">${num(b)}</span></div>`;
+ const m=$('labmsg');m.className='msg'+(hit?' ok':'');
+ m.innerHTML=math(hit?(conv?'<b>בדיוק!</b><p>{BC = 6} הוא חצי מהיתר, והזווית שמולו היא {30°}.</p>':'<b>בדיוק!</b><p>כאשר {∢A = 30°}, הניצב שמולה הוא {6}, חצי מהיתר.</p>')
+  :`<p>{2·BC ${Math.abs(2*b-AB)<.05?'≈':'='} ${num(2*b)}}, ${2*b>AB?'יותר':'פחות'} מהיתר. ${conv?'הזווית שמול הניצב '+(d>30?'גדולה':'קטנה')+' מ־{30°}.':'נסו זווית '+(d>30?'קטנה':'גדולה')+' יותר.'}</p>`);
+ if(hit)found[conv]=1;
+ $('law').innerHTML=math(!found[conv]?'<h2>מה גיליתם?</h2><p>כשתמצאו את המצב שבו שני הניצבים מכסים בדיוק את היתר, המשפט יופיע כאן.</p>':conv?'<h2>המשפט ההפוך</h2><p>אם במשולש ישר זווית אחד הניצבים שווה למחצית היתר, אז הזווית שמול ניצב זה היא בת {30°}.</p>':'<h2>המשפט</h2><p>במשולש ישר זווית שאחת מזוויותיו היא {30°}, הניצב שמול הזווית של {30°} שווה למחצית היתר.</p>');
+}
+$('labfig').innerHTML='<svg class="fig" viewBox="0 -44 400 376"><g></g><g class="knob" tabindex="0" role="slider" aria-label="הנקודה B"><circle r="26" fill="transparent"/><circle r="11" fill="#1F4FD8" stroke="#fff" stroke-width="3"/></g></svg>';
+const setv=v=>{if(conv)bc=Math.min(11,Math.max(2,Math.round(v*2)/2));else deg=Math.min(80,Math.max(10,Math.round(v)));lab()};
+rng.oninput=()=>setv(+rng.value);
+{const svg=$('labfig').firstChild,k=svg.lastChild;k.setAttribute('aria-valuemin',2);k.setAttribute('aria-valuemax',80);
+ k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);e.preventDefault();k.focus({preventScroll:true})};
+ k.onpointermove=e=>{if(!k.hasPointerCapture(e.pointerId))return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),a=Math.atan2(300-p.y,p.x-34);setv(conv?AB*Math.sin(Math.min(Math.max(a,0),Math.PI/2)):a/R)};
+ k.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:-1,ArrowLeft:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();setv(conv?bc+d*.5:deg+d)}}}
+seg('mode',i=>{conv=i;lab()});lab();
+
+/* ---------- מוכיחים ---------- */
+const EXT={A:[-S3,0],B:[0,1],C:[0,0],D:[0,-1]};
+const base=()=>new Fig(EXT,280,300).name({C:0,B:60,D:-60});
+const PR=[
+ {g:'נתון: {∢C = 90°}, {∢A = 30°}. צריך להוכיח: {BC = AB : 2}',s:[
+  ['מתחילים מהמשולש {ABC}','נתון',p=>p.ang('BAC','30°',56)],
+  ['מאריכים את {BC} עד {D} כך ש־{CD = BC}, ומחברים את {A} עם {D}','בניית עזר',p=>p.ang('BAC','30°',56).tick('BC').tick('CD'),1],
+  ['{△ACB ≅ △ACD}','צלע, זווית, צלע: {BC = CD}, זווית ישרה, {AC} משותפת',p=>p.ang('BAC','30°',56).tick('BC').tick('CD').right('ACD').fill('ACD','#1F4FD8',.15),1],
+  ['{∢DAC = 30°}, ולכן {∢BAD = 60°}','זוויות מתאימות במשולשים חופפים',p=>p.ang('BAC','30°',56).ang('DAC','30°',56),1],
+  ['גם {∢B = ∢D = 60°}','סכום זוויות במשולש',p=>p.ang('BAC','30°',56).ang('DAC','30°',56).ang('ABC','60°',28).ang('ADC','60°',28),1],
+  ['{△ABD} שווה צלעות, ולכן {BD = AB}','כל זוויותיו {60°}',p=>p.fill('ABD','#0B7150',.15).side('AB','2a').side('AD','2a').ang('BAD','60°',40),1],
+  ['{BC = BD : 2 = AB : 2}','{C} היא אמצע {BD}. מ.ש.ל.',p=>p.fill('ABD','#0B7150',.15).side('AB','2a').side('BC','a').side('CD','a').line('BC','#C9480A',5),1]]},
+ {g:'נתון: {∢C = 90°}, {BC = AB : 2}. צריך להוכיח: {∢A = 30°}',s:[
+  ['נסמן {BC = a}, ולכן {AB = 2a}','נתון',p=>p.side('AB','2a').side('BC','a')],
+  ['מאריכים את {BC} עד {D} כך ש־{CD = a}, ומחברים את {A} עם {D}','בניית עזר',p=>p.side('AB','2a').side('BC','a').side('CD','a'),1],
+  ['{BD = a + a = 2a = AB}','חיבור קטעים',p=>p.side('AB','2a').side('BC','a').side('CD','a').line('BD','#C9480A',5),1],
+  ['{△ACB ≅ △ACD}, ולכן {AD = AB = 2a}','צלע, זווית, צלע',p=>p.side('AB','2a').side('AD','2a').right('ACD').fill('ACD','#1F4FD8',.15),1],
+  ['{△ABD} שווה צלעות, ולכן {∢B = 60°}','שלוש צלעותיו שוות ל־{2a}',p=>p.fill('ABD','#0B7150',.15).side('AB','2a').side('AD','2a').ang('ABC','60°',28),1],
+  ['{∢A = 90° − 60° = 30°}','הזוויות החדות במשולש {ABC}. מ.ש.ל.',p=>p.ang('ABC','60°',28).ang('BAC','30°',56).side('AB','2a').side('BC','a'),1]]}];
+let pm=0,ps=0;
+function proof(){const X=PR[pm],st=X.s[ps];let p=base().fill('ABC');if(st[3])p.line('ADC','#1F4FD8',2.6,1);p.line('ABCA').right('ACB');st[2](p);if(!st[3])delete p.Q.D;
+ $('pgiven').innerHTML=math(X.g);$('pfig').innerHTML=p.svg('סרטוט ההוכחה, שלב '+(ps+1),360);
+ $('psteps').innerHTML=X.s.slice(0,ps+1).map((s,i)=>`<li ${i===ps?'aria-current="step"':''} class="card">${math(i+1+'. '+s[0]+'<small>'+s[1]+'</small>')}</li>`).join('');
+ $('pprev').disabled=!ps;$('pnext').disabled=ps===X.s.length-1}
+$('pprev').onclick=()=>{ps--;proof()};$('pnext').onclick=()=>{ps++;proof()};seg('pmode',i=>{pm=i;ps=0;proof()});proof();
+
+/* ---------- מתרגלים ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const N=(l,a,u='ס״מ')=>({l,a,u}),G=(l,a)=>N(l,a,'°'),Ch=(l,o,a)=>({l,o,a});
+const C9='במשולש {ABC} נתון: {∢C = 90°}';
+const isoF=()=>new Fig({A:[0,1],B:[-S3,0],C:[S3,0],D:[0,0]},300,120).fill('ABC').line('ABCA').line('AD').right('ADC').name({D:-90});
+const GEN=[
+ ()=>{const k=rnd(3,15);return{q:C9+', {∢A = 30°}, {AB = '+2*k+'}.',f:T(0).ang('CAB','30°',48).side('AB',''+2*k),p:[N('{BC}',k)],h:'הניצב {BC} נמצא מול הזווית של {30°}.',s:`{BC = ${2*k} : 2 = ${k}}`}},
+ ()=>{const k=rnd(3,12)+.5;return{q:C9+', {∢A = 30°}, {BC = '+k+'}.',f:T(1).ang('CAB','30°',48).side('BC',''+k),p:[N('{AB}',2*k)],h:'היתר גדול פי {2} מהניצב שמול {30°}.',s:`{AB = 2·${k} = ${2*k}}`}},
+ ()=>{const k=rnd(4,14);return{q:C9+', {∢B = 60°}, {AB = '+2*k+'}.',f:T(0).ang('ABC','60°',26).side('AB',''+2*k),p:[G('{∢A}',30),N('{BC}',k)],h:'חשבו קודם את {∢A}, ואז חפשו את הניצב שמולה.',s:`{∢A = 90° − 60° = 30°}, ולכן {BC = ${2*k} : 2 = ${k}}`}},
+ ()=>{const a=rnd(1,3),b=rnd(1,4),x=2*a+b;return{q:C9+`, {∢A = 30°}, {AB = 3x − ${b}}, {BC = x + ${a}}.`,f:T(0).ang('CAB','30°',48).side('AB','3x−'+b).side('BC','x+'+a),p:[N('{x}',x,''),N('{AB}',3*x-b)],h:'היתר שווה לפעמיים הניצב. כתבו משוואה.',s:`{3x − ${b} = 2(x + ${a})}, לכן {x = ${x}} ו־{AB = ${3*x-b}}`}},
+ ()=>{const k=rnd(3,13);return{q:C9+`, {AB = ${2*k}}, {BC = ${k}}.`,f:T(1).side('AB',''+2*k).side('BC',''+k),p:[G('{∢A}',30),G('{∢B}',60),Ch('באיזה משפט השתמשתם?',['המשפט: מהזווית אל הצלע','המשפט ההפוך: מהצלעות אל הזווית'],1)],h:'השוו את {BC} ליתר. מה נתון: זווית או צלעות?',s:`{${k} = ${2*k} : 2}, ולכן לפי המשפט ההפוך {∢A = 30°}, {∢B = 60°}`}},
+ ()=>{const k=rnd(3,9);return{q:C9+`, {AC = ${2*k}}, {BC = ${k}}.`,f:T(0,26.565).side('AC',''+2*k).side('BC',''+k),p:[Ch('האם {∢A = 30°}?',['כן, כי {BC} הוא חצי מ־{AC}','לא, כי {AC} הוא ניצב ולא היתר','לא, כי {∢A = 60°}'],1)],h:'במשפט ההפוך משווים את הניצב לאיזו צלע?',s:'{BC} הוא חצי מהניצב {AC}, אבל היתר הוא {AB}, והוא ארוך מ־{AC}. לכן הניצב קטן מחצי היתר, והזווית קטנה מ־{30°}.'}},
+ ()=>{const k=rnd(3,9);return{q:`במשולש {ABC} נתון: {∢A = 30°}, {AB = ${2*k}}. לא נתון שהמשולש ישר זווית.`,f:null,p:[Ch(`האם בהכרח {BC = ${k}}?`,['כן, כי {BC} מול {30°}','לא, המשפט נכון רק במשולש ישר זווית'],1)],h:'קראו שוב את תנאי המשפט.',s:'בלי זווית ישרה ב־{C} הצלע {BC} יכולה להיות באורכים שונים. צריך לדעת ש־{∢C = 90°}.'}},
+ ()=>{const k=rnd(3,11);return{q:`{△ABC} שווה שוקיים: {AB = AC = ${2*k}}, {∢B = 30°}. {AD} גובה לבסיס.`,f:isoF().ang('ABC','30°',48).side('AB',''+2*k).side('AC',''+2*k),p:[N('{AD}',k),G('{∢BAC}',120)],h:'ב־{△ABD} יש זווית ישרה וזווית של {30°}. מהו היתר שלו?',s:`{AD = ${2*k} : 2 = ${k}}, {∢BAC = 180° − 2·30° = 120°}`}},
+ ()=>{const k=rnd(3,6),m=2*k+rnd(1,6);return{q:`{ABCD} מקבילית. {∢D = 30°}, {AD = ${2*k}}, {DC = ${m}}. {AE} גובה ל־{DC}.`,f:new Fig({A:[S3,1],B:[S3+2.6,1],C:[2.6,0],D:[0,0],E:[S3,0]},320,110).fill('ABCD').line('ABCDA').line('AE').right('AEC').ang('ADC','30°',44).side('AD',''+2*k).side('DC',''+m,{at:.3}).name({A:110,B:70,C:-60,D:-120,E:-90}),p:[N('{AE}',k),N('שטח המקבילית',k*m,'סמ״ר')],h:'הסתכלו על {△ADE}: היתר שלו הוא {AD}.',s:`{AE = ${2*k} : 2 = ${k}}, שטח: {${m}·${k} = ${k*m}}`}},
+ ()=>{const k=rnd(2,6);return{q:`{ABCD} מלבן. {AC = ${4*k}}, {BC = ${2*k}}. האלכסונים נפגשים ב־{O}.`,f:new Fig({A:[0,1],B:[S3,1],C:[S3,0],D:[0,0],O:[S3/2,.5]},270,160).fill('ABCD').line('ABCDA').line('AC').line('BD').right('ABC').side('BC',''+2*k).name({O:90}),p:[G('{∢BAC}',30),N('{OB}',2*k),Ch('איזה משולש הוא {△BOC}?',['ישר זווית','שווה צלעות','שונה צלעות'],1)],h:'{△ABC} ישר זווית, והיתר שלו הוא האלכסון {AC}.',s:`{${2*k} = ${4*k} : 2}, לכן {∢BAC = 30°}. {OB = OC = BC = ${2*k}}, ולכן {△BOC} שווה צלעות.`}},
+ ()=>{const k=rnd(2,7);return{q:C9+`, {∢A = 30°}, {AB = ${4*k}}. {CD} גובה ליתר.`,f:new Fig({A:[0,0],B:[4,0],C:[3,S3],D:[3,0]},310,150).fill('ABC').line('ABCA').line('CD').right('ACB').right('CDA').ang('CAB','30°',48).name({A:200,B:-20,C:90,D:-90}),p:[N('{BC}',2*k),G('{∢BCD}',30),N('{BD}',k),N('{AD}',3*k)],h:'השתמשו במשפט פעמיים: ב־{△ABC} ואחר כך ב־{△BCD}.',s:`{BC = ${4*k} : 2 = ${2*k}}. {∢B = 60°}, לכן {∢BCD = 30°} ו־{BD = ${2*k} : 2 = ${k}}. {AD = ${4*k} − ${k} = ${3*k}}`}},
+ ()=>{const k=rnd(3,9);return{q:C9+`, {∢ABC = 60°}. {BD} חוצה את {∢ABC}, {CD = ${k}}.`,f:new Fig({A:[3,0],B:[0,S3],C:[0,0],D:[1,0]},290,170).fill('ABC').line('ABCA').line('BD').right('ACB').ang('CBD','',36).ang('DBA','',42).side('CD',''+k).name({D:-90}),p:[G('{∢CBD}',30),N('{BD}',2*k),N('{AD}',2*k),N('{AC}',3*k)],h:'{BD} הוא היתר ב־{△BCD}. במשולש {ABD} יש שתי זוויות שוות.',s:`{∢CBD = 30°}, לכן {BD = 2·${k} = ${2*k}}. {∢A = ∢ABD = 30°}, לכן {AD = BD = ${2*k}}. {AC = ${k} + ${2*k} = ${3*k}}`}}
+];
+let qs,qi,res,tries,hinted;const pr=$('prac');
+function start(){qs=GEN.map(g=>g());qi=0;res=[];ask(false)}
+function ask(focus=true){
+ const q=qs[qi];tries=0;hinted=false;
+ pr.innerHTML=`<div class="dots" aria-hidden="true">${qs.map((_,i)=>`<i class="${i in res?'p'+res[i]:i===qi?'cur':''}"></i>`).join('')}</div>
+ <form class="card stack" novalidate><h2 tabindex="-1">שאלה ${qi+1} מתוך ${qs.length}</h2><p>${math(q.q)}</p>${q.f?q.f.svg('סרטוט לשאלה',380):''}
+ ${q.p.map((p,i)=>p.o?`<div class="opts" role="radiogroup" aria-label="${p.l.replace(/[{}]/g,'')}" data-i="${i}"><p>${math(p.l)}</p>${p.o.map((o,j)=>`<button type="button" role="radio" aria-checked="false" data-j="${j}">${math(o)}</button>`).join('')}</div>`
+  :`<div class="f" data-i="${i}"><label for="in${i}">${math(p.l)}</label><input id="in${i}" inputmode="decimal" autocomplete="off"><span>${p.u}</span></div>`).join('')}
+ <div id="fb" aria-live="polite"></div><div class="row"><button type="button" id="hb">רמז</button><button class="main" id="go">בדיקה</button></div></form>`;
+ pr.querySelectorAll('[role=radio]').forEach(b=>b.onclick=()=>{[...b.parentNode.querySelectorAll('[role=radio]')].forEach(c=>c.setAttribute('aria-checked',c===b));b.parentNode.classList.remove('good','bad')});
+ $('hb').onclick=()=>{hinted=true;$('fb').innerHTML=`<div class="msg"><b>רמז</b><p>${math(q.h)}</p></div>`};
+ pr.querySelector('form').onsubmit=e=>{e.preventDefault();qi in res?next():check()};
+ if(focus)pr.querySelector('h2').focus({preventScroll:true})}
+function check(){
+ const q=qs[qi],els=[...pr.querySelectorAll('[data-i]')];
+ const got=els.map((el,i)=>{if(q.p[i].o){const c=el.querySelector('[aria-checked=true]');return c?+c.dataset.j:null}const v=el.querySelector('input').value.trim().replace(',','.').replace('°','');return v===''||isNaN(v)?null:+v});
+ if(got.includes(null)){$('fb').innerHTML='<div class="msg">השלימו את כל התשובות (במספרים) ואז לחצו על בדיקה.</div>';return}
+ let all=true;els.forEach((el,i)=>{const ok=Math.abs(got[i]-q.p[i].a)<.01;all=all&&ok;el.classList.toggle('good',ok);el.classList.toggle('bad',!ok)});tries++;
+ if(!all&&tries<2){$('fb').innerHTML=`<div class="msg no"><b>עוד לא</b><p>בדקו את התשובות המסומנות באדום ונסו שוב. ${math(q.h)}</p></div>`;return}
+ res[qi]=all?(tries===1&&!hinted?2:1):0;
+ $('fb').innerHTML=`<div class="msg ${all?'ok':'no'}"><b>${all?'נכון!':'הפתרון:'}</b><p>${math(q.s)}</p></div>`;
+ els.forEach(el=>el.querySelectorAll('input,button').forEach(x=>x.disabled=true));els.forEach(el=>el.querySelectorAll('button').forEach(x=>x.style.opacity=1));
+ $('hb').hidden=true;$('go').textContent=qi<qs.length-1?'לשאלה הבאה':'לסיכום';$('go').focus()}
+function next(){qi++;if(qi<qs.length){ask();pr.scrollIntoView({block:'start'});return}
+ const c=v=>res.filter(r=>r===v).length;
+ pr.innerHTML=`<div class="card stack"><h2 tabindex="-1">סיימתם!</h2><p class="big"><bdi dir="ltr">${c(2)+c(1)} / ${qs.length}</bdi></p><p>פתרתם נכון בניסיון ראשון וללא רמז: ${c(2)}. בעזרת רמז או בניסיון שני: ${c(1)}. כדאי לחזור עליהן: ${c(0)}.</p><button class="main" id="again">תרגול חדש עם מספרים אחרים</button></div>`;
+ $('again').onclick=start;pr.querySelector('h2').focus()}
+start();
+}
+</script>
+</body>
+</html>
