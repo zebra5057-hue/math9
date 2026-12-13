@@ -291,6 +291,7 @@ header.bar{background:rgba(244,248,252,.96)}
         </div>
         <div class="qfx" id="q-fx"></div>
         <div class="qtext" id="q-text"></div>
+        <div class="fbplot" id="q-graph" style="max-width:420px;margin:0 auto 22px" hidden><svg class="plot" role="img" aria-label="גרף הפונקציה שבשאלה"></svg></div>
         <div class="opts" id="q-opts"></div>
         <div class="note hint" id="q-hint" style="--c:var(--sun)"></div>
         <div class="fb" id="q-fb" aria-live="polite"></div>
@@ -308,7 +309,7 @@ header.bar{background:rgba(244,248,252,.96)}
   </section>
 </div>
 </main>
-<footer>פונקציה ריבועית: תחומי חיוביות ושליליות, תחומי עלייה וירידה</footer>
+<footer>פונקציה ריבועית: תחומי חיוביות ושליליות, תחומי עלייה וירידה, פרבולה וישר, נקודות על הגרף</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
 <script>
@@ -501,6 +502,64 @@ renderStatic();
   const shuffle=arr=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;};
   let level='easy',q=null,answered=false,count=0,right=0,streak=0,hist=[];
   const WORD={pos:['חיובית','w-pos','b-pos'],neg:['שלילית','w-neg','b-neg'],inc:['עולה','w-up','b-up'],dec:['יורדת','w-down','b-down']};
+  /* parabola and line, points on the graph: same questions as in quiz.html */
+  const shuf=shuffle;
+  const INFO=(a,p,k)=>Object.assign(analyze(a,-2*a*p,a*p*p+k),{P:p,K:k});
+  const FXK=(a,p,k)=>K('f(x)='+vertexTeX(a,p,k));
+  const VX=(p,k)=>K(`(${tnum(p)},\\,${tnum(k)})`);
+  const SH=a=>a>0?'ישרה ∪':'הפוכה ∩';
+  function mk(correct,cands,n=4){
+    const seen=new Set([correct]),opts=[correct];
+    for(const c of cands){if(opts.length>=n)break;if(c&&!seen.has(c)){seen.add(c);opts.push(c);}}
+    const order=shuf(opts.map((_,i)=>i));
+    return {options:order.map(i=>opts[i]),correct:order.indexOf(0)};
+  }
+const LINEHINT='מצאו את הקודקוד ובדקו אם הפרבולה ישרה או הפוכה. האם הישר עובר מעל הקודקוד, דרכו או מתחתיו?';
+const lineEx=(I,y)=>{const q=(y-I.K)/I.a,d=q>0?Math.sqrt(q):0;return {y,pts:q<0?[]:d?[[I.P-d,y],[I.P+d,y]]:[[I.P,y]]};};
+const lineWhy=I=>[`הפרבולה ${SH(I.a)} והקודקוד ${VX(I.P,I.K)} הוא הנקודה הכי ${I.a>0?'נמוכה':'גבוהה'} שלה.`];
+function drawEx(P,ex){
+  if(ex.axis!==undefined)S('line',{x1:P.X(ex.axis),x2:P.X(ex.axis),y1:P.mt,y2:P.mt+P.ph,stroke:'#51617F','stroke-width':2.5,'stroke-dasharray':'8 7'},P.gTop);
+  if(ex.y!==undefined){S('line',{x1:P.ml,x2:P.ml+P.pw,y1:P.Y(ex.y),y2:P.Y(ex.y),stroke:'#C9480A','stroke-width':4},P.gTop);P.label(P.xmax,ex.y,`y=${tickTxt(ex.y)}`,-6,-9,'end');}
+  for(const [x,y] of ex.pts)P.dot(x,y,7.5,'#C9480A');
+}
+const T={
+  lineCount(graph,hard){
+    const n=pick([0,1,2,2]),a=graph||!hard?pick([1,-1]):pick([1,-1,2,-2]),s=Math.sign(a);let p,k,y;
+    do{p=pick([-4,-3,-2,-1,1,2,3,4]);k=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);y=n===1?k:n===2?k+s*ri(1,4):k-s*ri(1,3);}while(y===0);
+    const I=INFO(a,p,k),names=['אף נקודה','נקודה אחת','שתי נקודות','שלוש נקודות'],o=mk(names[n],names.filter((_,i)=>i!==n));
+    return {text:`${graph?'לפי הגרף, כמה':'כמה'} נקודות חיתוך יש לפרבולה עם הישר ${K(`y=${tnum(y)}`)}?`,...(graph?{graph:I}:{fx:FXK(a,p,k)}),...o,I,ex:lineEx(I,y),hint:LINEHINT,
+      explain:[...lineWhy(I),`הישר ${K(`y=${tnum(y)}`)} ${n===1?'עובר בדיוק בקודקוד':y>k?'נמצא מעל הקודקוד':'נמצא מתחת לקודקוד'}, לכן יש ${n===0?'0 נקודות חיתוך':names[n]+' של חיתוך'}.`]};},
+  lineWhich(hard){
+    const n=pick([0,1,2]),a=hard?pick([1,-1,2,-2]):pick([1,-1]),s=Math.sign(a);let p,k;
+    do{p=pick([-5,-4,-3,-2,2,3,4,5]);k=pick([-5,-4,-3,-2,2,3,4,5]);}while(Math.abs(p)===Math.abs(k));
+    const I=INFO(a,p,k),y=n===1?k:n===2?k+s*ri(1,4):k-s*ri(1,4),L=v=>K(`y=${tnum(v)}`);
+    const o=mk(L(y),n===1?shuf([L(p),L(-k),L(k+s),L(k-s)]):n===2?[L(k),...shuf([L(k-s),L(k-2*s),L(k-4*s)])]:[L(k),...shuf([L(k+s),L(k+2*s),L(k+4*s)])]);
+    return {text:['איזה ישר לא חותך את הפרבולה?','איזה ישר חותך את הפרבולה בנקודה אחת בדיוק?','איזה ישר חותך את הפרבולה בשתי נקודות?'][n],fx:FXK(a,p,k),...o,I,ex:lineEx(I,y),hint:LINEHINT,
+      explain:[...lineWhy(I),n===1?`נקודת חיתוך אחת יש רק עם הישר שעובר בקודקוד: ${L(k)}.`:`${n===0?'לא חותך: ישר':'שתי נקודות: ישר'} ${(n===0)===(a>0)?'מתחת לקודקוד':'מעל הקודקוד'}, כמו ${L(y)}.`]};},
+  linePoints(){
+    let a,p,k,d,y;do{a=pick([1,-1]);p=pick([-4,-3,-2,-1,1,2,3,4]);k=ri(-5,5);d=ri(1,3);y=k+a*d*d;}while(y===0||k===0);
+    const I=INFO(a,p,k),two=(u,v,h)=>`${VX(u,h)} ו־${VX(v,h)}`,c=two(p-d,p+d,y);
+    const o=mk(c,[two(-p-d,-p+d,y),two(p-d,p+d,k),two(p-d-1,p+d+1,y),'אין נקודות חיתוך']);
+    return {text:`מהן נקודות החיתוך של הפרבולה עם הישר ${K(`y=${tnum(y)}`)}?`,fx:FXK(a,p,k),...o,I,ex:lineEx(I,y),hint:`במקום ${K('f(x)')} מציבים את ה־${K('y')} של הישר, ופותרים את המשוואה.`,
+      explain:[`פותרים: ${K(`${vertexTeX(a,p,k)}=${tnum(y)}`)}.`,`${K(`${shift(p)}^2=${d*d}`)}, ולכן ${K(`x${p>0?'-':'+'}${Math.abs(p)}=${d}`)} או ${K(`x${p>0?'-':'+'}${Math.abs(p)}=-${d}`)}.`,`מקבלים ${c}.`]};},
+  symPoint(hard){
+    let a,p,k,e,y;do{a=hard?pick([1,-1,2,-2]):pick([1,-1]);p=pick([-4,-3,-2,-1,1,2,3,4]);k=ri(-5,5);e=pick([-3,-2,-1,1,2,3]);y=k+a*e*e;}while(y===0||k===0||p+e===0||p-e===0);
+    const I=INFO(a,p,k),x=p+e,c=VX(p-e,y);
+    const o=mk(c,[VX(-x,y),...shuf([VX(x,-y),VX(p,y),VX(p-e,-y)]),VX(p-2*e,y)]);
+    return {text:`הנקודה ${K(`A(${x},\\,${y})`)} נמצאת על גרף הפונקציה. מהי הנקודה הסימטרית לה ביחס לציר הסימטריה של הפרבולה?`,fx:FXK(a,p,k),...o,I,ex:{pts:[[x,y],[p-e,y]],axis:p},hint:`ציר הסימטריה עובר בקודקוד. לשתי הנקודות יש אותו ${K('y')} ואותו מרחק מהציר.`,
+      explain:[`ציר הסימטריה: ${K(`x=${p}`)}.`,`המרחק של ${K('A')} מהציר הוא ${Math.abs(e)}, לכן הנקודה הסימטרית נמצאת במרחק ${Math.abs(e)} בצד השני: ${K(`x=${p-e}`)}.`,`ה־${K('y')} לא משתנה: ${c}.`]};},
+  onGraph(hard){
+    let a,p,k,e,y;do{a=hard?pick([1,-1,2,-2]):pick([1,-1]);p=pick([-4,-3,-2,-1,1,2,3,4]);k=ri(-5,5);e=pick([-3,-2,-1,1,2,3]);y=k+a*e*e;}while(y===0||k===0||p+e===0);
+    const I=INFO(a,p,k),x=p+e,off=shuf([[x,-y],[-x,y],[x,y+2],[x,y-1],[p,k+1],[x+Math.sign(e),y]]).filter(([u,v])=>Math.abs(I.f(u)-v)>1e-9);
+    const o=mk(VX(x,y),off.map(([u,v])=>VX(u,v)));
+    return {text:'איזו נקודה נמצאת על גרף הפונקציה?',fx:FXK(a,p,k),...o,I,ex:{pts:[[x,y]]},hint:`מציבים בנוסחה את ה־${K('x')} של הנקודה, ובודקים אם מתקבל ה־${K('y')} שלה.`,
+      explain:[`מציבים ${K(`x=${x}`)}: ${K(`f(${x})=${lead(a)}(${x}${p>0?'-':'+'}${Math.abs(p)})^2${k>0?'+':'-'}${Math.abs(k)}=${y}`)}.`,`לכן ${VX(x,y)} על הגרף. בשאר הנקודות ההצבה לא נותנת את ה־${K('y')} של הנקודה.`]};},
+};
+  function extraQuestion(){
+    const hard=level==='medium',t=pick(['lineCountG','lineCount','lineWhich','symPoint','onGraph',...(hard?['linePoints']:[])]);
+    const x=t==='lineCountG'?T.lineCount(true):t==='lineCount'?T.lineCount(false,hard):T[t](hard);
+    return {...x,type:t,info:x.I,opts:x.options.map((html,i)=>({html,ok:i===x.correct}))};
+  }
   function makeFunction(){
     const a=level==='easy'?pick([1,1,-1,-1,2,-2]):pick([1,-1,2,-2,3,-3,1,-1]);
     const u=Math.random(),kind=u<.72?'two':u<.86?'one':'none';
@@ -513,6 +572,7 @@ renderStatic();
   }
   const key=set=>JSON.stringify(set.map(([l,h])=>[l===-INF?'-':Math.round(l*1000),h===INF?'+':Math.round(h*1000)]));
   function newQuestion(){
+    if(Math.random()<.5){q=extraQuestion();answered=false;count++;render();return;}
     const F=makeFunction(),info=F.info,mir=analyze(F.a,-F.b,F.c);
     const type=pick(['pos','neg','inc','dec']);
     let correct,text,cands=[],bandCls;
@@ -537,14 +597,15 @@ renderStatic();
   }
   function render(){
     $('#q-num').textContent=`שאלה ${count}`;
-    $('#q-fx').innerHTML=K('f(x)='+q.F.tex);
+    $('#q-fx').innerHTML=q.F?K('f(x)='+q.F.tex):q.fx||'';
+    const g=$('#q-graph');g.hidden=!q.graph;if(q.graph)plotF($('svg',g),q.info,q.ex);
     $('#q-text').innerHTML=q.text;
     const box=$('#q-opts');
-    box.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="n">${i+1}</span><span>${fmtSet(o.set)}</span></button>`).join('');
+    box.innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><span class="n">${i+1}</span><span>${o.html||fmtSet(o.set)}</span></button>`).join('');
     $$('.opt',box).forEach(bt=>bt.addEventListener('click',()=>answer(+bt.dataset.i)));
     const fb=$('#q-fb');fb.className='fb';fb.innerHTML='';
     const h=$('#q-hint');h.className='note hint';
-    h.innerHTML=(q.type==='inc'||q.type==='dec')?`<h3>רמז</h3><p>קראו את הקודקוד מהנוסחה, ובדקו אם הפרבולה ישרה או הפוכה. התחומים נקבעים לפי ה־${K('x')} של הקודקוד.</p>`
+    h.innerHTML=q.hint?`<h3>רמז</h3><p>${q.hint}</p>`:(q.type==='inc'||q.type==='dec')?`<h3>רמז</h3><p>קראו את הקודקוד מהנוסחה, ובדקו אם הפרבולה ישרה או הפוכה. התחומים נקבעים לפי ה־${K('x')} של הקודקוד.</p>`
       :`<h3>רמז</h3><p>מצאו את נקודות החיתוך עם ציר ה־${K('x')} בעזרת המשוואה ${K('a(x-p)^2+k=0')}, ובדקו את הסימן של ${K('a')}: ישרה או הפוכה?</p>`;
   }
   function answer(i){
@@ -558,25 +619,31 @@ renderStatic();
     });
     right+=ok?1:0;streak=ok?streak+1:0;hist.push(ok);
     const info=q.info,a=info.a,lines=[];
+    if(q.explain)lines.push(...q.explain,`התשובה: ${q.options[q.correct]}`);else{
     lines.push(`${K(`a=${tnum(a)}`)}, לכן הפרבולה ${a>0?'ישרה ∪':'הפוכה ∩'}.`);
     lines.push(info.roots.length?`חיתוך עם ציר x: ${info.roots.map(r=>K(`x=${tnum(r)}`)).join(', ')}.`:'הפרבולה לא פוגשת את ציר x.');
     lines.push(`הקודקוד: ${K(`(${tnum(info.p)},\\,${tnum(info.k)})`)}.`);
-    lines.push(`התשובה: ${fmtSet(q.correct)}`);
+    lines.push(`התשובה: ${fmtSet(q.correct)}`);}
     const fb=$('#q-fb');fb.className='fb show '+(ok?'ok':'bad');
-    fb.innerHTML=`<div><h3>${ok?'נכון!':'לא בדיוק'}</h3><ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="fbplot"><svg class="plot" role="img" aria-label="הגרף של הפונקציה, והתחום הנכון מסומן על ציר x"></svg></div>`;
-    const span=Math.max(6,Math.ceil(Math.max(Math.abs(info.p)+4,...info.roots.map(r=>Math.abs(r)+2))));
-    const yTop=Math.max(6,Math.ceil(Math.abs(info.k)+2));
-    const ymin=a>0?Math.min(-3,info.k-2):-yTop,ymax=a>0?yTop:Math.max(3,info.k+2);
-    const ystep=[1,2,5,10,20].find(v=>v>=(ymax-ymin)/9)||20;
-    const P=new Plot($('svg',fb),{xmin:-span,xmax:span,ymin,ymax,W:600,H:440,step:span>8?2:1,ystep,mb:28});
-    P.signFill(info.f);S('path',{d:P.path(info.f),class:'curve c-ink'},P.gCurve);
-    P.band(q.correct,q.bandCls);
-    for(const r of info.roots)P.dot(r,0,6);
-    P.dot(info.p,info.k,7);
+    fb.innerHTML=`<div><h3>${ok?'נכון!':'לא בדיוק'}</h3><ul>${lines.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="fbplot"><svg class="plot" role="img" aria-label="${q.ex?'הגרף של הפונקציה עם התשובה הנכונה':'הגרף של הפונקציה, והתחום הנכון מסומן על ציר x'}"></svg></div>`;
+    const P=plotF($('svg',fb),info,q.ex);
+    if(q.ex)drawEx(P,q.ex);else{P.signFill(info.f);P.band(q.correct,q.bandCls);}
     updScore();
     const ch=$('#cheer');
     if(ok&&streak>0&&streak%5===0){ch.textContent=`${streak} תשובות נכונות ברצף. כל הכבוד!`;ch.classList.add('show');}else ch.classList.remove('show');
     $('#q-next').focus({preventScroll:true});
+  }
+  function plotF(svg,info,ex){
+    const a=info.a,us=ex?ex.pts.map(p=>Math.abs(p[0])+1):[],vs=ex?[ex.y,...ex.pts.map(p=>p[1])].filter(v=>v!==undefined):[];
+    const span=Math.max(6,Math.ceil(Math.max(Math.abs(info.p)+4,...info.roots.map(r=>Math.abs(r)+2),...us)));
+    const yTop=Math.max(6,Math.ceil(Math.abs(info.k)+2));
+    const ymin=Math.min(a>0?Math.min(-3,info.k-2):-yTop,...vs.map(v=>v-2)),ymax=Math.max(a>0?yTop:Math.max(3,info.k+2),...vs.map(v=>v+2));
+    const ystep=[1,2,5,10,20].find(v=>v>=(ymax-ymin)/9)||20;
+    const P=new Plot(svg,{xmin:-span,xmax:span,ymin,ymax,W:600,H:440,step:span>8?2:1,ystep,mb:28});
+    S('path',{d:P.path(info.f),class:'curve c-ink'},P.gCurve);
+    for(const r of info.roots)P.dot(r,0,6);
+    P.dot(info.p,info.k,7);
+    return P;
   }
   function updScore(){
     $('#sc-main').innerHTML=`${right} <small>מתוך ${hist.length}</small>`;
