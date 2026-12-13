@@ -246,8 +246,10 @@ function next(){qi++;if(qi<qs.length){ask();pr.scrollIntoView({block:'start'});r
  pr.innerHTML=`<div class="card stack"><h2 tabindex="-1">סיימתם!</h2><p class="big"><bdi dir="ltr">${c(2)+c(1)} / ${qs.length}</bdi></p><p>פתרתם נכון בניסיון ראשון וללא רמז: ${c(2)}. בעזרת רמז או בניסיון שני: ${c(1)}. כדאי לחזור עליהן: ${c(0)}.</p><button class="main" id="again">תרגול חדש עם מספרים אחרים</button></div>`;
  $('again').onclick=start;pr.querySelector('h2').focus()}
 start();
+window.TEACHER={title:'משולש 30-60-90',make:()=>GEN.map(g=>g()),M:math};
 }
 </script>
+<script src="../teacher.js?v=1"></script>
 <script src="../notes.js?v=1"></script>
 </body>
 </html>
