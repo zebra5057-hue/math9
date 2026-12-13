@@ -330,13 +330,12 @@ header.bar{background:rgba(244,248,252,.96)}
 <main class="qwrap">
   <section id="start" class="qhero">
     <h1>מבחן תרגול: פרבולה</h1>
-    <p>50 שאלות אמריקאיות על פרבולות בצורת קודקוד. השאלות מתחילות קלות ונעשות קשות יותר. עונים על הכול, ובסוף רואים כמה הצלחתם ואיפה טעיתם.</p>
+    <p>40 שאלות אמריקאיות על פרבולות בצורת קודקוד. השאלות מתחילות קלות ונעשות קשות יותר. עונים על הכול, ובסוף רואים כמה הצלחתם ואיפה טעיתם.</p>
     <ol class="stages">
       <li><span>קוראים את הנוסחה</span><span>שאלות 1–10</span></li>
       <li><span>עולה או יורדת</span><span>שאלות 11–20</span></li>
       <li><span>חיובית או שלילית</span><span>שאלות 21–30</span></li>
       <li><span>מקרים מיוחדים וגרפים</span><span>שאלות 31–40</span></li>
-      <li><span>אתגר</span><span>שאלות 41–50</span></li>
     </ol>
     <button class="btn solid" id="btn-start" type="button" style="font-size:1.2rem">מתחילים</button>
   </section>
@@ -357,7 +356,7 @@ header.bar{background:rgba(244,248,252,.96)}
 
   <section id="done" class="hidden">
     <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">התוצאה שלכם</h1>
-    <div class="score"><span class="big" id="r-score"></span><span class="of">מתוך 50</span></div>
+    <div class="score"><span class="big" id="r-score"></span><span class="of">מתוך 40</span></div>
     <div class="verdict" id="r-verdict"></div>
     <ul class="bystage" id="r-stages"></ul>
     <div class="row"><button class="btn solid" id="r-again" type="button">לנסות שוב את אותן שאלות</button><button class="btn" id="r-new" type="button">מבחן חדש עם שאלות אחרות</button><a class="btn" href="practice.html">חזרה לתרגול</a></div>
@@ -652,55 +651,18 @@ const T={
     const tr=shuf(st.filter(s=>s[1])),fl=shuf(st.filter(s=>!s[1]));
     const o=mk(tr[0][0],fl.map(s=>s[0]));
     return {text:'איזו טענה נכונה?',fx:FXK(a,p,k),...o,I,explain:[...explainBase(I),`הטענה הנכונה: ${tr[0][0]}.`]};},
-  combo(amax=1){const [a,p,k]=twoRoot(amax),I=INFO(a,p,k),s1=pick(['pos','neg']),s2=pick(['inc','dec']);
-    const c=intersect(I[s1],I[s2]);const others=[];
-    for(const x of ['pos','neg'])for(const y of ['inc','dec'])if(x!==s1||y!==s2)others.push(fmtSet(intersect(I[x],I[y])));
-    const o=mk(fmtSet(c),others.concat([fmtSet(I[s1]),fmtSet(I[s2])]));
-    return {text:`באיזה תחום הפונקציה גם ${word(s1)} וגם ${word(s2)}?`,fx:FXK(a,p,k),...o,I,band:{set:c,cls:'b-pos'},
-      explain:[`${W[s1]}: ${fmtSet(I[s1])}.`,`${W[s2]}: ${fmtSet(I[s2])}.`,`החלק המשותף: ${fmtSet(c)}.`]};},
-  reverseVertex(){const p=ri(-3,4),d=ri(1,4),up=R()<.5;
-    const o=mk(K(`x=${p}`),[K(`x=${p-d}`),K(`x=${p+d}`),K(`x=${d}`),K(`x=${2*d}`)]);
-    const I=INFO(up?1:-1,p,up?-d*d:d*d);
-    return {text:`פרבולה ${up?'ישרה':'הפוכה'} ${up?'שלילית':'חיובית'} רק בתחום ${K(`${p-d}<x<${p+d}`)}. מהו שיעור ה־x של הקודקוד?`,...o,I,
-      explain:[`הקצוות ${K(`x=${p-d}`)} ו־${K(`x=${p+d}`)} הם נקודות החיתוך, והקודקוד תמיד באמצע ביניהן:`,K(`\\frac{${p-d}+${p+d}}{2}=${p}`.replace('+-','-'))]};},
-  reverseInc(){const p=ri(-3,4),d=ri(1,3),up=R()<.5,I=INFO(up?1:-1,p,up?-d*d:d*d);
-    const o=mk(fmtSet(I.inc),[fmtSet(I.dec),fmtSet([[p-d,p+d]]),fmtSet([[p+d,INF]]),fmtSet([[-INF,p-d]])]);
-    return {text:`פרבולה ${up?'ישרה':'הפוכה'} ${up?'שלילית':'חיובית'} רק בתחום ${K(`${p-d}<x<${p+d}`)}. באיזה תחום היא ${word('inc')}?`,...o,I,band:{set:I.inc,cls:'b-up'},
-      explain:[`הקודקוד באמצע: ${K(`x=${p}`)}. הפרבולה ${up?'ישרה, ולכן עולה מימין לקודקוד':'הפוכה, ולכן עולה משמאל לקודקוד'}.`,`עולה: ${fmtSet(I.inc)}.`]};},
-  build(){const c=pick([-3,-2,-1,1,2,3,4]),incFirst=R()<.5,kk=pick([1,2,3,-2]),A=incFirst?-1:1;
-    const y=(a,p,k)=>K('f(x)='+vertexTeX(a,p,k));
-    const o=mk(y(A,c,kk),[y(-A,c,kk),y(A,-c,kk),y(-A,-c,kk),y(A,kk,c)]);
-    const I=INFO(A,c,kk);
-    return {text:`איזו פונקציה ${incFirst?'עולה':'יורדת'} כאשר ${K(`x<${c}`)} ו${incFirst?'יורדת':'עולה'} כאשר ${K(`x>${c}`)}?`,...o,I,
-      explain:[`נקודת המפנה ב־${K(`x=${c}`)}, ולכן ${K(`p=${c}`)}.`,`${incFirst?'קודם עולה ואחר כך יורדת: פרבולה הפוכה, a<0.':'קודם יורדת ואחר כך עולה: פרבולה ישרה, a>0.'}`]};},
-  trail(){const p=ri(3,6),d=ri(2,3),I=INFO(-1,p,d*d),t=pick(['pos','inc']);
-    const o=t==='pos'?mk(fmtSet(I.pos),[fmtSet(I.neg),fmtSet([[-INF,p]]),fmtSet([[0,d*d]]),fmtSet([[p-1,p+1]])]):mk(fmtSet(I.inc),[fmtSet(I.dec),fmtSet([[p-d,p+d]]),fmtSet([[-INF,d*d]])]);
-    return {text:`הגובה של שביל, במטרים מעל פני הים, הוא ${K('h(x)='+vertexTeX(-1,p,d*d))}. ${t==='pos'?'באיזה תחום השביל מעל פני הים?':'באיזה תחום השביל מטפס?'}`,...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-up'},
-      explain:[`מעל פני הים = הפונקציה חיובית. מטפס = הפונקציה עולה.`,...explainBase(I),`התשובה: ${fmtSet(I[t])}.`]};},
-  kparam(){const p=pick([-3,-2,2,3,4]),neg=R()<.5,A=neg?-1:1;
-    const ftex=(A<0?'-':'')+shift(p)+'^2+k';
-    const o=mk(K(neg?'k<0':'k>0'),[K(neg?'k\\le 0':'k\\ge 0'),K(neg?'k>0':'k<0'),K(`k${neg?'<':'>'}${p}`)]);
-    const I=INFO(A,p,neg?-2:2);
-    return {text:`עבור אילו ערכים של ${K('k')} הפונקציה ${K('f(x)='+ftex)} ${neg?'שלילית':'חיובית'} לכל ${K('x')}?`,...o,I,
-      explain:[`הפרבולה ${SH(A)}, ולכן ${neg?'שלילית לכל x אם הקודקוד מתחת לציר':'חיובית לכל x אם הקודקוד מעל הציר'}: ${K(neg?'k<0':'k>0')}.`,`כש־${K('k=0')} הפונקציה שווה 0 ב־${K(`x=${p}`)}, ולכן ${K('k=0')} לא מתאים.`]};},
-  reverseFormula(){const p=pick([-2,-1,1,2,3]),d=ri(1,3),y=(a,P,k)=>K('f(x)='+vertexTeX(a,P,k));
-    const o=mk(y(-1,p,d*d),[y(1,p,-d*d),y(-1,-p,d*d),y(-1,p,-d*d),y(-1,d,p)]);
-    const I=INFO(-1,p,d*d);
-    return {text:`פרבולה הפוכה עם ${K('a=-1')} חיובית רק בתחום ${K(`${p-d}<x<${p+d}`)}. איזו נוסחה מתאימה?`,...o,I,band:{set:I.pos,cls:'b-pos'},
-      explain:[`הקודקוד באמצע בין ${K(`${p-d}`)} ל־${K(`${p+d}`)}: ${K(`p=${p}`)}.`,`כדי שהפרבולה ההפוכה תחתוך את הציר בנקודות האלה צריך ${K(`k=${d*d}`)}, כי ${K(vertexTeX(-1,p,d*d)+'=0')} נותן ${K(`x-(${p})=\\pm${d}`)}.`]};},
 };
 const PLAN=[
   ...Array(3).fill(['shapeVertex',0]),...Array(3).fill(['vertexTrap',0]),...Array(2).fill(['vertexZero',0]),...Array(2).fill(['graphVertex',0]),
   ...Array(4).fill(['mono',1]),...Array(3).fill(['monoGraph',1]),...Array(3).fill(['count',1]),
   ...Array(3).fill(['rootsQ',2]),...Array(4).fill(['sign',2]),...Array(3).fill(['signGraph',2]),
-  ...Array(3).fill(['special',3]),...Array(3).fill(['graphFormula',3]),...Array(4).fill(['statement',3]),
-  ['combo',4],['combo',4],['reverseVertex',4],['reverseInc',4],['build',4],['build',4],['trail',4],['kparam',4],['reverseFormula',4],['combo2',4]];
-const STAGES=['קוראים את הנוסחה','עולה או יורדת','חיובית או שלילית','מקרים מיוחדים וגרפים','אתגר'];
+  ...Array(3).fill(['special',3]),...Array(3).fill(['graphFormula',3]),...Array(4).fill(['statement',3])];
+const STAGES=['קוראים את הנוסחה','עולה או יורדת','חיובית או שלילית','מקרים מיוחדים וגרפים'];
 function makeQuiz(seed){
   R=mulberry(seed);used.clear();
   return PLAN.map(([t,s])=>{
     let q;
-    for(let tries=0;tries<20;tries++){q=t==='combo2'?T.combo(2):T[t]();if(q.options.length===4&&new Set(q.options).size===4)break;}
+    for(let tries=0;tries<20;tries++){q=T[t]();if(q.options.length===4&&new Set(q.options).size===4)break;}
     q.stage=s;q.type=t;return q;
   });
 }

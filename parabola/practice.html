@@ -514,16 +514,9 @@ renderStatic();
   const key=set=>JSON.stringify(set.map(([l,h])=>[l===-INF?'-':Math.round(l*1000),h===INF?'+':Math.round(h*1000)]));
   function newQuestion(){
     const F=makeFunction(),info=F.info,mir=analyze(F.a,-F.b,F.c);
-    let type=pick(['pos','neg','inc','dec']);
-    if(level==='medium'&&F.kind==='two'&&Math.random()<.35)type='combo';
+    const type=pick(['pos','neg','inc','dec']);
     let correct,text,cands=[],bandCls;
-    if(type==='combo'){
-      const s1=pick(['pos','neg']),s2=pick(['inc','dec']);
-      correct=intersect(info[s1],info[s2]);
-      text=`באיזה תחום הפונקציה גם <span class="w ${WORD[s1][1]}">${WORD[s1][0]}</span> וגם <span class="w ${WORD[s2][1]}">${WORD[s2][0]}</span>?`;
-      for(const a1 of ['pos','neg'])for(const a2 of ['inc','dec'])if(a1!==s1||a2!==s2)cands.push(intersect(info[a1],info[a2]));
-      cands.push(intersect(mir[s1],mir[s2]));bandCls=WORD[s1][2];
-    }else{
+    {
       correct=info[type];bandCls=WORD[type][2];
       text=`באיזה תחום הפונקציה <span class="w ${WORD[type][1]}">${WORD[type][0]}</span>?`;
       const opp={pos:'neg',neg:'pos',inc:'dec',dec:'inc'}[type];
@@ -552,7 +545,6 @@ renderStatic();
     const fb=$('#q-fb');fb.className='fb';fb.innerHTML='';
     const h=$('#q-hint');h.className='note hint';
     h.innerHTML=(q.type==='inc'||q.type==='dec')?`<h3>רמז</h3><p>קראו את הקודקוד מהנוסחה, ובדקו אם הפרבולה ישרה או הפוכה. התחומים נקבעים לפי ה־${K('x')} של הקודקוד.</p>`
-      :q.type==='combo'?'<h3>רמז</h3><p>מצאו כל תחום לחוד: את הסימן ואת הכיוון. התשובה היא החלק ששייך לשניהם.</p>'
       :`<h3>רמז</h3><p>מצאו את נקודות החיתוך עם ציר ה־${K('x')} בעזרת המשוואה ${K('a(x-p)^2+k=0')}, ובדקו את הסימן של ${K('a')}: ישרה או הפוכה?</p>`;
   }
   function answer(i){
