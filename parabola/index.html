@@ -877,67 +877,6 @@ renderStatic();
 
 })();
 </script>
-<style>
-#tnotes[hidden]{display:none}
-#tnotes .veil{position:fixed;inset:0;z-index:50;cursor:crosshair;background:rgba(31,79,216,.05);box-shadow:inset 0 0 0 4px var(--blue)}
-#tnotes .pin{position:absolute;z-index:51;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center}
-#tnotes .pin span{width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--fire);border:2px solid #fff;box-shadow:0 1px 5px rgba(20,40,75,.5);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center}
-#tnotes .pin.new span{background:var(--blue)}
-#tnotes .panel{position:fixed;z-index:52;bottom:12px;left:12px;right:12px;max-width:620px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 6px 24px rgba(20,40,75,.28)}
-#tnotes .panel p{font-size:16px}
-#tnotes .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#tnotes .acts .btn{width:auto;flex:1 1 auto;min-height:46px;font-size:16px;padding:6px 14px}
-#tnotes textarea{display:block;width:100%;min-height:84px;margin-top:8px;padding:10px;font:inherit;border:2px solid var(--soft);border-radius:10px;resize:vertical}
-body.noting{padding-bottom:210px}
-</style>
-<div id="tnotes" hidden></div>
-<script>
-/* ---------- מצב הערות למורה: מקש N ---------- */
-(()=>{
-const KEY='makbilit-notes',box=document.getElementById('tnotes');let L=[],on=false,cur=null,flash='';
-try{L=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){flash='הדפדפן לא מאפשר לשמור. העתיקו את ההערות לפני שסוגרים.'}};
-const app=document.querySelector('main'),page=()=>'parabola/learn';
-const PARA={parabola:'עמוד הפרבולה','parabola/learn':'לימוד פרבולה','parabola/practice':'תרגול פרבולה','parabola/quiz':'מבחן פרבולה'};
-const where=p=>{const a=p.split('/'),t=a[0]==='t';return t?'תרגול מקבילית':a[0]==='sum'?'הסיכום שלי':p==='makbilit'?'עמוד המקבילית':p==='makbilit/lab'?'מעבדת המקבילית':p==='makbilit/practice'?'עמוד התרגול':PARA[p]||'דף הבית'};
-const path=el=>{const r=[];while(el!==app&&el.parentElement){r.unshift([...el.parentElement.children].indexOf(el)+1);el=el.parentElement}return r.join('.')};
-const find=p=>{let e=app;if(p)for(const i of p.split('.')){const c=e.children[i-1];if(!c)return e;e=c}return e};
-const spot=n=>{const r=find(n.el).getBoundingClientRect();return[r.left+scrollX+r.width*n.x,r.top+scrollY+r.height*n.y]};
-const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;if(tag==='button')e.type='button';return e};
-const btn=(t,f,main)=>{const b=mk('button','btn'+(main?' main':''),t);b.onclick=f;return b};
-function text(){return'הערות לאתר ('+L.length+')\n'+L.map((n,i)=>`\n${i+1}. ${where(n.page)}${n.about?` | על: "${n.about}"`:''}\n   הערה: ${n.text}\n   [${n.page} @ ${n.el||'0'}]`).join('\n')}
-async function copy(){const t=text();let ok=false;
- try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=mk('textarea');a.value=t;box.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
- flash=ok?'ההערות הועתקו. עכשיו הדביקו אותן בשיחה עם Claude.':'ההעתקה לא הצליחה. נסו שוב.';draw()}
-function draw(){
- box.hidden=!on;document.body.classList.toggle('noting',on);box.textContent='';if(!on)return;
- const v=mk('div','veil');v.onclick=add;box.append(v);
- L.concat(cur&&!L.includes(cur)?[cur]:[]).forEach((n,i)=>{if(n.page!==page())return;const b=mk('button','pin'+(n===cur?' new':'')),s=spot(n);b.append(mk('span','',''+(i+1)));b.style.left=s[0]+'px';b.style.top=s[1]+'px';b.setAttribute('aria-label',`הערה ${i+1}: ${n.text||'חדשה'}`);b.onclick=()=>{keep();cur=n;draw()};box.append(b)});
- const p=mk('div','panel');p.setAttribute('role','dialog');p.setAttribute('aria-label','הערות');const acts=mk('div','acts');
- if(cur){const isNew=!L.includes(cur);p.append(mk('b','',`הערה ${isNew?L.length+1:L.indexOf(cur)+1} · ${where(cur.page)}`));
-  const a=mk('textarea');a.value=cur.text;a.placeholder='מה לשנות כאן?';a.setAttribute('aria-label','תוכן ההערה');
-  a.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();done()}};
-  const done=()=>{keep();cur=null;draw()};
-  acts.append(btn('שמירה',done,1),btn(isNew?'ביטול':'מחיקת ההערה',()=>{L=L.filter(n=>n!==cur);save();cur=null;draw()}));
-  p.append(a,acts);box.append(p);a.focus({preventScroll:true})}
- else{const s=mk('p','',flash||'לחצו על כל מקום בדף כדי לכתוב עליו הערה. כדי לעבור לדף אחר צאו ממצב הערות (N), עברו דף ולחצו שוב N.');s.setAttribute('role','status');flash='';p.append(mk('b','','מצב הערות'+(L.length?` · ${L.length===1?'הערה אחת':L.length+' הערות'} בכל האתר`:'')),s);
-  if(L.length)acts.append(btn('העתקת כל ההערות',copy,1),btn('מחיקת כולן',()=>{if(confirm('למחוק את כל ההערות? אי אפשר לבטל את זה.')){L=[];save();draw()}}));
-  acts.append(btn('יציאה',toggle));p.append(acts);box.append(p)}}
-function keep(){const a=box.querySelector('textarea');if(!cur||!a)return;const t=a.value.trim();if(!t)return;cur.text=t;if(!L.includes(cur))L.push(cur);save()}
-function add(e){if(cur){keep();cur=null;draw();return}
- const hit=document.elementsFromPoint(e.clientX,e.clientY).find(x=>app.contains(x))||app;
- const el=hit.closest('.plot,.chip,.ctl,li,h3,.why,.topic,.opt,.f,.msg,.btn,button,p,h1,h2,.card,main')||app,r=el.getBoundingClientRect();
- const lab=el.matches('svg')?(el.matches('.fig')?'הסרטוט':'הגרף'):el===app?'':el.textContent.replace(/[‎‏]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
- cur={page:page(),el:path(el),x:+((e.clientX-r.left)/r.width).toFixed(3),y:+((e.clientY-r.top)/r.height).toFixed(3),about:lab,text:''};draw()}
-function toggle(){keep();cur=null;on=!on;draw()}
-addEventListener('keydown',e=>{
- if(on&&e.key==='Escape'){e.preventDefault();if(cur){cur=null;draw()}else toggle();return}
- if(e.code!=='KeyN'||e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('textarea'))return;
- if(e.target.closest('input:not([type=range])')&&e.target.value)return;
- e.preventDefault();toggle()});
-addEventListener('hashchange',()=>{if(on){keep();cur=null;draw()}});
-addEventListener('resize',()=>{if(on&&!cur)draw()});
-})();
-</script>
+<script src="../notes.js?v=1"></script>
 </body>
 </html>
