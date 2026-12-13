@@ -338,13 +338,13 @@ header.bar{background:rgba(244,248,252,.96)}
 <main class="qwrap">
   <section id="start" class="qhero">
     <h1>מבחן תרגול: פרבולה</h1>
-    <p>50 שאלות אמריקאיות על פרבולות בצורת קודקוד. השאלות מתחילות קלות ונעשות קשות יותר. עונים על הכול, ובסוף רואים כמה הצלחתם ואיפה טעיתם.</p>
+    <p>25 שאלות אמריקאיות על פרבולות בצורת קודקוד. השאלות מתחילות קלות ונעשות קשות יותר. עונים על הכול, ובסוף רואים כמה הצלחתם ואיפה טעיתם.</p>
     <ol class="stages">
-      <li><span>קוראים את הנוסחה</span><span>שאלות 1–10</span></li>
-      <li><span>עולה או יורדת</span><span>שאלות 11–20</span></li>
-      <li><span>חיובית או שלילית</span><span>שאלות 21–30</span></li>
-      <li><span>מקרים מיוחדים וגרפים</span><span>שאלות 31–40</span></li>
-      <li><span>פרבולה וישר, ונקודות על הגרף</span><span>שאלות 41–50</span></li>
+      <li><span>קוראים את הנוסחה</span><span>שאלות 1–5</span></li>
+      <li><span>עולה או יורדת</span><span>שאלות 6–10</span></li>
+      <li><span>חיובית או שלילית</span><span>שאלות 11–15</span></li>
+      <li><span>מקרים מיוחדים וגרפים</span><span>שאלות 16–20</span></li>
+      <li><span>פרבולה וישר, ונקודות על הגרף</span><span>שאלות 21–25</span></li>
     </ol>
     <button class="btn solid" id="btn-start" type="button" style="font-size:1.2rem">מתחילים</button>
   </section>
@@ -365,7 +365,7 @@ header.bar{background:rgba(244,248,252,.96)}
 
   <section id="done" class="hidden">
     <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">התוצאה שלכם</h1>
-    <div class="score"><span class="big" id="r-score"></span><span class="of">מתוך 50</span></div>
+    <div class="score"><span class="big" id="r-score"></span><span class="of">מתוך 25</span></div>
     <div class="verdict" id="r-verdict"></div>
     <ul class="bystage" id="r-stages"></ul>
     <div class="row"><button class="btn solid" id="r-again" type="button">לנסות שוב את אותן שאלות</button><button class="btn" id="r-new" type="button">מבחן חדש עם שאלות אחרות</button><a class="btn" href="practice.html">חזרה לתרגול</a></div>
@@ -375,7 +375,7 @@ header.bar{background:rgba(244,248,252,.96)}
 
   <section id="teacher" class="hidden"><div class="row"><a class="home" href="../teacher.html">לעמוד המורה</a></div>
     <h1 style="font-size:clamp(2rem,4.5vw,3rem)">מבחן תרגול: תצוגת מורה</h1>
-    <p class="tnote">כל 50 השאלות עם התשובות. המספרים נבחרים באקראי, ולכן כל תלמיד מקבל מספרים אחרים באותם סוגי שאלות.</p>
+    <p class="tnote">כל 25 השאלות עם התשובות. המספרים נבחרים באקראי, ולכן כל תלמיד מקבל מספרים אחרים באותם סוגי שאלות.</p>
     <div class="row"><button class="btn solid" id="t-new" type="button">דוגמה אחרת</button><button class="btn" id="t-ans" type="button">הסתרת התשובות</button><button class="btn" id="t-print" type="button">הדפסה</button><button class="btn" id="t-exit" type="button">תצוגת תלמיד</button></div>
     <div class="review" id="t-list"></div>
   </section>
@@ -630,11 +630,11 @@ const T={
   graphVertex(){const [a,p,k]=twoRoot(),I=INFO(a,p,k);
     const o=mk(VX(p,k),[VX(-p,k),VX(k,p),VX(p,-k),VX(I.roots[0],0)]);
     return {text:'מהו הקודקוד של הפרבולה שבגרף?',graph:I,...o,I,explain:[`הקודקוד הוא הנקודה הכי ${a>0?'נמוכה':'גבוהה'} של הגרף: ${VX(p,k)}.`]};},
-  mono(){const [a,p,k]=anyF(),I=INFO(a,p,k),t=pick(['inc','dec']),M=INFO(a,-p,k),o2=t==='inc'?'dec':'inc';
+  mono(t){const [a,p,k]=anyF(),I=INFO(a,p,k),M=INFO(a,-p,k),o2=t==='inc'?'dec':'inc';
     const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet(M[t]),fmtSet([[k,INF]]),fmtSet([[-INF,k]]),fmtSet(M[o2])]);
     return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,k),...o,I,band:{set:I[t],cls:t==='inc'?'b-up':'b-down'},
       explain:[`הפרבולה ${SH(a)} והקודקוד ב־${K(`x=${tnum(p)}`)}.`,`${a>0?'ישרה: יורדת ואחר כך עולה.':'הפוכה: עולה ואחר כך יורדת.'} לכן ${W[t]} כאשר ${fmtSet(I[t])}.`,`התחום נקבע לפי ה־x של הקודקוד, לא לפי ה־y שלו (${tnum(k)}).`]};},
-  monoGraph(){const [a,p,k]=twoRoot(),I=INFO(a,p,k),t=pick(['inc','dec']),o2=t==='inc'?'dec':'inc';
+  monoGraph(t){const [a,p,k]=twoRoot(),I=INFO(a,p,k),o2=t==='inc'?'dec':'inc';
     const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet([[k,INF]]),fmtSet([[-INF,k]]),fmtSet([[p+1,INF]]),fmtSet(INFO(a,-p,k)[t])]);
     return {text:`לפי הגרף, באיזה תחום הפונקציה ${word(t)}?`,graph:I,...o,I,band:{set:I[t],cls:t==='inc'?'b-up':'b-down'},
       explain:[`הולכים על הגרף משמאל לימין. נקודת המפנה היא הקודקוד ${VX(p,k)}.`,`${W[t]} כאשר ${fmtSet(I[t])}.`]};},
@@ -655,16 +655,16 @@ const T={
       explain:n===2?[`פותרים ${eq}.`,`מבודדים את הריבוע: ${sq}, ולכן ${K(`${sh}=${d}`)} או ${K(`${sh}=-${d}`)}.`,`שתי נקודות אפס: ${c}.`]
         :n===1?[`פותרים ${eq}, ולכן ${K(`${sh}=0`)}.`,`הקודקוד ${VX(p,0)} נמצא על ציר ${K('x')}, לכן יש נקודת אפס אחת: ${c}.`]
         :[`הפרבולה ${SH(a)} והקודקוד ${VX(p,k)} נמצא ${a>0?'מעל':'מתחת ל'}${a>0?' ':''}ציר ${K('x')}.`,'לכן הגרף לא חותך את הציר, ואין נקודות אפס.']};},
-  sign(){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),t=pick(['pos','neg']),o2=t==='pos'?'neg':'pos',M=INFO(a,-p,k);
+  sign(t){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),o2=t==='pos'?'neg':'pos',M=INFO(a,-p,k);
     const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet(M[t]),fmtSet([[-INF,I.roots[0]]]),fmtSet([[I.roots[1],INF]]),fmtSet(M[o2])]);
     return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,k),...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
       explain:[...explainBase(I),`${W[t]} כאשר ${fmtSet(I[t])}.`]};},
-  signGraph(){const [a,p,k]=twoRoot(),I=INFO(a,p,k),t=pick(['pos','neg']),o2=t==='pos'?'neg':'pos';
+  signGraph(t){const [a,p,k]=twoRoot(),I=INFO(a,p,k),o2=t==='pos'?'neg':'pos';
     const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet([[-INF,I.roots[0]]]),fmtSet([[I.roots[1],INF]]),fmtSet(INFO(a,-p,k)[t])]);
     return {text:`לפי הגרף, באיזה תחום הפונקציה ${word(t)}?`,graph:I,...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
       explain:[`${t==='pos'?'חיובית: הגרף מעל ציר x':'שלילית: הגרף מתחת לציר x'}. נקודות החיתוך: ${I.roots.map(r=>K(`x=${tnum(r)}`)).join(', ')}.`,`לכן: ${fmtSet(I[t])}.`]};},
-  special(){const a=pick([1,-1,2,-2]),p=ri(-4,4),k=pick([0,0,1,2,3,-1,-3])*(R()<.5?1:1);
-    const kk=k===0?0:(a>0?Math.abs(k):-Math.abs(k))*(R()<.25?-1:1);const I=INFO(a,p,kk),t=pick(['pos','neg']);
+  special(t){const a=pick([1,-1,2,-2]),p=ri(-4,4),k=pick([0,0,1,2,3,-1,-3])*(R()<.5?1:1);
+    const kk=k===0?0:(a>0?Math.abs(k):-Math.abs(k))*(R()<.25?-1:1);const I=INFO(a,p,kk);
     const o=mk(fmtSet(I[t]),['אין',`לכל ${K('x')}`,fmtSet([[-INF,p],[p,INF]]),fmtSet([[p,INF]]),fmtSet([[-INF,p]])]);
     return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,kk),...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
       explain:[...explainBase(I),`לכן ${W[t]}: ${fmtSet(I[t])}.`]};},
@@ -713,12 +713,13 @@ const T={
     return {text:'איזו נקודה נמצאת על גרף הפונקציה?',fx:FXK(a,p,k),...o,I,ex:{pts:[[x,y]]},hint:`מציבים בנוסחה את ה־${K('x')} של הנקודה, ובודקים אם מתקבל ה־${K('y')} שלה.`,
       explain:[`מציבים ${K(`x=${x}`)}: ${K(`f(${x})=${lead(a)}(${x}${p>0?'-':'+'}${Math.abs(p)})^2${k>0?'+':'-'}${Math.abs(k)}=${y}`)}.`,`לכן ${VX(x,y)} על הגרף. בשאר הנקודות ההצבה לא נותנת את ה־${K('y')} של הנקודה.`]};},
 };
+// 25 שאלות, 5 בכל שלב. [סוג, שלב, פרמטר]
 const PLAN=[
-  ...Array(3).fill(['shapeVertex',0]),...Array(3).fill(['vertexTrap',0]),...Array(2).fill(['vertexZero',0]),...Array(2).fill(['graphVertex',0]),
-  ...Array(4).fill(['mono',1]),...Array(3).fill(['monoGraph',1]),...Array(3).fill(['count',1]),
-  ['zeros',2,2],['zeros',2,1],['zeros',2,0],...Array(4).fill(['sign',2]),...Array(3).fill(['signGraph',2]),
-  ...Array(3).fill(['special',3]),...Array(3).fill(['graphFormula',3]),...Array(4).fill(['statement',3]),
-  ['lineCount',4,true],['lineCount',4,true],['lineCount',4],['lineCount',4],['lineWhich',4],['lineWhich',4],['linePoints',4],['symPoint',4],['symPoint',4],['onGraph',4]];
+  ['shapeVertex',0],['vertexTrap',0],['vertexZero',0],['graphVertex',0],['graphVertex',0],
+  ['mono',1,'inc'],['mono',1,'dec'],['monoGraph',1,'inc'],['monoGraph',1,'dec'],['count',1],
+  ['zeros',2,2],['zeros',2,1],['zeros',2,0],['sign',2,'pos'],['signGraph',2,'neg'],
+  ['special',3,'pos'],['special',3,'neg'],['graphFormula',3],['statement',3],['statement',3],
+  ['lineCount',4,true],['lineWhich',4],['linePoints',4],['symPoint',4],['onGraph',4]];
 const STAGES=['קוראים את הנוסחה','עולה או יורדת','חיובית או שלילית','מקרים מיוחדים וגרפים','פרבולה וישר, ונקודות על הגרף'];
 function makeQuiz(seed){
   R=mulberry(seed);used.clear();
