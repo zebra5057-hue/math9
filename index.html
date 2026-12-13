@@ -158,15 +158,18 @@ const icon=i=>`<svg viewBox="0 0 52 40" fill="none" stroke="#14284B" stroke-widt
 
 const units=c=>UNITS.filter(u=>u.g===c.id);
 const badge=c=>`<text x="26" y="31" font-size="30" font-weight="700" text-anchor="middle" fill="#14284B" stroke="none" font-family="Segoe UI,Arial,sans-serif">${c.c}</text>`;
+// כפתור בחירת הכיתה מופיע רק למי שעבר בדף הבית. מי שנכנס ישר מהקישור של הכיתה (#/8 או #/9) לא רואה אותו.
+let chooser=false;try{chooser=sessionStorage.getItem('chooser')==='1'}catch(e){}
 function home(){
+ chooser=true;try{sessionStorage.setItem('chooser','1')}catch(e){}
  app.innerHTML=`<h1>מתמטיקה</h1><p class="lead">לומדים עם שרטוטים שזזים, ואז מתרגלים.</p>
  <h2 class="sec" style="margin-top:26px">באיזו כיתה אתם?</h2><div class="stack">${CLASSES.map(c=>{const n=units(c);return`<button type="button" class="topic" data-c="${c.id}" ${n.length?'':'disabled style="border-color:var(--line);color:var(--soft);-webkit-text-fill-color:var(--soft)"'}>${icon(badge(c))}<b>${c.t}</b><span class="pts"></span><small>${n.length?n.map(u=>u.t).join(' · '):'בקרוב'}</small></button>`}).join('')}</div>`;
  $$('[data-c]').forEach(b=>b.onclick=()=>go('#/'+b.dataset.c))}
 
 function classPage(c){
- app.innerHTML=`<div class="bar"><button type="button" class="link" id="back">לבחירת כיתה</button></div><h1>מתמטיקה ל${c.t}</h1>
+ app.innerHTML=`${chooser?'<div class="bar"><button type="button" class="link" id="back">לבחירת כיתה</button></div>':''}<h1>מתמטיקה ל${c.t}</h1>
  <h2 class="sec" style="margin-top:26px">${c.head||'בחרו נושא'}</h2><div class="stack">${units(c).map(u=>`<button type="button" class="topic" data-u="${u.id}">${icon(u.i)}<b>${u.t}</b><span class="pts"></span><small>${u.d}</small></button>`).join('')}</div>`;
- $('#back').onclick=()=>go('#/');
+ if(chooser)$('#back').onclick=()=>go('#/');
  $$('[data-u]').forEach(b=>b.onclick=()=>{const u=UNITS.find(x=>x.id===b.dataset.u);if(u.url)location.href=u.url;else go('#/'+u.id)})}
 
 function parabolaPage(){
