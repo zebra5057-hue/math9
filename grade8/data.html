@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטטיסטיקה – כיתה ח׳</title>
+<style>
+:root{--ink:#14284B;--soft:#51617F;--paper:#F4F8FC;--grid:#DDE8F3;--line:#C9D6E5;--blue:#1F4FD8;--sun:#FFC94D;--fire:#C9480A;--ok:#0B7150;--okbg:#E3F5EE;--bad:#B3204D;--badbg:#FCE9EF;--hint:#FFF5DA}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 19px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.15}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
+h2:focus{outline:none}
+.home{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--blue);text-decoration:none}
+.lead{color:var(--soft);margin-top:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:600;padding:4px 12px}
+.tabs{display:flex;gap:6px;margin:16px 0}
+.tabs button{flex:1}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.stack{display:grid;gap:14px;align-content:start}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.92em;margin:0 .12em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2px solid currentColor}
+svg{display:block;width:100%;height:auto;margin:0 auto;direction:ltr}
+.steps{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.steps li{flex:1;max-width:64px}
+.steps button{width:100%;padding:0;font-weight:700}
+.steps .seen{background:var(--okbg);border-color:var(--ok)}
+.steps [aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+label{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+output{direction:ltr;font-weight:700}
+input[type=range]{width:100%;height:44px;direction:ltr;accent-color:var(--blue);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{flex:1 1 auto;min-width:58px}
+.pick button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.say{font-size:20px;line-height:1.75}
+.say p+p{margin-top:2px}
+.law{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px}
+.law h3{color:var(--sun)}
+.ex{background:var(--hint);border-radius:12px;padding:14px 16px}
+.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.row{display:flex;gap:8px}.row button{flex:1}
+button:disabled{opacity:.45;cursor:default}
+table{border-collapse:collapse;width:100%;font-size:18px;background:#fff}
+th,td{border:2px solid var(--line);padding:6px 4px;text-align:center}
+th{background:#EAF1F8;font-weight:700}
+td.hot,th.hot{background:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{border:2px solid var(--line);border-radius:8px;padding:2px 10px;background:#fff}
+.chips .done{color:var(--soft);text-decoration:line-through;background:var(--paper)}
+.chips .now,.chips .hot{background:var(--sun);border-color:var(--ink);font-weight:700;color:var(--ink);text-decoration:none}
+.step{display:grid;grid-template-columns:1fr 48px 34px 48px;gap:6px;align-items:center;font-weight:600}
+.step button{padding:0;font-size:24px;line-height:1}.step b{text-align:center}
+.msg{border-radius:12px;padding:12px 14px;background:var(--hint)}
+.msg>b{font-size:20px}
+.msg.ok{background:var(--okbg)}.msg.no{background:var(--badbg)}
+.msg.ok>b{color:var(--ok)}.msg.no>b{color:var(--bad)}
+#prac{max-width:660px;margin:0 auto}
+.dots{display:flex;gap:4px;margin-bottom:14px}
+.dots i{flex:1;height:10px;border-radius:5px;background:#fff;border:2px solid var(--line)}
+.dots .p2{background:var(--ok);border-color:var(--ok)}.dots .p1{background:var(--sun);border-color:var(--sun)}.dots .p0{background:var(--bad);border-color:var(--bad)}.dots .cur{border-color:var(--ink)}
+.num{font-size:16px;font-weight:700;color:var(--soft)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 96px 62px;gap:4px 8px;align-items:center}
+.f label{display:block}
+.f input{width:96px;height:50px;border:2px solid var(--soft);border-radius:10px;text-align:center;direction:ltr;font-size:21px;font-weight:700;background:#fff}
+.f .u{font-size:17px;color:var(--soft)}
+.f.good input,.good [aria-checked=true]{border-color:var(--ok);background:var(--okbg)}
+.f.bad input,.bad [aria-checked=true]{border-color:var(--bad);background:var(--badbg)}
+.opts{display:grid;gap:8px}.opts p{font-weight:600}
+.opts button{text-align:start;font-weight:400;padding:8px 14px}
+.opts [aria-checked=true]{border-color:var(--blue);background:#E9EFFE;font-weight:700}
+.opts.pics{grid-template-columns:1fr 1fr}.opts.pics p{grid-column:1/-1}
+.big{font-size:60px;line-height:1.1;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../index.html#/8">לנושאי כיתה ח׳</a>
+<h1>סטטיסטיקה</h1>
+<p class="lead">אוספים נתונים, מארגנים אותם וקוראים אותם. אפשר להשתמש במחשבון.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">לימוד</button><button role="tab" id="t-prac" aria-controls="prac" aria-selected="false">תרגול</button></div>
+<section id="learn" role="tabpanel" aria-labelledby="t-learn"></section>
+<section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden></section>
+<noscript>כדי להשתמש בדף צריך להפעיל JavaScript בדפדפן.</noscript>
+</main>
+<script>
+'use strict';
+/* ---------- כלים משותפים לשני הנושאים של כיתה ח' ---------- */
+const $=id=>document.getElementById(id);
+// טקסט בתוך {סוגריים מסולסלים} הוא ביטוי מתמטי משמאל לימין. [3/5] בתוכו הוא שבר.
+const M=s=>s.replace(/\{([^}]*)\}/g,(_,t)=>'<bdi class="m" dir="ltr">'+t.replace(/\[([^\]/]*)\/([^\]]*)\]/g,'<span class="fr"><i>$1</i><i>$2</i></span>')+'</bdi>');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pickOf=a=>a[rnd(0,a.length-1)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const n2=v=>''+Math.round(v*100)/100,sum=a=>a.reduce((s,v)=>s+v,0);
+const INK='#14284B',SUN='#FFC94D',BLUE='#1F4FD8',LINE='#C9D6E5';
+const PAL=[[INK,'#fff'],[SUN,INK],[BLUE,'#fff'],['#DDE8F3',INK]];
+
+/* ---------- סרטוטים ---------- */
+const svg=(w,h,label,g,max=460)=>`<svg viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${label}" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`;
+const tx=(x,y,t,{z=16,a='middle',c=INK,b=0}={})=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}"${b?' font-weight="700"':''}>${t}</text>`;
+function hundred(p,max=300){let g='';for(let i=0;i<100;i++)g+=`<rect x="${i%10*30+2}" y="${Math.floor(i/10)*30+2}" width="28" height="28" rx="4" fill="${i<p?SUN:'#fff'}" stroke="${i<p?INK:LINE}" stroke-width="1.5"/>`;return svg(302,302,`100 משבצות, ${p} מהן צבועות`,g,max)}
+// פס: החלק מתוך השלם
+const he=t=>/[א-ת]/.test(t)?'⁧'+t+'⁩':t;
+function strip(p,part,whole,max=460){part=he(''+part);whole=he(''+whole);const w=440*p/100;return svg(448,92,`החלק הוא ${p} אחוזים מתוך השלם`,`<rect x="4" y="4" width="440" height="54" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="4" y="4" width="${w}" height="54" rx="8" fill="${SUN}" stroke="${INK}" stroke-width="2"/>${tx(4+w/2,27,n2(p)+'%',{z:17,b:1})}${tx(4+w/2,49,part,{z:17})}${tx(4,82,'0',{a:'start'})}${tx(444,82,'100% = '+whole,{a:'end',b:1})}`,max)}
+function bars(cats,vals,{xt='',yt='',step=1,top,max=460,hi=-1,h=230,f=1}={}){top=top||Math.ceil((Math.max(...vals)+.01)/step)*step;const L=30+10*f,R=430,T=30,B=T+h,s=(R-L)/cats.length;let g=tx(6,16,yt,{a:'start',z:15,b:1});
+ for(let v=0;v<=top;v+=step){const y=B-h*v/top;g+=`<path d="M${L} ${y}H${R}" stroke="${v?LINE:INK}" stroke-width="${v?1.2:2}"/>`+tx(L-8,y+5*f,v,{a:'end',z:16*f})}
+ cats.forEach((c,i)=>{const x=L+s*(i+.5),bw=Math.min(s*.56,58),y=B-h*vals[i]/top;g+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${B-y}" fill="${i===hi?SUN:'#8FB0E8'}" stroke="${INK}" stroke-width="2"/>`+tx(x,B+5+17*f,c,{z:17*f})});
+ return svg(440,B+(xt?50:14+18*f),'דיאגרמת עמודות: '+(xt||yt),g+(xt?tx((L+R)/2,B+44,xt,{z:15,b:1}):''),max)}
+function pie(parts,{max=300,cut=0}={}){const c=150,r=146,P=d=>{const a=(d*3.6-90)*Math.PI/180;return[a,c+r*Math.cos(a),c+r*Math.sin(a)]};let a=0,g='';
+ parts.forEach(([name,p,lab],i)=>{const[,x,y]=P(a),[,X,Y]=P(a+p),m=P(a+p/2)[0],q=p<15?.74:.6,u=c+r*q*Math.cos(m),v=c+r*q*Math.sin(m),C=PAL[i];
+  g+=`<path d="M${c} ${c}L${x} ${y}A${r} ${r} 0 ${p>50?1:0} 1 ${X} ${Y}Z" fill="${C[0]}" stroke="#fff" stroke-width="3"/>`+tx(u,v-2,name,{z:17,c:C[1],b:1})+tx(u,v+18,lab??p+'%',{z:17,c:C[1]});a+=p});
+ if(cut)for(let i=0;i<cut;i++){const[,x,y]=P(i*100/cut);g+=`<path d="M${c} ${c}L${x} ${y}" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>`}
+ return svg(300,300,'דיאגרמת עיגול',g,max)}
+const table=rows=>`<table>${rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${M(''+c)}</td>`:`<th>${M(''+c)}</th>`).join('')+'</tr>').join('')}</table>`;
+// טבלת התאמה
+const match=(pp,part,whole,unit,a='החלק',b='השלם')=>table([['','<b>אחוזים</b>','<b>'+unit+'</b>'],[a,pp,part],[b,'{100%}',whole]]);
+
+/* ---------- פקדים ---------- */
+function slider(box,label,min,max,step,val,unit,fn){const d=document.createElement('div'),id='r'+Math.random().toString(36).slice(2);d.innerHTML=`<label for="${id}"><span>${label}</span><output></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+ const i=d.querySelector('input'),o=d.querySelector('output'),up=()=>{o.textContent=i.value+unit;fn(+i.value)};i.oninput=up;box.append(d);o.textContent=val+unit;return i}
+function choose(box,label,items,sel,fn){const d=document.createElement('div');d.innerHTML=`<p style="font-weight:600;margin-bottom:4px">${label}</p><div class="pick" role="group" aria-label="${label}">${items.map((t,i)=>`<button type="button" aria-pressed="${i===sel}">${M(t)}</button>`).join('')}</div>`;
+ const b=[...d.querySelectorAll('button')];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',x===y));fn(i)});box.append(d)}
+const block=(box,cls='')=>{const d=document.createElement('div');d.className=cls;box.append(d);return d};
+
+/* ---------- סעיפים ובדיקה ---------- */
+const N=(l,a,u='')=>({l,a,u}),P=(l,a)=>N(l,a,'%'),Ch=(l,o,a,pics)=>({l,o,a,pics});
+const plain=s=>s.replace(/<[^>]*>/g,'').replace(/\[([^\]/]*)\/([^\]]*)\]/g,'$1/$2').replace(/[{}]/g,'');
+const partsHTML=(ps,k)=>ps.map((p,i)=>p.o?`<div class="opts${p.pics?' pics':''}" role="radiogroup" aria-label="${plain(p.l)}" data-i="${i}"><p>${M(p.l)}</p>${p.o.map((o,j)=>`<button type="button" role="radio" aria-checked="false" data-j="${j}">${M(o)}</button>`).join('')}</div>`
+ :`<div class="f" data-i="${i}"><label for="${k}${i}">${M(p.l)}</label><input id="${k}${i}" inputmode="decimal" autocomplete="off"><span class="u">${p.u}</span></div>`).join('');
+const wire=r=>r.querySelectorAll('[role=radio]').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('[role=radio]').forEach(c=>c.setAttribute('aria-checked',c===b));b.parentNode.classList.remove('good','bad')});
+function grade(r,ps){const els=[...r.querySelectorAll('[data-i]')],got=els.map((el,i)=>{if(ps[i].o){const c=el.querySelector('[aria-checked=true]');return c?+c.dataset.j:null}const v=el.querySelector('input').value.replace(/[%₪\s]/g,'').replace(',','.');return v===''||isNaN(v)?null:+v});
+ if(got.includes(null))return null;let all=true;els.forEach((el,i)=>{const ok=Math.abs(got[i]-ps[i].a)<.006;all=all&&ok;el.classList.toggle('good',ok);el.classList.toggle('bad',!ok)});return all}
+const lock=r=>r.querySelectorAll('[data-i] input,[data-i] button').forEach(x=>{x.disabled=true;x.style.opacity=1});
+const FILL='<div class="msg">השלימו את כל התשובות, ואז לחצו על בדיקה.</div>';
+
+/* ---------- עמוד נושא: לימוד ותרגול ---------- */
+function topic(LEARN,GEN){
+ const tabs=[$('t-learn'),$('t-prac')],show=i=>tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$(t.id.slice(2)).hidden=i!==j});
+ tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){show(1-i);tabs[1-i].focus()}}});
+ const L=$('learn'),seen=new Set;let back=false;
+ function learn(i,focus=true){const s=LEARN[i],last=i===LEARN.length-1;seen.add(i);
+  L.innerHTML=`<ol class="steps" role="tablist" aria-label="שלבי הלימוד">${LEARN.map((x,j)=>`<li role="presentation"><button type="button" role="tab" aria-selected="${j===i}" data-g="${j}" aria-label="שלב ${j+1}: ${x.t}" ${j===i?'aria-current="step"':''} class="${seen.has(j)?'seen':''}">${j+1}</button></li>`).join('')}</ol>
+  <div class="two"><div class="card stack"><h2 tabindex="-1">${s.t}</h2><p>${M(s.d)}</p><div class="stack" id="play"></div></div>
+  <div class="stack"><div class="law"><h3>לזכור</h3>${s.r.map(x=>`<p>${M(x)}</p>`).join('')}</div>
+  <div class="ex"><h3>דוגמה פתורה</h3>${s.e.map(x=>`<p>${M(x)}</p>`).join('')}</div>
+  <form class="card stack" novalidate><h3>עכשיו אתם</h3>${s.c.q?`<p>${M(s.c.q)}</p>`:''}${partsHTML(s.c.p,'c')}<div aria-live="polite" id="cf"></div><button>בדיקה</button></form>
+  <div class="row">${back?'<button type="button" class="main" id="ret">חזרה לשאלה</button>':`${i?'<button type="button" id="pv">הקודם</button>':''}<button type="button" class="main" id="nx">${last?'לתרגול':'לשלב הבא'}</button>`}</div></div></div>`;
+  s.play($('play'));const f=L.querySelector('form');wire(f);let tries=0;
+  f.onsubmit=e=>{e.preventDefault();const ok=grade(f,s.c.p);if(ok!==null&&!ok)tries++;$('cf').innerHTML=ok===null?FILL:ok?`<div class="msg ok"><b>נכון!</b><p>${M(s.c.s)}</p></div>`:`<div class="msg no"><b>עוד לא</b><p>${M(tries>1?s.c.s:s.c.h)}</p></div>`};
+  L.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>learn(+b.dataset.g));
+  if(back)$('ret').onclick=()=>{back=false;show(1);learn(i,false)};else{if(i)$('pv').onclick=()=>learn(i-1);$('nx').onclick=()=>{if(last){show(1);scrollTo(0,0)}else learn(i+1)}}
+  if(focus){L.querySelector('h2').focus({preventScroll:true});L.scrollIntoView({block:'start'})}}
+ learn(0,false);
+
+ const pr=$('prac');let qs,qi,res,tries,hinted;
+ const start=f=>{qs=GEN.map(g=>g());qi=0;res=[];ask(f)};
+ const steps=a=>a.map(x=>`<p>${M(x)}</p>`).join('');
+ function ask(focus){const q=qs[qi];tries=0;hinted=false;
+  pr.innerHTML=`<div class="dots" aria-hidden="true">${qs.map((_,i)=>`<i class="${i in res?'p'+res[i]:i===qi?'cur':''}"></i>`).join('')}</div>
+  <form class="card stack" novalidate><div><p class="num" id="q-num">שאלה ${qi+1} מתוך ${qs.length}</p><h2 tabindex="-1">${q.t}</h2></div><p>${M(q.q)}</p>${q.f||''}${partsHTML(q.p,'q')}
+  <div id="fb" aria-live="polite"></div><div class="row"><button type="button" id="hb">רמז</button><button type="button" id="ln">להסבר</button><button class="main" id="go">בדיקה</button></div></form>`;
+  wire(pr);$('hb').onclick=()=>{hinted=true;$('fb').innerHTML=`<div class="msg"><b>רמז</b><p>${M(q.h)}</p></div>`};
+  $('ln').onclick=()=>{hinted=true;back=true;show(0);learn(q.k)};
+  pr.querySelector('form').onsubmit=e=>{e.preventDefault();qi in res?next():check()};
+  if(focus){pr.querySelector('h2').focus({preventScroll:true});pr.scrollIntoView({block:'start'})}}
+ function check(){const q=qs[qi],ok=grade(pr,q.p);if(ok===null){$('fb').innerHTML=FILL;return}tries++;
+  if(!ok&&tries<2){$('fb').innerHTML=`<div class="msg no"><b>עוד לא</b><p>התשובות באדום עוד לא נכונות. נסו שוב.</p><p>${M(q.h)}</p></div>`;return}
+  res[qi]=ok?(tries===1&&!hinted?2:1):0;$('fb').innerHTML=`<div class="msg ${ok?'ok':'no'}"><b>${ok?'נכון!':'ככה פותרים:'}</b>${steps(q.s)}</div>`;
+  lock(pr);$('hb').hidden=$('ln').hidden=true;$('go').textContent=qi<qs.length-1?'לשאלה הבאה':'לסיכום';$('go').focus()}
+ function next(){if(++qi<qs.length){ask(true);return}
+  const c=v=>res.filter(r=>r===v).length,again=[...new Set(qs.filter((_,i)=>res[i]===0).map(q=>q.k))];
+  pr.innerHTML=`<div class="card stack"><h2 tabindex="-1">סיימתם!</h2><p class="big"><bdi dir="ltr">${c(2)+c(1)} / ${qs.length}</bdi></p><p>לבד, בניסיון הראשון: ${c(2)}. עם עזרה או בניסיון השני: ${c(1)}.</p>${again.length?`<p>כדאי לחזור על ההסברים האלה:</p><div class="stack">${again.map(k=>`<button type="button" data-k="${k}">${LEARN[k].t}</button>`).join('')}</div>`:'<p>פתרתם נכון את כל השאלות. כל הכבוד!</p>'}<button type="button" class="main" id="again">תרגול חדש עם מספרים אחרים</button></div>`;
+  pr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{show(0);learn(+b.dataset.k)});$('again').onclick=()=>start(true);pr.querySelector('h2').focus()}
+ start(false);show(location.hash==='#practice'?1:0);
+}
+</script>
+<script>
+{
+'use strict';
+const list=(a,hot)=>`<ul class="chips" dir="ltr">${a.map(x=>`<li class="${hot&&hot(x)?'hot':''}">${x}</li>`).join('')}</ul>`;
+const modes=(c,v)=>c.filter((_,i)=>v[i]===Math.max(...v));
+const LEARN=[
+{t:'מארגנים נתונים בטבלה',d:'שאלנו 12 תלמידים: איך הגעתם לבית הספר? לחצו כדי לספור תשובה אחר תשובה.',
+ play(b){const A=['ברגל','אוטובוס','ברגל','אופניים','אוטובוס','ברגל','רכב','ברגל','אוטובוס','אופניים','ברגל','אוטובוס'],C=['ברגל','אוטובוס','אופניים','רכב'];let n=0;const l=block(b),t=block(b),r=block(b,'row'),s=block(b,'say');
+  r.innerHTML='<button type="button" class="main">לספור את הבא</button><button type="button">להתחיל מחדש</button>';
+  const up=()=>{const c=C.map(x=>A.slice(0,n).filter(y=>y===x).length);l.innerHTML=`<ul class="chips">${A.map((x,i)=>`<li class="${i===n-1?'now':i<n?'done':''}">${x}</li>`).join('')}</ul>`;t.innerHTML=table([['התשובה',...C],['שכיחות',...c]]);
+   s.innerHTML=M(n<12?(n?`<p>ספרנו ${n===1?'תשובה אחת':n+' תשובות'} מתוך 12.</p>`:'<p>הטבלה עוד ריקה.</p>'):`<p>סיימנו. בדיקה: {${c.join(' + ')} = 12}</p>`);r.firstChild.disabled=n===12};
+  r.firstChild.onclick=()=>{n++;up()};r.lastChild.onclick=()=>{n=0;up()};up()},
+ r:['<b>המשתנה</b> הוא מה ששואלים עליו. כאן: דרך ההגעה.','<b>שכיחות</b> היא מספר הפעמים שתשובה מופיעה.','סכום השכיחויות שווה למספר התשובות.'],
+ e:['הנתונים: {2, 3, 2, 5, 2}','המספר 2 מופיע 3 פעמים.','השכיחות של 2 היא 3.'],
+ c:{q:'הנתונים: {7, 4, 7, 9, 7, 7, 4}',p:[N('מה השכיחות של 7?',4),N('מה השכיחות של 4?',2)],h:'ספרו כמה פעמים כל מספר מופיע.',s:'7 מופיע 4 פעמים. 4 מופיע פעמיים.'}},
+{t:'שכיח וטווח',d:'אלה הציונים של 9 תלמידים. לחצו על מושג וראו אותו בנתונים.',
+ play(b){const A=[60,70,70,80,80,80,80,90,100],l=block(b),s=block(b,'say'),H=[[x=>x===80,'<p><b>השכיח</b> הוא 80.</p><p>80 מופיע 4 פעמים, יותר מכל ציון אחר.</p>'],[x=>x===80,'<p><b>השכיחות של 80</b> היא 4.</p><p>כי 80 מופיע 4 פעמים.</p>'],[x=>x===60||x===100,'<p><b>הטווח</b> הוא 40.</p><p>הגדול ביותר פחות הקטן ביותר: {100 − 60 = 40}</p>']],up=i=>{l.innerHTML=list(A,H[i][0]);s.innerHTML=M(H[i][1])};choose(b,'בחרו מושג:',['שכיח','השכיחות של 80','טווח'],0,up);up(0)},
+ r:['<b>שכיח</b>: הנתון שמופיע הכי הרבה פעמים.','<b>טווח</b>: הנתון הגדול ביותר פחות הנתון הקטן ביותר.','לא מתבלבלים: השכיח הוא הנתון עצמו. השכיחות היא כמה פעמים הוא מופיע.'],
+ e:['הנתונים: {5, 8, 8, 8, 10}','השכיח: 8','הטווח: {10 − 5 = 5}'],
+ c:{q:'הנתונים: {3, 6, 6, 9, 6, 11}',p:[N('מה השכיח?',6),N('מה הטווח?',8)],h:'לטווח: מצאו את המספר הגדול ביותר ואת הקטן ביותר, וחסרו.',s:'השכיח הוא 6. הטווח: {11 − 3 = 8}'}},
+{t:'דיאגרמת עמודות',d:'גובה העמודה הוא השכיחות. שנו את המספרים וראו איך הדיאגרמה והטבלה משתנות יחד.',
+ play(b){const C=['כלב','חתול','דג','תוכי'],v=[5,3,2,1],g=block(b),t=block(b),w=block(b,'stack'),s=block(b,'say');w.innerHTML=C.map((c,i)=>`<div class="step"><span>${c}</span><button type="button" data-a="${i}" aria-label="עוד ${c}">+</button><b></b><button type="button" data-d="${i}" aria-label="פחות ${c}">−</button></div>`).join('');
+  const up=()=>{g.innerHTML=bars(C,v,{yt:'מספר התלמידים',xt:'חיית המחמד',top:8,h:190});t.innerHTML=table([['החיה',...C,'סך הכול'],['שכיחות',...v,'<b>'+sum(v)+'</b>']]);w.querySelectorAll('b').forEach((x,i)=>x.textContent=v[i]);const m=modes(C,v);s.innerHTML=`<p>${sum(v)===0?'אין עדיין נתונים.':m.length===1?`השכיח: <b>${m[0]}</b>. זו העמודה הגבוהה ביותר.`:`יש כמה חיות שכיחות: <b>${m.join(', ')}</b>.`}</p>`};
+  w.onclick=e=>{const x=e.target.dataset;if(x.a)v[x.a]=Math.min(8,v[x.a]+1);else if(x.d)v[x.d]=Math.max(0,v[x.d]-1);else return;up()};up()},
+ r:['קודם קוראים את הכותרות של הצירים.','בודקים את הקפיצות בציר: 1, 2 או 10.','סך כל הנתונים: מחברים את גובהי כל העמודות.'],
+ e:['בדיאגרמה עמודות בגובה {4, 8, 6, 2}.','סך הכול: {4 + 8 + 6 + 2 = 20}'],
+ c:{q:'בדיאגרמה 3 עמודות. הגבהים: כדורגל 6, שחייה 3, טניס 1.',p:[N('כמה תלמידים בסך הכול?',10),Ch('מה השכיח?',['כדורגל','שחייה','6'],0)],h:'לסך הכול מחברים את כל הגבהים. השכיח הוא השם של העמודה הגבוהה.',s:'{6 + 3 + 1 = 10}. השכיח הוא כדורגל, ולא 6. המספר 6 הוא השכיחות.'}},
+{t:'שכיחות יחסית',d:'בגלידרייה נמכרו 20 גביעים. איזה חלק מהם הוא כל טעם? בחרו טעם.',
+ play(b){const C=['שוקולד','וניל','תות','לימון'],v=[8,5,4,3],g=block(b),t=block(b),s=block(b,'say'),up=i=>{const x=v[i];g.innerHTML=strip(x*5,`${x} מתוך 20`,'20 גביעים');t.innerHTML=table([['הטעם',...C],['שכיחות',...v],['באחוזים',...v.map((y,j)=>j<=i?`{${y*5}%}`:'')]]);s.innerHTML=M(`<p>${C[i]}: ${x} גביעים מתוך 20.</p><p>{[${x}/20] = ${x} : 20 = ${n2(x/20)}}</p><p>{${n2(x/20)} · 100 = ${x*5}%}</p>${i===3?'<p>בדיקה: {40% + 25% + 20% + 15% = 100%}</p>':''}`)};choose(b,'בחרו טעם:',C,0,up);up(0)},
+ r:['שכיחות יחסית = השכיחות חלקי סך הכול.','כותבים אותה כשבר, כמספר עשרוני או באחוזים.','סכום כל האחוזים הוא {100%}.'],
+ e:['3 חתולים מתוך 10 חיות.','{[3/10] = 0.3 = 30%}'],
+ c:{q:'בכיתה 20 תלמידים. 5 מהם שומרים על צמחונות.',p:[P('מה השכיחות היחסית באחוזים?',25)],h:'השבר הוא {[5/20]}. חשבו {5 : 20 · 100}.',s:'{5 : 20 · 100 = 25%}. זה רבע מהכיתה.'}},
+{t:'דיאגרמת עיגול',d:'העיגול מחולק ל־10 חלקים שווים. כל חלק הוא {10%}. שנו את החלקים.',
+ play(b){let a=5,c=3,T=200;const g=block(b),t=block(b),w=block(b,'stack'),s=block(b,'say'),nm=['ספורט','ציור','מחול'];
+  w.innerHTML=[0,1].map(i=>`<div class="step"><span>${nm[i]}</span><button type="button" data-a="${i}" aria-label="עוד ${nm[i]}">+</button><b></b><button type="button" data-d="${i}" aria-label="פחות ${nm[i]}">−</button></div>`).join('');
+  const up=()=>{const v=[a,c,10-a-c];g.innerHTML=pie(v.map((x,i)=>[nm[i],x*10]),{cut:10,max:270});t.innerHTML=table([['החוג',...nm],['באחוזים',...v.map(x=>`{${x*10}%}`)],['תלמידים',...v.map(x=>x*T/10)]]);w.querySelectorAll('b').forEach((x,i)=>x.textContent=v[i]);s.innerHTML=M(`<p>מחול הוא מה שנשאר: {100% − ${a*10}% − ${c*10}% = ${v[2]*10}%}</p><p>בספורט: {${a*10} · ${T} : 100 = ${a*T/10}} תלמידים</p>`)};
+  w.onclick=e=>{const x=e.target.dataset,k=x.a??x.d;if(k===undefined)return;const d=x.a!==undefined?1:-1;if(d>0&&a+c>=9)return;if(k==='0')a=Math.max(1,a+d);else c=Math.max(1,c+d);up()};choose(b,'כמה תלמידים בשכבה?',['50','100','200'],2,i=>{T=[50,100,200][i];up()});up()},
+ r:['כל העיגול הוא {100%}.','חלק חסר: מחסרים את כל השאר מ־{100%}.','מאחוזים לכמות: אחוזים · סך הכול ‏: 100'],
+ e:['בעיגול: {60%} אדום, {25%} כחול, והשאר צהוב.','צהוב: {100% − 60% − 25% = 15%}'],
+ c:{q:'בשכבה 100 תלמידים. {40%} בחרו בכדורגל, {50%} בשחייה, והשאר בטניס.',p:[P('איזה אחוז בחרו בטניס?',10),N('כמה תלמידים בחרו בשחייה?',50)],h:'לטניס: {100% − 40% − 50%}. לשחייה: {50%} מתוך 100.',s:'טניס: {100% − 40% − 50% = 10%}. שחייה: {50 · 100 : 100 = 50} תלמידים.'}},
+{t:'מי באמת טוב יותר?',d:'שני שחקנים זרקו לסל מספר שונה של פעמים. מי מדויק יותר? לחצו והשוו.',
+ play(b){const g=block(b),s=block(b,'say'),X=[['דן',18,30],['רון',8,10]],up=i=>{g.innerHTML=i?X.map(([n,a,t])=>`<p><b>${n}</b></p>`+strip(a*100/t,`${a} סלים`,`${t} זריקות`)).join(''):bars(['דן','רון'],[18,8],{yt:'מספר הסלים',step:2,top:20,h:190});s.innerHTML=M(i?'<p>דן: {18 : 30 · 100 = 60%}</p><p>רון: {8 : 10 · 100 = 80%}</p><p><b>רון מדויק יותר.</b></p>':'<p>דן קלע יותר סלים. אבל הוא גם זרק הרבה יותר פעמים!</p>')};choose(b,'לפי מה משווים?',['מספר הסלים','אחוז ההצלחה'],0,up);up(0)},
+ r:['השכיחות אומרת <b>כמה</b>.','השכיחות היחסית אומרת <b>איזה חלק</b> מהשלם.','כשהשלמים שונים, משווים באחוזים.'],
+ e:['נועה ענתה נכון על 12 שאלות מתוך 20: {60%}.','יעל ענתה נכון על 7 שאלות מתוך 10: {70%}.','יעל הצליחה יותר, למרות שענתה נכון על פחות שאלות.'],
+ c:{q:'בכיתה א׳ 10 מתוך 40 תלמידים מרכיבים משקפיים. בכיתה ב׳ 8 מתוך 20.',p:[P('אחוז המרכיבים בכיתה א׳:',25),P('אחוז המרכיבים בכיתה ב׳:',40)],h:'חלקו כל מספר במספר התלמידים של אותה כיתה, וכפלו ב־100.',s:'{10 : 40 · 100 = 25%}, {8 : 20 · 100 = 40%}. בכיתה ב׳ החלק גדול יותר.'}}];
+
+// רשימה שבה שכיח יחיד
+const raw=()=>{const s=mix([2,3,4,5,6,7,8,9]).slice(0,4),c=[4,2,2,1];return{s,c,a:mix(s.flatMap((x,i)=>Array(c[i]).fill(x)))}};
+const GEN=[
+()=>{const r=raw();return{k:0,t:'שכיחות',q:'שאלו 9 תלמידים כמה ספרים קראו. אלה התשובות:',f:list(r.a),p:[N(`כמה פעמים מופיע ${r.s[1]}?`,2),N(`מה השכיחות של ${r.s[0]}?`,4)],h:'השכיחות היא מספר הפעמים שהמספר מופיע. סמנו כל מספר שספרתם.',s:[`${r.s[1]} מופיע פעמיים.`,`${r.s[0]} מופיע 4 פעמים, לכן השכיחות שלו היא 4.`]}},
+()=>{const r=raw(),x=Math.max(...r.s),m=Math.min(...r.s);return{k:1,t:'שכיח וטווח',q:'לפניכם נתונים:',f:list(r.a),p:[N('המספר הגדול ביותר:',x),N('המספר הקטן ביותר:',m),N('הטווח:',x-m),N('השכיח:',r.s[0])],h:'הטווח: הגדול פחות הקטן. השכיח: המספר שמופיע הכי הרבה פעמים.',s:[`הטווח: {${x} − ${m} = ${x-m}}`,`השכיח הוא ${r.s[0]}. הוא מופיע 4 פעמים.`]}},
+()=>{const D=[['הנתון שמופיע הכי הרבה פעמים',0],['ההפרש בין הנתון הגדול לנתון הקטן',1],['מספר הפעמים שנתון מופיע',2],['החלק של הנתון מתוך כל הנתונים',3]],O=['שכיח','טווח','שכיחות','שכיחות יחסית'],d=mix(D).slice(0,2);return{k:1,t:'מכירים את המושגים',q:'התאימו לכל הסבר את המושג הנכון.',p:d.map(([t,a])=>Ch(t+':',O,a)),h:'שכיח הוא הנתון עצמו. שכיחות היא כמה פעמים. יחסית פירושה חלק מתוך השלם.',s:d.map(([t,a])=>`${t}: <b>${O[a]}</b>.`)}},
+()=>{const[o,a,e]=pickOf([[['{10–12}','{12–14}','{14–16}'],1,'ילד בן 12 מתאים גם לקבוצה הראשונה וגם לשנייה.'],[['{10–11}','{12–13}','{15–16}'],2,'לילד בן 14 אין קבוצה.'],[['{10–11}','{12–13}','{14–16}'],0,'לכל ילד בגיל 10 עד 16 יש קבוצה אחת בדיוק.']]);return{k:0,t:'ממיינים לקבוצות',q:`בחוג יש ילדים בגיל 10 עד 16. מיינו אותם לקבוצות גיל:`,f:`<ul class="chips">${o.map(x=>`<li>${M(x)}</li>`).join('')}</ul>`,p:[Ch('האם המיון טוב?',['כן, לכל ילד יש קבוצה אחת בדיוק','לא, יש גיל שמתאים לשתי קבוצות','לא, יש גיל שאין לו קבוצה'],a)],h:'עברו על כל הגילים מ־10 עד 16. לאיזו קבוצה מתאים כל גיל?',s:[e]}},
+()=>{const v=[rnd(2,4),rnd(6,8),rnd(3,5),rnd(1,2)];return{k:2,t:'קוראים דיאגרמת עמודות',q:'הדיאגרמה מציגה משפחות בבניין לפי מספר הילדים.',f:bars([1,2,3,4],v,{xt:'מספר הילדים',yt:'מספר המשפחות',top:8}),p:[N('לכמה משפחות יש 3 ילדים?',v[2]),N('מה מספר הילדים השכיח?',2),N('כמה משפחות גרות בבניין?',sum(v))],h:'גובה העמודה הוא מספר המשפחות. לסך הכול מחברים את כל העמודות.',s:[`מעל 3 יש עמודה בגובה ${v[2]}.`,'העמודה הגבוהה ביותר היא של 2 ילדים.',`{${v.join(' + ')} = ${sum(v)}}`]}},
+()=>{const v=[rnd(4,6)*10,rnd(2,3)*10,10,rnd(1,3)*10];return{k:2,t:'שמים לב לקפיצות',q:'כל תלמיד בחר ענף ספורט אחד. הקפיצות בציר הן של 10.',f:bars(['כדורגל','כדורסל','טניס','שחייה'],v,{yt:'מספר התלמידים',step:10,top:60}),p:[N('כמה בחרו בכדורסל?',v[1]),N('כמה תלמידים יותר בחרו בכדורגל מאשר בטניס?',v[0]-10)],h:'לשאלה "כמה יותר" מחסרים: כדורגל פחות טניס.',s:[`כדורסל: ${v[1]}.`,`{${v[0]} − 10 = ${v[0]-10}}`]}},
+()=>{const v=mix([2,5,7,4,3]).slice(0,4),c=[70,80,90,100];return{k:2,t:'מדיאגרמה לטבלה',q:'השלימו את טבלת השכיחויות לפי הדיאגרמה.',f:bars(c,v,{xt:'הציון',yt:'מספר התלמידים',top:8}),p:[...c.map((x,i)=>N(`השכיחות של ${x}:`,v[i])),N('סך הכול:',sum(v))],h:'מצאו כל ציון למטה, ועלו עד ראש העמודה שלו.',s:[c.map((x,i)=>`${x}: ${v[i]}`).join(', ')+'.',`{${v.join(' + ')} = ${sum(v)}}`]}},
+()=>{const C=['כלב','חתול','דג'],v=pickOf([[4,2,6],[6,1,3],[2,5,3],[3,6,1]]),w=[v,[v[1],v[0],v[2]],[v[0],v[2],v[1]],[v[2],v[1],v[0]]],o=mix([0,1,2,3]);return{k:2,t:'איזו דיאגרמה מתאימה?',q:'הנתונים בטבלה:',f:table([['החיה',...C],['שכיחות',...v]]),p:[Ch('בחרו את הדיאגרמה שמתאימה לטבלה:',o.map(i=>bars(C,w[i],{top:6,max:260,f:2,h:260})),o.indexOf(0),1)],h:'התחילו מכלב. באיזו דיאגרמה גובה העמודה של כלב מתאים לטבלה? אחר כך בדקו את חתול ואת דג.',s:[`כלב ${v[0]}, חתול ${v[1]}, דג ${v[2]}.`]}},
+()=>{const T=pickOf([10,20,50]),p=pickOf([[40,30,20,10],[50,20,20,10],[30,40,10,20]]),v=p.map(x=>x*T/100),C=['תפוח','בננה','ענבים','תות'],i=rnd(0,1),j=2;return{k:3,t:'שכיחות יחסית',q:`${T} תלמידים בחרו פרי אהוב.`,f:table([['הפרי',...C],['שכיחות',...v]]),p:[P(`השכיחות היחסית של ${C[i]}:`,p[i]),P(`השכיחות היחסית של ${C[j]}:`,p[j])],h:`חלקו כל שכיחות ב־${T}, וכפלו ב־100.`,s:[`${C[i]}: {${v[i]} : ${T} · 100 = ${p[i]}%}`,`${C[j]}: {${v[j]} : ${T} · 100 = ${p[j]}%}`]}},
+()=>{const p=pickOf([[50,25,15,10],[40,30,20,10],[45,25,20,10],[35,30,20,15]]),C=['ספורט','מחשבים','ציור','מחול'],i=rnd(1,3);return{k:4,t:'האחוז החסר',q:`הדיאגרמה מציגה את החוגים בשכבה. האחוז של ${C[i]} חסר.`,f:pie(p.map((x,j)=>[C[j],x,j===i?'?':x+'%'])),p:[P(`אחוז המשתתפים בחוג ${C[i]}:`,p[i]),Ch('מה החוג השכיח?',C,0)],h:'כל העיגול הוא {100%}. מחסרים את שלושת האחוזים הידועים.',s:[`{100% − ${p.filter((_,j)=>j!==i).map(x=>x+'%').join(' − ')} = ${p[i]}%}`,'החלק הגדול ביותר הוא ספורט.']}},
+()=>{const p=pickOf([[50,30,20],[60,30,10],[40,35,25]]),T=pickOf([100,200]),C=['אדום','כחול','צהוב'];return{k:4,t:'מאחוזים למספרים',q:`שאלו ${T} תלמידים מה הצבע האהוב עליהם.`,f:pie(p.map((x,j)=>[C[j],x])),p:[N('כמה תלמידים בחרו באדום?',p[0]*T/100),N('כמה תלמידים בחרו בצהוב?',p[2]*T/100)],h:`כופלים את האחוז ב־${T} ומחלקים ב־100.`,s:[`אדום: {${p[0]} · ${T} : 100 = ${p[0]*T/100}}`,`צהוב: {${p[2]} · ${T} : 100 = ${p[2]*T/100}}`]}},
+()=>{const[a,A,b,B]=pickOf([[12,20,7,10],[15,30,8,10],[14,20,8,10],[20,50,12,20]]),p=a*100/A,q=b*100/B;return{k:5,t:'השוואה הוגנת',q:`עידו זרק ${A} פעמים וקלע ${a} סלים. נועם זרק ${B} פעמים וקלע ${b} סלים.`,f:table([['','עידו','נועם'],['זריקות (השלם)',A,B],['סלים (החלק)',a,b]]),p:[P('אחוז ההצלחה של עידו:',p),P('אחוז ההצלחה של נועם:',q),Ch('אחוז ההצלחה של מי גבוה יותר?',['עידו','נועם'],1)],h:'מחלקים את הסלים במספר הזריקות של אותו שחקן, וכופלים ב־100.',s:[`עידו: {${a} : ${A} · 100 = ${p}%}`,`נועם: {${b} : ${B} · 100 = ${q}%}`,'עידו קלע יותר סלים, אבל אחוז ההצלחה של נועם גבוה יותר.']}}
+];
+topic(LEARN,GEN);
+}
+</script>
+<script src="../notes.js?v=1"></script>
+</body>
+</html>

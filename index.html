@@ -140,9 +140,11 @@ input:disabled,button:disabled{opacity:1;cursor:default;color:var(--ink);-webkit
 <script>
 'use strict';
 /* ---------- הנושאים שהתלמידים רואים. נושא סגור לא נמצא באתר בכלל ---------- */
-const CLASSES=[{id:'8',t:'כיתה ח׳',c:'ח׳'},{id:'9',t:'כיתה ט׳',c:'ט׳',head:'לקראת המבחן'}];
+const CLASSES=[{id:'8',t:'כיתה ח׳',c:'ח׳',head:'לקראת המבחן'},{id:'9',t:'כיתה ט׳',c:'ט׳',head:'לקראת המבחן'}];
 // g היא הכיתה שהנושא שייך אליה
 const UNITS=[
+ {g:'8',id:'percent',url:'grade8/percent.html',t:'אחוזים',d:'לימוד ב־6 צעדים, ו־11 שאלות תרגול',i:'<path d="M14 34L38 6"/><circle class="a" cx="15" cy="11" r="6"/><circle class="a" cx="37" cy="29" r="6"/>'},
+ {g:'8',id:'data',url:'grade8/data.html',t:'סטטיסטיקה',d:'איסוף וארגון נתונים: לימוד ב־6 צעדים, ו־12 שאלות תרגול',i:'<path d="M5 35h42"/><path class="f" d="M9 35V21h8v14zM22 35V7h8v28zM35 35V15h8v20z"/>'},
  {g:'9',id:'parabola',t:'פרבולה',d:'לימוד, תרגול ומבחן תרגול',i:'<path d="M4 27h44"/><path class="a" d="M10 5Q26 61 42 5"/>'},
  {g:'9',id:'triangle',url:'triangle/index.html',t:'משולש 30-60-90',d:'המשפט והמשפט ההפוך, הוכחות ותרגול',i:'<path class="f" d="M5 33h42V9z"/><path class="a" d="M47 9v24"/>'}];
 const TOPICS=[];

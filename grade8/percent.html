@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אחוזים – כיתה ח׳</title>
+<style>
+:root{--ink:#14284B;--soft:#51617F;--paper:#F4F8FC;--grid:#DDE8F3;--line:#C9D6E5;--blue:#1F4FD8;--sun:#FFC94D;--fire:#C9480A;--ok:#0B7150;--okbg:#E3F5EE;--bad:#B3204D;--badbg:#FCE9EF;--hint:#FFF5DA}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 19px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+main{max-width:1060px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;line-height:1.15}h2{font-size:24px;line-height:1.3}h3{font-size:19px;line-height:1.35}
+h2:focus{outline:none}
+.home{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--blue);text-decoration:none}
+.lead{color:var(--soft);margin-top:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;min-height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:600;padding:4px 12px}
+.tabs{display:flex;gap:6px;margin:16px 0}
+.tabs button{flex:1}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:18px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.stack{display:grid;gap:14px;align-content:start}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.92em;margin:0 .12em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:2px solid currentColor}
+svg{display:block;width:100%;height:auto;margin:0 auto;direction:ltr}
+.steps{display:flex;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.steps li{flex:1;max-width:64px}
+.steps button{width:100%;padding:0;font-weight:700}
+.steps .seen{background:var(--okbg);border-color:var(--ok)}
+.steps [aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+label{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+output{direction:ltr;font-weight:700}
+input[type=range]{width:100%;height:44px;direction:ltr;accent-color:var(--blue);margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{flex:1 1 auto;min-width:58px}
+.pick button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.say{font-size:20px;line-height:1.75}
+.say p+p{margin-top:2px}
+.law{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px}
+.law h3{color:var(--sun)}
+.ex{background:var(--hint);border-radius:12px;padding:14px 16px}
+.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.row{display:flex;gap:8px}.row button{flex:1}
+button:disabled{opacity:.45;cursor:default}
+table{border-collapse:collapse;width:100%;font-size:18px;background:#fff}
+th,td{border:2px solid var(--line);padding:6px 4px;text-align:center}
+th{background:#EAF1F8;font-weight:700}
+td.hot,th.hot{background:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{border:2px solid var(--line);border-radius:8px;padding:2px 10px;background:#fff}
+.chips .done{color:var(--soft);text-decoration:line-through;background:var(--paper)}
+.chips .now,.chips .hot{background:var(--sun);border-color:var(--ink);font-weight:700;color:var(--ink);text-decoration:none}
+.step{display:grid;grid-template-columns:1fr 48px 34px 48px;gap:6px;align-items:center;font-weight:600}
+.step button{padding:0;font-size:24px;line-height:1}.step b{text-align:center}
+.msg{border-radius:12px;padding:12px 14px;background:var(--hint)}
+.msg>b{font-size:20px}
+.msg.ok{background:var(--okbg)}.msg.no{background:var(--badbg)}
+.msg.ok>b{color:var(--ok)}.msg.no>b{color:var(--bad)}
+#prac{max-width:660px;margin:0 auto}
+.dots{display:flex;gap:4px;margin-bottom:14px}
+.dots i{flex:1;height:10px;border-radius:5px;background:#fff;border:2px solid var(--line)}
+.dots .p2{background:var(--ok);border-color:var(--ok)}.dots .p1{background:var(--sun);border-color:var(--sun)}.dots .p0{background:var(--bad);border-color:var(--bad)}.dots .cur{border-color:var(--ink)}
+.num{font-size:16px;font-weight:700;color:var(--soft)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 96px 62px;gap:4px 8px;align-items:center}
+.f label{display:block}
+.f input{width:96px;height:50px;border:2px solid var(--soft);border-radius:10px;text-align:center;direction:ltr;font-size:21px;font-weight:700;background:#fff}
+.f .u{font-size:17px;color:var(--soft)}
+.f.good input,.good [aria-checked=true]{border-color:var(--ok);background:var(--okbg)}
+.f.bad input,.bad [aria-checked=true]{border-color:var(--bad);background:var(--badbg)}
+.opts{display:grid;gap:8px}.opts p{font-weight:600}
+.opts button{text-align:start;font-weight:400;padding:8px 14px}
+.opts [aria-checked=true]{border-color:var(--blue);background:#E9EFFE;font-weight:700}
+.opts.pics{grid-template-columns:1fr 1fr}.opts.pics p{grid-column:1/-1}
+.big{font-size:60px;line-height:1.1;font-weight:700}
+.fill td[data-i]{padding:4px}
+.fill input{width:100%;max-width:110px;height:48px;border:2px solid var(--soft);border-radius:10px;text-align:center;direction:ltr;font-size:21px;font-weight:700;background:#fff}
+.fill .good input{border-color:var(--ok);background:var(--okbg)}.fill .bad input{border-color:var(--bad);background:var(--badbg)}
+.xb{margin-top:8px;width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../index.html#/8">לנושאי כיתה ח׳</a>
+<h1>אחוזים</h1>
+<p class="lead">לומדים צעד אחר צעד, ואז מתרגלים. אפשר להשתמש במחשבון.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-learn" aria-controls="learn" aria-selected="true">לימוד</button><button role="tab" id="t-prac" aria-controls="prac" aria-selected="false">תרגול</button></div>
+<section id="learn" role="tabpanel" aria-labelledby="t-learn"></section>
+<section id="prac" role="tabpanel" aria-labelledby="t-prac" hidden></section>
+<noscript>כדי להשתמש בדף צריך להפעיל JavaScript בדפדפן.</noscript>
+</main>
+<script>
+'use strict';
+/* ---------- כלים משותפים לשני הנושאים של כיתה ח' ---------- */
+const $=id=>document.getElementById(id);
+// טקסט בתוך {סוגריים מסולסלים} הוא ביטוי מתמטי משמאל לימין. [3/5] בתוכו הוא שבר.
+const M=s=>s.replace(/\{([^}]*)\}/g,(_,t)=>'<bdi class="m" dir="ltr">'+t.replace(/\[([^\]/]*)\/([^\]]*)\]/g,'<span class="fr"><i>$1</i><i>$2</i></span>')+'</bdi>');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pickOf=a=>a[rnd(0,a.length-1)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const n2=v=>''+Math.round(v*100)/100,sum=a=>a.reduce((s,v)=>s+v,0);
+const INK='#14284B',SUN='#FFC94D',BLUE='#1F4FD8',LINE='#C9D6E5';
+const PAL=[[INK,'#fff'],[SUN,INK],[BLUE,'#fff'],['#DDE8F3',INK]];
+
+/* ---------- סרטוטים ---------- */
+const svg=(w,h,label,g,max=460)=>`<svg viewBox="0 0 ${w} ${h}" style="max-width:${max}px" role="img" aria-label="${label}" font-family="Segoe UI,Arial,sans-serif">${g}</svg>`;
+const tx=(x,y,t,{z=16,a='middle',c=INK,b=0}={})=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}"${b?' font-weight="700"':''}>${t}</text>`;
+function hundred(p,max=300){let g='';for(let i=0;i<100;i++)g+=`<rect x="${i%10*30+2}" y="${Math.floor(i/10)*30+2}" width="28" height="28" rx="4" fill="${i<p?SUN:'#fff'}" stroke="${i<p?INK:LINE}" stroke-width="1.5"/>`;return svg(302,302,`100 משבצות, ${p} מהן צבועות`,g,max)}
+// פס: החלק מתוך השלם
+const he=t=>/[א-ת]/.test(t)?'⁧'+t+'⁩':t;
+function strip(p,part,whole,max=460){part=he(''+part);whole=he(''+whole);const w=440*p/100;return svg(448,92,`החלק הוא ${p} אחוזים מתוך השלם`,`<rect x="4" y="4" width="440" height="54" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/><rect x="4" y="4" width="${w}" height="54" rx="8" fill="${SUN}" stroke="${INK}" stroke-width="2"/>${tx(4+w/2,27,n2(p)+'%',{z:17,b:1})}${tx(4+w/2,49,part,{z:17})}${tx(4,82,'0',{a:'start'})}${tx(444,82,'100% = '+whole,{a:'end',b:1})}`,max)}
+function bars(cats,vals,{xt='',yt='',step=1,top,max=460,hi=-1,h=230,f=1}={}){top=top||Math.ceil((Math.max(...vals)+.01)/step)*step;const L=30+10*f,R=430,T=30,B=T+h,s=(R-L)/cats.length;let g=tx(6,16,yt,{a:'start',z:15,b:1});
+ for(let v=0;v<=top;v+=step){const y=B-h*v/top;g+=`<path d="M${L} ${y}H${R}" stroke="${v?LINE:INK}" stroke-width="${v?1.2:2}"/>`+tx(L-8,y+5*f,v,{a:'end',z:16*f})}
+ cats.forEach((c,i)=>{const x=L+s*(i+.5),bw=Math.min(s*.56,58),y=B-h*vals[i]/top;g+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${B-y}" fill="${i===hi?SUN:'#8FB0E8'}" stroke="${INK}" stroke-width="2"/>`+tx(x,B+5+17*f,c,{z:17*f})});
+ return svg(440,B+(xt?50:14+18*f),'דיאגרמת עמודות: '+(xt||yt),g+(xt?tx((L+R)/2,B+44,xt,{z:15,b:1}):''),max)}
+function pie(parts,{max=300,cut=0}={}){const c=150,r=146,P=d=>{const a=(d*3.6-90)*Math.PI/180;return[a,c+r*Math.cos(a),c+r*Math.sin(a)]};let a=0,g='';
+ parts.forEach(([name,p,lab],i)=>{const[,x,y]=P(a),[,X,Y]=P(a+p),m=P(a+p/2)[0],q=p<15?.74:.6,u=c+r*q*Math.cos(m),v=c+r*q*Math.sin(m),C=PAL[i];
+  g+=`<path d="M${c} ${c}L${x} ${y}A${r} ${r} 0 ${p>50?1:0} 1 ${X} ${Y}Z" fill="${C[0]}" stroke="#fff" stroke-width="3"/>`+tx(u,v-2,name,{z:17,c:C[1],b:1})+tx(u,v+18,lab??p+'%',{z:17,c:C[1]});a+=p});
+ if(cut)for(let i=0;i<cut;i++){const[,x,y]=P(i*100/cut);g+=`<path d="M${c} ${c}L${x} ${y}" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>`}
+ return svg(300,300,'דיאגרמת עיגול',g,max)}
+const table=rows=>`<table>${rows.map(r=>'<tr>'+r.map((c,j)=>j?`<td>${M(''+c)}</td>`:`<th>${M(''+c)}</th>`).join('')+'</tr>').join('')}</table>`;
+
+/* ---------- פקדים ---------- */
+function slider(box,label,min,max,step,val,unit,fn){const d=document.createElement('div'),id='r'+Math.random().toString(36).slice(2);d.innerHTML=`<label for="${id}"><span>${label}</span><output></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+ const i=d.querySelector('input'),o=d.querySelector('output'),up=()=>{o.textContent=i.value+unit;fn(+i.value)};i.oninput=up;box.append(d);o.textContent=val+unit;return i}
+function choose(box,label,items,sel,fn){const d=document.createElement('div');d.innerHTML=`<p style="font-weight:600;margin-bottom:4px">${label}</p><div class="pick" role="group" aria-label="${label}">${items.map((t,i)=>`<button type="button" aria-pressed="${i===sel}">${M(t)}</button>`).join('')}</div>`;
+ const b=[...d.querySelectorAll('button')];b.forEach((x,i)=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',x===y));fn(i)});box.append(d)}
+const block=(box,cls='')=>{const d=document.createElement('div');d.className=cls;box.append(d);return d};
+
+/* ---------- סעיפים ובדיקה ---------- */
+const N=(l,a,u='')=>({l,a,u}),P=(l,a)=>N(l,a,'%'),Ch=(l,o,a,pics)=>({l,o,a,pics});
+const plain=s=>s.replace(/<[^>]*>/g,'').replace(/\[([^\]/]*)\/([^\]]*)\]/g,'$1/$2').replace(/[{}]/g,'');
+const cellIn=(p,i,k)=>`<td data-i="${i}"><input id="${k}${i}" inputmode="decimal" autocomplete="off" autocapitalize="off" aria-label="${p.l}"></td>`;
+const partsHTML=(ps,k)=>ps.map((p,i)=>p.cell?(i?'':`<div><table class="fill"><tr><td></td><th>אחוזים</th><th>${p.cell.u}</th></tr><tr><th>${p.cell.la}</th>${cellIn(ps[0],0,k)}${cellIn(ps[1],1,k)}</tr><tr><th>${p.cell.lb}</th>${cellIn(ps[2],2,k)}${cellIn(ps[3],3,k)}</tr></table><button type="button" class="xb">${M('לכתוב {x} בתא שבחרתי')}</button></div>`):p.o?`<div class="opts${p.pics?' pics':''}" role="radiogroup" aria-label="${plain(p.l)}" data-i="${i}"><p>${M(p.l)}</p>${p.o.map((o,j)=>`<button type="button" role="radio" aria-checked="false" data-j="${j}">${M(o)}</button>`).join('')}</div>`
+ :`<div class="f" data-i="${i}"><label for="${k}${i}">${M(p.l)}</label><input id="${k}${i}" inputmode="decimal" autocomplete="off"><span class="u">${p.u}</span></div>`).join('');
+const wire=r=>{const C=[...r.querySelectorAll('.fill input')];let cur=C[0];C.forEach(c=>c.onfocus=()=>cur=c);const xb=r.querySelector('.xb');if(xb)xb.onclick=()=>{if(!cur.disabled){cur.value='x';cur.parentNode.classList.remove('good','bad')}};
+ r.querySelectorAll('[role=radio]').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('[role=radio]').forEach(c=>c.setAttribute('aria-checked',c===b));b.parentNode.classList.remove('good','bad')})};
+function grade(r,ps){const els=[...r.querySelectorAll('[data-i]')],got=els.map((el,i)=>{if(ps[i].o){const c=el.querySelector('[aria-checked=true]');return c?+c.dataset.j:null}const v=el.querySelector('input').value.replace(/[%₪\s]/g,'').replace(',','.');if(ps[i].cell&&/^[xX×ס]$/.test(v))return'x';return v===''||isNaN(v)?null:+v});
+ if(got.includes(null))return null;let all=true;els.forEach((el,i)=>{const ok=ps[i].a==='x'||got[i]==='x'?got[i]===ps[i].a:Math.abs(got[i]-ps[i].a)<.006;all=all&&ok;el.classList.toggle('good',ok);el.classList.toggle('bad',!ok)});return all}
+const lock=r=>r.querySelectorAll('[data-i] input,[data-i] button').forEach(x=>{x.disabled=true;x.style.opacity=1});
+const FILL='<div class="msg">השלימו את כל התשובות, ואז לחצו על בדיקה.</div>';
+
+/* ---------- עמוד נושא: לימוד ותרגול ---------- */
+function topic(LEARN,GEN){
+ const tabs=[$('t-learn'),$('t-prac')],show=i=>tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1;$(t.id.slice(2)).hidden=i!==j});
+ tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(/Arrow(Left|Right)/.test(e.key)){show(1-i);tabs[1-i].focus()}}});
+ const L=$('learn'),seen=new Set;let back=false;
+ function learn(i,focus=true){const s=LEARN[i],last=i===LEARN.length-1;seen.add(i);
+  L.innerHTML=`<ol class="steps" role="tablist" aria-label="שלבי הלימוד">${LEARN.map((x,j)=>`<li role="presentation"><button type="button" role="tab" aria-selected="${j===i}" data-g="${j}" aria-label="שלב ${j+1}: ${x.t}" ${j===i?'aria-current="step"':''} class="${seen.has(j)?'seen':''}">${j+1}</button></li>`).join('')}</ol>
+  <div class="two"><div class="card stack"><h2 tabindex="-1">${s.t}</h2><p>${M(s.d)}</p><div class="stack" id="play"></div></div>
+  <div class="stack"><div class="law"><h3>לזכור</h3>${s.r.map(x=>`<p>${M(x)}</p>`).join('')}</div>
+  <div class="ex"><h3>דוגמה פתורה</h3>${s.e.map(x=>`<p>${M(x)}</p>`).join('')}</div>
+  <form class="card stack" novalidate><h3>עכשיו אתם</h3>${s.c.q?`<p>${M(s.c.q)}</p>`:''}${partsHTML(s.c.p,'c')}<div aria-live="polite" id="cf"></div><button>בדיקה</button></form>
+  <div class="row">${back?'<button type="button" class="main" id="ret">חזרה לשאלה</button>':`${i?'<button type="button" id="pv">הקודם</button>':''}<button type="button" class="main" id="nx">${last?'לתרגול':'לשלב הבא'}</button>`}</div></div></div>`;
+  s.play($('play'));const f=L.querySelector('form');wire(f);let tries=0;
+  f.onsubmit=e=>{e.preventDefault();const ok=grade(f,s.c.p);if(ok!==null&&!ok)tries++;$('cf').innerHTML=ok===null?FILL:ok?`<div class="msg ok"><b>נכון!</b><p>${M(s.c.s)}</p></div>`:`<div class="msg no"><b>עוד לא</b><p>${M(tries>1?s.c.s:s.c.h)}</p></div>`};
+  L.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>learn(+b.dataset.g));
+  if(back)$('ret').onclick=()=>{back=false;show(1);learn(i,false)};else{if(i)$('pv').onclick=()=>learn(i-1);$('nx').onclick=()=>{if(last){show(1);scrollTo(0,0)}else learn(i+1)}}
+  if(focus){L.querySelector('h2').focus({preventScroll:true});L.scrollIntoView({block:'start'})}}
+ learn(0,false);
+
+ const pr=$('prac');let qs,qi,res,tries,hinted;
+ const start=f=>{qs=GEN.map(g=>g());qi=0;res=[];ask(f)};
+ const steps=a=>a.map(x=>`<p>${M(x)}</p>`).join('');
+ function ask(focus){const q=qs[qi];tries=0;hinted=false;
+  pr.innerHTML=`<div class="dots" aria-hidden="true">${qs.map((_,i)=>`<i class="${i in res?'p'+res[i]:i===qi?'cur':''}"></i>`).join('')}</div>
+  <form class="card stack" novalidate><div><p class="num" id="q-num">שאלה ${qi+1} מתוך ${qs.length}</p><h2 tabindex="-1">${q.t}</h2></div><p>${M(q.q)}</p>${q.f||''}${partsHTML(q.p,'q')}
+  <div id="fb" aria-live="polite"></div><div class="row"><button type="button" id="hb">רמז</button><button type="button" id="ln">להסבר</button><button class="main" id="go">בדיקה</button></div></form>`;
+  wire(pr);$('hb').onclick=()=>{hinted=true;$('fb').innerHTML=`<div class="msg"><b>רמז</b><p>${M(q.h)}</p></div>`};
+  $('ln').onclick=()=>{hinted=true;back=true;show(0);learn(q.k)};
+  pr.querySelector('form').onsubmit=e=>{e.preventDefault();qi in res?next():check()};
+  if(focus){pr.querySelector('h2').focus({preventScroll:true});pr.scrollIntoView({block:'start'})}}
+ function check(){const q=qs[qi],ok=grade(pr,q.p);if(ok===null){$('fb').innerHTML=FILL;return}tries++;
+  if(!ok&&tries<2){$('fb').innerHTML=`<div class="msg no"><b>עוד לא</b><p>מה שמסומן באדום עוד לא נכון. נסו שוב.</p><p>${M(q.h)}</p></div>`;return}
+  res[qi]=ok?(tries===1&&!hinted?2:1):0;$('fb').innerHTML=`<div class="msg ${ok?'ok':'no'}"><b>${ok?'נכון!':'ככה פותרים:'}</b>${steps(q.s)}</div>`;
+  lock(pr);$('hb').hidden=$('ln').hidden=true;$('go').textContent=qi<qs.length-1?'לשאלה הבאה':'לסיכום';$('go').focus()}
+ function next(){if(++qi<qs.length){ask(true);return}
+  const c=v=>res.filter(r=>r===v).length,again=[...new Set(qs.filter((_,i)=>res[i]===0).map(q=>q.k))];
+  pr.innerHTML=`<div class="card stack"><h2 tabindex="-1">סיימתם!</h2><p class="big"><bdi dir="ltr">${c(2)+c(1)} / ${qs.length}</bdi></p><p>לבד, בניסיון הראשון: ${c(2)}. עם עזרה או בניסיון השני: ${c(1)}.</p>${again.length?`<p>כדאי לחזור על ההסברים האלה:</p><div class="stack">${again.map(k=>`<button type="button" data-k="${k}">${LEARN[k].t}</button>`).join('')}</div>`:'<p>פתרתם נכון את כל השאלות. כל הכבוד!</p>'}<button type="button" class="main" id="again">תרגול חדש עם מספרים אחרים</button></div>`;
+  pr.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{show(0);learn(+b.dataset.k)});$('again').onclick=()=>start(true);pr.querySelector('h2').focus()}
+ start(false);show(location.hash==='#practice'?1:0);
+}
+</script>
+<script>
+{
+'use strict';
+const NIS='ש״ח';
+const NEW=['מחיר חדש','מחיר מקורי'];
+const xx=v=>v==='x'?'<b>{x}</b>':v;
+// טבלת התאמה: אחוז החלק, כמות החלק, כמות השלם. הגודל החסר הוא 'x'
+const tab=(p,a,W,u,[la,lb]=['החלק','השלם'])=>`<table><tr><td></td><th>אחוזים</th><th>${u}</th></tr><tr><th>${la}</th><td>${M(''+xx(p))}</td><td>${M(''+xx(a))}</td></tr><tr><th>${lb}</th><td>100</td><td>${M(''+xx(W))}</td></tr></table>`;
+// אותה טבלה למילוי
+const cells=(p,a,W,u,[la,lb]=['החלק','השלם'])=>[[p,la+', אחוזים'],[a,la+', '+u],[100,lb+', אחוזים'],[W,lb+', '+u]].map(([v,l])=>({l,a:v,cell:{u,la,lb}}));
+const X=a=>N('כמה שווה {x}?',a);
+// פרופורציה לפי עמודות הטבלה, ופתרון
+const solve=(p,a,W)=>{const[c,l,r]=a==='x'?[100,p,W]:W==='x'?[p,100,a]:[W,100,a],x=n2(l*r/c);return{x:+x,L:[`{[${p}/100] = [${a}/${W}]}`,`{${c} · x = ${l} · ${r}}`,`{${c} · x = ${n2(l*r)}}`,`{x = ${n2(l*r)} : ${c} = ${x}}`]}};
+const LEARN=[
+{t:'מה זה אחוז?',d:'בריבוע יש 100 משבצות. כל משבצת היא אחוז אחד. הזיזו את הסמן.',
+ play(b){const g=block(b);const s=block(b,'say');const up=p=>{g.innerHTML=hundred(p);s.innerHTML=M(`<p>צבועות ${p} משבצות מתוך 100.</p><p>{${p}% = [${p}/100] = ${n2(p/100)}}</p>${p===50?'<p><b>זה בדיוק חצי.</b></p>':p===25?'<p><b>זה בדיוק רבע.</b></p>':p===100?'<p><b>זה השלם כולו.</b></p>':''}`)};slider(b,'כמה משבצות לצבוע?',1,100,1,37,'',up);up(37)},
+ r:['אחוז אחד הוא מאית: {1% = [1/100]}.','השלם כולו הוא תמיד {100%}.','{50%} הם חצי. {25%} הם רבע.'],
+ e:['כתבו {[7/100]} באחוזים.','המכנה הוא 100, לכן התשובה היא {7%}.'],
+ c:{q:'כתבו {[63/100]} באחוזים.',p:[P('התשובה:',63)],h:'המכנה הוא 100. הסתכלו על המונה.',s:'{[63/100] = 63%}'}},
+{t:'משבר לאחוזים',d:'מה עושים כשהמכנה הוא לא 100? בחרו שבר וראו.',
+ play(b){const F=[[1,2],[1,4],[3,4],[1,5],[2,5],[1,10],[3,20]],g=block(b),s=block(b,'say'),up=i=>{const[a,c]=F[i];g.innerHTML=strip(a*100/c,`${a} מתוך ${c}`,`${c} מתוך ${c}`);s.innerHTML=M(`<p>מחלקים: {${a} : ${c} = ${n2(a/c)}}</p><p>כופלים ב־100: {${n2(a/c)} · 100 = ${a*100/c}}</p><p>לכן {[${a}/${c}] = ${a*100/c}%}</p>`)};choose(b,'בחרו שבר:',F.map(([a,c])=>`{[${a}/${c}]}`),4,up);up(4)},
+ r:['מחלקים את המונה במכנה, וכופלים ב־100.'],
+ e:['כתבו {[8/20]} באחוזים.','{8 : 20 = 0.4}','{0.4 · 100 = 40%}'],
+ c:{q:'כתבו {[3/10]} באחוזים.',p:[P('התשובה:',30)],h:'חשבו: {3 : 10}. אחר כך כפלו ב־100.',s:'{3 : 10 · 100 = 30%}'}},
+{t:'בונים טבלה ושמים x',d:'בכל שאלת אחוזים ממלאים טבלה. במקום המספר שלא יודעים כותבים {x}. בחרו שאלה.',
+ play(b){const C=[['בכיתה 40 תלמידים. {30%} מהם בנות. כמה בנות בכיתה?',30,'x',40,'לא יודעים כמה בנות יש. זה <b>החלק</b>, בעמודת הכמות.'],['בכיתה 40 תלמידים. 12 מהם בנות. איזה אחוז הן הבנות?','x',12,40,'לא יודעים את <b>האחוז</b> של הבנות.'],['{30%} מתלמידי הכיתה הם בנות. יש 12 בנות. כמה תלמידים בכיתה?',30,12,'x','לא יודעים כמה תלמידים בכל הכיתה. זה <b>השלם</b>.']],q=block(b,'say'),t=block(b),s=block(b,'say'),up=i=>{const[c,p,a,W,e]=C[i];q.innerHTML=`<p>${M(c)}</p>`;t.innerHTML=tab(p,a,W,'תלמידים');s.innerHTML=M(`<p>${e}</p><p>שם כותבים {x}.</p>`)};choose(b,'מה חסר?',['החלק','האחוז','השלם'],0,up);up(0)},
+ r:['בשורה של השלם, בעמודת האחוזים, כותבים תמיד 100.','החלק והאחוז שלו נמצאים באותה שורה.','במקום המספר החסר כותבים {x}.'],
+ e:['באולם 80 כיסאות. {25%} מהם תפוסים. כמה כיסאות תפוסים?',tab(25,'x',80,'כיסאות')],
+ c:{q:'בבית ספר 300 תלמידים. {40%} מהם מגיעים בהסעה. כמה תלמידים מגיעים בהסעה? מלאו את הטבלה.',p:cells(40,'x',300,'תלמידים'),h:'השלם הוא 300, וזה {100%}. מה לא יודעים? שם כותבים {x}.',s:'{40%} ו־{x} בשורה של החלק. 100 ו־300 בשורה של השלם.'}},
+{t:'כותבים פרופורציה ומוצאים את x',d:'כל עמודה בטבלה היא שבר: החלק למעלה, השלם למטה. שני השברים שווים. בחרו שאלה ולחצו על "השלב הבא".',
+ play(b){const C=[['כמה הם {30%} מתוך 200?',30,'x',200],['12 תלמידים מתוך 40. איזה אחוז הם?','x',12,40],['{20%} מהכרטיסים הם 14 כרטיסים. כמה כרטיסים יש?',20,14,'x']];let i=0,n=1;const q=block(b,'say'),t=block(b),s=block(b,'say'),w=block(b,'row'),T=['הפרופורציה לפי הטבלה:','כופלים באלכסון:','','מחלקים ומוצאים את {x}:'];w.innerHTML='<button type="button" class="main">השלב הבא</button><button type="button">מהתחלה</button>';
+  const up=()=>{const[c,p,a,W]=C[i],L=solve(p,a,W).L;q.innerHTML=`<p>${M(c)}</p>`;t.innerHTML=tab(p,a,W,'כמות');s.innerHTML=L.slice(0,n-1).map((x,j)=>(T[j]?`<p><b>${M(T[j])}</b></p>`:'')+`<p>${M(x)}</p>`).join('')||'<p>הטבלה מלאה. עכשיו כותבים פרופורציה.</p>';w.firstChild.disabled=n>L.length};
+  w.firstChild.onclick=()=>{n++;up()};w.lastChild.onclick=()=>{n=1;up()};choose(b,'בחרו שאלה:',['חסר החלק','חסר האחוז','חסר השלם'],0,j=>{i=j;n=1;up()});up()},
+ r:['1. ממלאים טבלה עם {x}.','2. כותבים פרופורציה: עמודת האחוזים = עמודת הכמות.','3. כופלים באלכסון ומוצאים את {x}.','הדרך תמיד אותה דרך. לא חשוב איזה מספר חסר.'],
+ e:['כמה הם {25%} מתוך 60?',...solve(25,'x',60).L],
+ c:{q:'{10%} מהספרים בספרייה הם 9 ספרים. כמה ספרים יש בספרייה? מלאו את הטבלה ומצאו את {x}.',p:[...cells(10,9,'x','ספרים'),X(90)],h:'9 הוא החלק. השלם חסר. הפרופורציה: {[10/100] = [9/x]}',s:solve(10,9,'x').L.join('<br>')}},
+{t:'הנחה והתייקרות בטבלה',d:'חולצה עלתה 80 ש״ח. בטבלה כותבים את האחוז ש<b>משלמים</b>.',
+ play(b){let k=0,p=20;const s1=block(b,'say'),t=block(b),s=block(b,'say'),up=()=>{const q=k?100+p:100-p;s1.innerHTML=M(`<p>${k?'התייקרות':'הנחה'} של {${p}%}. משלמים {100% ${k?'+':'−'} ${p}% = ${q}%}</p>`);t.innerHTML=tab(q,'x',80,'בשקלים',NEW);s.innerHTML=solve(q,'x',80).L.map(x=>`<p>${M(x)}</p>`).join('')+M(`<p>המחיר החדש: <b>${n2(80*q/100)} ש״ח</b></p>`)};choose(b,'מה קרה למחיר?',['הנחה','התייקרות'],0,i=>{k=i;up()});slider(b,'בכמה אחוזים?',5,50,5,p,'%',v=>{p=v;up()});up()},
+ r:['הנחה של {20%}: בטבלה כותבים {80%}.','התייקרות של {10%}: בטבלה כותבים {110%}.','המחיר המקורי הוא תמיד {100%}.'],
+ e:['ספר עלה 60 ש״ח והתייקר ב־{10%}. מה המחיר החדש?','{100% + 10% = 110%}',tab(110,'x',60,'בשקלים',NEW),...solve(110,'x',60).L,'המחיר החדש: 66 ש״ח.'],
+ c:{q:'כובע עלה 50 ש״ח. יש הנחה של {20%}. מלאו את הטבלה ומצאו את המחיר החדש.',p:[...cells(80,'x',50,'בשקלים',NEW),X(40)],h:'משלמים {100% − 20% = 80%}. את {80%} כותבים בשורה של המחיר החדש.',s:solve(80,'x',50).L.join('<br>')}},
+{t:'בכמה אחוזים השתנה המחיר?',d:'המחיר המקורי היה 50 ש״ח. הזיזו את הסמן למחיר החדש. הפעם חסר האחוז.',
+ play(b){const t=block(b),s=block(b,'say'),up=v=>{const q=v*2,d=Math.abs(q-100);t.innerHTML=tab('x',v,50,'בשקלים',NEW);s.innerHTML=solve('x',v,50).L.map(x=>`<p>${M(x)}</p>`).join('')+M(d?`<p>המחיר החדש הוא {${q}%} מהמחיר המקורי.</p><p>${q>100?`{${q}% − 100% = ${d}%}`:`{100% − ${q}% = ${d}%}`}. המחיר <b>${q>100?'עלה':'ירד'} ב־{${d}%}</b>.</p>`:'<p>{x} הוא 100, לכן המחיר לא השתנה.</p>')};slider(b,'המחיר החדש',25,75,5,60,' ₪',up);up(60)},
+ r:['כותבים {x} באחוז של המחיר החדש.','אם {x} גדול מ־100, המחיר עלה.','אם {x} קטן מ־100, המחיר ירד.','ההפרש מ־100 הוא אחוז השינוי.'],
+ e:['כרטיס עלה 40 ש״ח. עכשיו הוא עולה 30 ש״ח.',tab('x',30,40,'בשקלים',NEW),...solve('x',30,40).L,'{100% − 75% = 25%}. המחיר ירד ב־{25%}.'],
+ c:{q:'מחיר משחק עלה מ־100 ש״ח ל־130 ש״ח.',p:[...cells('x',130,100,'בשקלים',NEW),X(130),P('בכמה אחוזים עלה המחיר?',30)],h:'המחיר החדש הוא 130 והמקורי הוא 100. אחרי שמוצאים את {x}, מחסרים 100.',s:solve('x',130,100).L.join('<br>')+'<br>{130% − 100% = 30%}'}}];
+
+// כל שאלות התרגול נפתרות בטבלה ובפרופורציה
+const TT='מוצאים את החלק החסר';
+const Q=(k,q,p,a,W,u,{lab,given,more=[],h,end=[]}={})=>{const S=solve(p,a,W);return{k,t:TT,q,f:given?tab(p,a,W,u,lab):'',p:[...(given?[]:cells(p,a,W,u,lab)),X(S.x),...more],h:h||`כתבו פרופורציה לפי הטבלה: ${S.L[0]}`,s:[...(given?[]:[tab(p,a,W,u,lab)]),...S.L,...end]}};
+const GEN=[
+()=>{const p=pickOf([10,20,25,50]),W=pickOf([40,60,80,120,200]);return Q(3,`באולם ${W} כיסאות. {${p}%} מהם אדומים. כמה כיסאות אדומים יש? כתבו פרופורציה במחברת ומצאו את {x}.`,p,'x',W,'כיסאות',{given:1})},
+()=>{const p=pickOf([10,20,25,50]),W=pickOf([40,60,80,120]);return Q(3,`{${p}%} מהתלמידים בשכבה לומדים גיטרה. הם ${p*W/100} תלמידים. כמה תלמידים בשכבה? כתבו פרופורציה במחברת ומצאו את {x}.`,p,p*W/100,'x','תלמידים',{given:1})},
+()=>{const p=pickOf([20,30,40,60]),W=pickOf([50,200,300,400]);return Q(2,`בבית ספר ${W} תלמידים. {${p}%} מהם מגיעים בהסעה. כמה תלמידים מגיעים בהסעה?`,p,'x',W,'תלמידים',{h:`השלם הוא ${W}. לא יודעים את החלק, לכן שם כותבים {x}.`})},
+()=>{const W=pickOf([20,25,40,50]),a=W*pickOf([20,40,60,80])/100;return Q(2,`בכיתה ${W} תלמידים. ${a} מהם אוהבים פיצה. איזה אחוז מהכיתה אוהב פיצה?`,'x',a,W,'תלמידים',{h:`השלם הוא ${W}, והחלק הוא ${a}. לא יודעים את האחוז, לכן שם כותבים {x}.`})},
+()=>{const p=pickOf([10,20,25,30]),W=pickOf([60,80,120,200]),a=p*W/100;return Q(2,`בהגרלה {${p}%} מהכרטיסים זוכים. יש ${a} כרטיסים זוכים. כמה כרטיסים יש בהגרלה?`,p,a,'x','כרטיסים',{h:`${a} הוא החלק. לא יודעים את השלם, לכן שם כותבים {x}.`})},
+()=>{const[a,c]=pickOf([[1,4],[3,4],[1,5],[3,5],[4,5],[7,10],[3,20],[7,20]]);return Q(3,`כתבו את השבר {[${a}/${c}]} באחוזים.`,'x',a,c,'מספר',{h:`המונה ${a} הוא החלק, והמכנה ${c} הוא השלם. {x} הוא האחוז.`})},
+()=>{const p=pickOf([10,20,25,30,40]),W=pickOf([80,100,120,200]),q=100-p;return Q(4,`נעליים עלו ${W} ש״ח. הן נמכרות בהנחה של {${p}%}. מה המחיר החדש?`,q,'x',W,'בשקלים',{lab:NEW,h:`בהנחה משלמים פחות: {100% − ${p}% = ${q}%}. את זה כותבים בטבלה.`,end:[`המחיר החדש: ${q*W/100} ש״ח.`]})},
+()=>{const p=pickOf([5,10,20,30]),W=pickOf([40,60,100,200]),q=100+p;return Q(4,`כרטיס להופעה עלה ${W} ש״ח. המחיר התייקר ב־{${p}%}. מה המחיר החדש?`,q,'x',W,'בשקלים',{lab:NEW,h:`בהתייקרות משלמים יותר: {100% + ${p}% = ${q}%}. את זה כותבים בטבלה.`,end:[`המחיר החדש: ${q*W/100} ש״ח.`]})},
+()=>{const W=pickOf([40,50,80,200]),p=pickOf([10,20,50]),up=rnd(0,1),q=up?100+p:100-p,v=W*q/100;return Q(5,`מחיר כדור היה ${W} ש״ח. עכשיו המחיר הוא ${v} ש״ח. בכמה אחוזים השתנה המחיר?`,'x',v,W,'בשקלים',{lab:NEW,more:[P('בכמה אחוזים השתנה המחיר?',p),Ch('מה קרה למחיר?',['עלה','ירד'],up?0:1)],h:`המחיר המקורי, ${W}, הוא {100%}. אחרי שמוצאים את {x}, בודקים כמה הוא רחוק מ־100.`,end:[up?`{${q}% − 100% = ${p}%}. המחיר עלה.`:`{100% − ${q}% = ${p}%}. המחיר ירד.`]})},
+()=>{const[a,b]=pickOf([[3,2],[1,4],[4,1],[1,3],[3,1],[2,3],[1,1]]),w=a===1?'בת אחת':a+' בנות',m=b===1?'בן אחד':b+' בנים';return Q(2,`בחוג, על כל ${w} יש ${m}. איזה אחוז מהחוג הן הבנות?`,'x',a,a+b,'ילדים',{h:`בקבוצה אחת יש {${a} + ${b} = ${a+b}} ילדים. זה השלם. הבנות הן החלק.`})},
+()=>{const[p,b,B]=pickOf([[50,15,25],[60,16,20],[40,10,20],[65,14,20],[70,12,20],[55,10,25]]),q=b*100/B;return Q(3,`בכיתה ח1 {${p}%} מהתלמידים עוסקים בספורט. בכיתה ח2 יש ${B} תלמידים, ו־${b} מהם עוסקים בספורט. מלאו טבלה לכיתה ח2.`,'x',b,B,'תלמידים',{more:[Ch('באיזו כיתה אחוז הספורטאים גדול יותר?',['ח1','ח2'],p>q?0:1)],h:`בכיתה ח2 השלם הוא ${B} והחלק הוא ${b}. מצאו את האחוז, ואז השוו ל־{${p}%}.`,end:[`ח1: {${p}%}. ח2: {${q}%}. האחוז גדול יותר בכיתה ${p>q?'ח1':'ח2'}.`]})}
+];
+topic(LEARN,GEN);
+}
+</script>
+<script src="../notes.js?v=1"></script>
+</body>
+</html>
