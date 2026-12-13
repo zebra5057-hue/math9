@@ -318,6 +318,14 @@ header.bar{background:rgba(244,248,252,.96)}
 .hero h1{font-size:clamp(2.1rem,5vw,3.6rem)}
 .station h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
 @media (max-width:700px){.bar-in{gap:14px}}
+/* teacher view */
+.tq{break-inside:avoid}
+.tq ol{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.tq li{border:1.5px solid var(--line);border-radius:10px;padding:5px 12px}
+.tq li.right{border-color:var(--land);background:var(--land-bg);font-weight:600}
+#t-list h2{font-size:1.6rem;margin:34px 0 14px}
+#t-list .rv{margin-bottom:16px}
+@media print{header.bar,#teacher .row,#teacher .tnote{display:none}body{background:#fff;font-size:15px}}
 </style>
 </head>
 <body>
@@ -363,6 +371,13 @@ header.bar{background:rgba(244,248,252,.96)}
     <div class="row"><button class="btn solid" id="r-again" type="button">לנסות שוב את אותן שאלות</button><button class="btn" id="r-new" type="button">מבחן חדש עם שאלות אחרות</button><a class="btn" href="practice.html">חזרה לתרגול</a></div>
     <h2 id="r-title" style="font-size:2rem;margin-top:34px"></h2>
     <div class="review" id="r-list"></div>
+  </section>
+
+  <section id="teacher" class="hidden">
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem)">מבחן תרגול: תצוגת מורה</h1>
+    <p class="tnote">כל 50 השאלות עם התשובות. המספרים נבחרים באקראי, ולכן כל תלמיד מקבל מספרים אחרים באותם סוגי שאלות.</p>
+    <div class="row"><button class="btn solid" id="t-new" type="button">דוגמה אחרת</button><button class="btn" id="t-ans" type="button">הסתרת התשובות</button><button class="btn" id="t-print" type="button">הדפסה</button><button class="btn" id="t-exit" type="button">תצוגת תלמיד</button></div>
+    <div class="review" id="t-list"></div>
   </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
@@ -716,7 +731,7 @@ function makeQuiz(seed){
 
 /* ---- UI ---- */
 let quiz=[],ans=[],cur=0,seed=0;
-const show=id=>{['start','run','done'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'instant'});};
+const show=id=>{['start','run','done','teacher'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'instant'});};
 function qGraph(svg,I,band,ex,showEx){
   const span=Math.max(3.4,...I.roots.map(r=>Math.abs(r-I.P)+1.6));
   let xmin=Math.floor(Math.min(I.P-span,-1)),xmax=Math.ceil(Math.max(I.P+span,1));
@@ -771,6 +786,26 @@ function finish(force){
   $$('#r-list svg').forEach(svg=>{const q=quiz[+svg.dataset.i];qGraph(svg,q.I,q.ex?null:q.band||{set:[],cls:''},q.ex,true);});
   show('done');
 }
+/* teacher view: opened only by quiz.html#teacher, no link from the student pages */
+let tSeed=0,tAns=true;
+function teacher(){
+  const Q=makeQuiz(tSeed);
+  $('#t-ans').textContent=tAns?'הסתרת התשובות':'הצגת התשובות';
+  $('#t-list').innerHTML=Q.map((q,i)=>`${i===0||Q[i-1].stage!==q.stage?`<h2>${STAGES[q.stage]}</h2>`:''}<div class="rv tq"${tAns||q.graph?'':' style="display:block"'}><div><h3>שאלה ${i+1}: ${q.text}</h3>${q.fx?`<div>${q.fx}</div>`:''}
+    <ol>${q.options.map((o,j)=>`<li class="${tAns&&j===q.correct?'right':''}">${j+1}. ${o}${tAns&&j===q.correct?' ✓':''}</li>`).join('')}</ol>
+    ${tAns?`<div class="ex">${q.explain.join('<br>')}</div>`:''}</div>
+    ${tAns||q.graph?`<div class="gbox"><svg class="plot" data-i="${i}" role="img" aria-label="גרף הפונקציה של שאלה ${i+1}"></svg></div>`:''}</div>`).join('');
+  $$('#t-list svg.plot').forEach(svg=>{const q=Q[+svg.dataset.i];if(tAns)qGraph(svg,q.I,q.ex?null:q.band||{set:[],cls:''},q.ex,true);else qGraph(svg,q.I,null,q.ex);});
+}
+function route(){
+  if(location.hash==='#teacher'){tSeed=(Math.random()*1e9)|0;teacher();show('teacher');}
+  else if(!$('#teacher').classList.contains('hidden'))show('start');
+}
+$('#t-new').addEventListener('click',()=>{tSeed=(Math.random()*1e9)|0;teacher();});
+$('#t-ans').addEventListener('click',()=>{tAns=!tAns;teacher();});
+$('#t-print').addEventListener('click',()=>window.print());
+$('#t-exit').addEventListener('click',()=>{location.hash='';});
+window.addEventListener('hashchange',route);
 $('#btn-start').addEventListener('click',()=>start(true));
 $('#q-prev').addEventListener('click',()=>{if(cur>0){cur--;render();}});
 $('#q-next').addEventListener('click',e=>{
@@ -786,6 +821,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'&&cur<quiz.length-1){cur++;render();}
   else if(e.key==='ArrowRight'&&cur>0){cur--;render();}
 });
+route();
 window.__quiz={get quiz(){return quiz;},get ans(){return ans;},makeQuiz,analyze};
 })();
 
