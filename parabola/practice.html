@@ -289,6 +289,10 @@ header.bar{background:rgba(244,248,252,.96)}
             <button class="btn" data-level="medium" aria-pressed="false" type="button">בינוני</button>
           </div>
         </div>
+        <div class="row" role="group" aria-label="נושא" style="margin-top:12px">
+          <button class="btn" data-topic="all" aria-pressed="true" type="button">כל הנושאים</button>
+          <button class="btn" data-topic="zeros" aria-pressed="false" type="button">רק נקודות אפס</button>
+        </div>
         <div class="qfx" id="q-fx"></div>
         <div class="qtext" id="q-text"></div>
         <div class="fbplot" id="q-graph" style="max-width:420px;margin:0 auto 22px" hidden><svg class="plot" role="img" aria-label="גרף הפונקציה שבשאלה"></svg></div>
@@ -523,6 +527,18 @@ function drawEx(P,ex){
   for(const [x,y] of ex.pts)P.dot(x,y,7.5,'#C9480A');
 }
 const T={
+  zeros(n,hard){
+    const a=pick(hard?[1,-1,2,-2,3,-3]:[1,-1,1,-1,2,-2]),s=Math.sign(a),d=ri(1,Math.abs(a)>1?3:4);
+    const p=n===1?pick([-5,-4,-3,-2,-1,1,2,3,4,5]):ri(-5,5),k=n===2?-a*d*d:n===1?0:s*ri(1,9),I=INFO(a,p,k);
+    const one=u=>K(`x=${tnum(u)}`),two=(u,v)=>`${one(u)} ו־${one(v)}`,none='אין נקודות אפס';
+    const c=n===2?two(p-d,p+d):n===1?one(p):none,m=Math.abs(p);
+    const o=mk(c,n===2?[two(-p-d,-p+d),one(p),none,two(p-d-1,p+d+1)]:n===1?[one(-p),two(-m,m),none]:[two(p-d,p+d),one(p),two(-p-d,-p+d),two(p-d-1,p+d+1)]);
+    const sq=K(`${p===0?'x':shift(p)}^2=${tnum(-k/a)}`),eq=K(`${vertexTeX(a,p,k)}=0`),sh=p===0?'x':`x${p>0?'-':'+'}${m}`;
+    return {text:'מהן נקודות האפס של הפונקציה?',fx:FXK(a,p,k),...o,I,ex:{pts:n===2?[[p-d,0],[p+d,0]]:n===1?[[p,0]]:[]},
+      hint:`בנקודת אפס ${K('f(x)=0')}. אפשר גם לבדוק קודם איפה הקודקוד: מעל ציר ${K('x')}, עליו או מתחתיו?`,
+      explain:n===2?[`פותרים ${eq}.`,`מבודדים את הריבוע: ${sq}, ולכן ${K(`${sh}=${d}`)} או ${K(`${sh}=-${d}`)}.`,`שתי נקודות אפס: ${c}.`]
+        :n===1?[`פותרים ${eq}, ולכן ${K(`${sh}=0`)}.`,`הקודקוד ${VX(p,0)} נמצא על ציר ${K('x')}, לכן יש נקודת אפס אחת: ${c}.`]
+        :[`הפרבולה ${SH(a)} והקודקוד ${VX(p,k)} נמצא ${a>0?'מעל':'מתחת ל'}${a>0?' ':''}ציר ${K('x')}.`,'לכן הגרף לא חותך את הציר, ואין נקודות אפס.']};},
   lineCount(graph,hard){
     const n=pick([0,1,2,2]),a=graph||!hard?pick([1,-1]):pick([1,-1,2,-2]),s=Math.sign(a);let p,k,y;
     do{p=pick([-4,-3,-2,-1,1,2,3,4]);k=pick([-5,-4,-3,-2,-1,1,2,3,4,5]);y=n===1?k:n===2?k+s*ri(1,4):k-s*ri(1,3);}while(y===0);
@@ -555,9 +571,11 @@ const T={
     return {text:'איזו נקודה נמצאת על גרף הפונקציה?',fx:FXK(a,p,k),...o,I,ex:{pts:[[x,y]]},hint:`מציבים בנוסחה את ה־${K('x')} של הנקודה, ובודקים אם מתקבל ה־${K('y')} שלה.`,
       explain:[`מציבים ${K(`x=${x}`)}: ${K(`f(${x})=${lead(a)}(${x}${p>0?'-':'+'}${Math.abs(p)})^2${k>0?'+':'-'}${Math.abs(k)}=${y}`)}.`,`לכן ${VX(x,y)} על הגרף. בשאר הנקודות ההצבה לא נותנת את ה־${K('y')} של הנקודה.`]};},
 };
+  let topic='all',deck=[];
+  const zeroKind=()=>{if(!deck.length)deck=shuf([2,2,2,2,1,1,1,0,0,0]);return deck.pop();};
   function extraQuestion(){
-    const hard=level==='medium',t=pick(['lineCountG','lineCount','lineWhich','symPoint','onGraph',...(hard?['linePoints']:[])]);
-    const x=t==='lineCountG'?T.lineCount(true):t==='lineCount'?T.lineCount(false,hard):T[t](hard);
+    const hard=level==='medium',t=topic==='zeros'?'zeros':pick(['zeros','zeros','lineCountG','lineCount','lineWhich','symPoint','onGraph',...(hard?['linePoints']:[])]);
+    const x=t==='zeros'?T.zeros(zeroKind(),hard):t==='lineCountG'?T.lineCount(true):t==='lineCount'?T.lineCount(false,hard):T[t](hard);
     return {...x,type:t,info:x.I,opts:x.options.map((html,i)=>({html,ok:i===x.correct}))};
   }
   function makeFunction(){
@@ -572,7 +590,7 @@ const T={
   }
   const key=set=>JSON.stringify(set.map(([l,h])=>[l===-INF?'-':Math.round(l*1000),h===INF?'+':Math.round(h*1000)]));
   function newQuestion(){
-    if(Math.random()<.5){q=extraQuestion();answered=false;count++;render();return;}
+    if(topic==='zeros'||Math.random()<.55){q=extraQuestion();answered=false;count++;render();return;}
     const F=makeFunction(),info=F.info,mir=analyze(F.a,-F.b,F.c);
     const type=pick(['pos','neg','inc','dec']);
     let correct,text,cands=[],bandCls;
@@ -653,6 +671,7 @@ const T={
   $('#q-next').addEventListener('click',newQuestion);
   $('#q-hint-btn').addEventListener('click',()=>$('#q-hint').classList.toggle('show'));
   $$('[data-level]').forEach(bt=>bt.addEventListener('click',()=>{level=bt.dataset.level;$$('[data-level]').forEach(x=>x.setAttribute('aria-pressed',x===bt));newQuestion();}));
+  $$('[data-topic]').forEach(bt=>bt.addEventListener('click',()=>{topic=bt.dataset.topic;deck=[];$$('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',x===bt));newQuestion();}));
   $('#sc-reset').addEventListener('click',()=>{right=0;streak=0;hist=[];count=0;$('#cheer').classList.remove('show');updScore();newQuestion();});
   document.addEventListener('keydown',e=>{
     const r=$('#practice').getBoundingClientRect();

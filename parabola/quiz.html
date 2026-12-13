@@ -628,12 +628,18 @@ const T={
     const o=mk(names[n],names.filter((_,i)=>i!==n).concat(['שלוש פעמים']));
     return {text:'כמה פעמים הגרף חותך את ציר x?',fx:FXK(a,p,k),...o,I,
       explain:[`הפרבולה ${SH(a)} והקודקוד ${VX(p,k)} ${k===0?'נמצא על ציר x':k>0?'מעל ציר x':'מתחת לציר x'}.`,`לכן: ${names[n]}.`]};},
-  rootsQ(){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),[r1,r2]=I.roots;
-    const rs=(u,v)=>`${K(`x=${tnum(u)}`)} ו־${K(`x=${tnum(v)}`)}`;
-    const o=mk(rs(r1,r2),[rs(-r2,-r1),rs(p,k),rs(r1-1,r2+1),'אין נקודות חיתוך']);
-    const q=-k/a,d=Math.sqrt(q);
-    return {text:'באילו נקודות הגרף חותך את ציר x?',fx:FXK(a,p,k),...o,I,
-      explain:[`פותרים ${K(vertexTeX(a,p,k)+'=0')}: ${K(`${p===0?'x^2':shift(p)+'^2'}=${tnum(q)}`)}, ולכן ${K(`x-(${tnum(p)})=\\pm${tnum(d)}`)}.`,`מקבלים ${rs(r1,r2)}.`]};},
+  zeros(n,hard){
+    const a=pick(hard?[1,-1,2,-2,3,-3]:[1,-1,1,-1,2,-2]),s=Math.sign(a),d=ri(1,Math.abs(a)>1?3:4);
+    const p=n===1?pick([-5,-4,-3,-2,-1,1,2,3,4,5]):ri(-5,5),k=n===2?-a*d*d:n===1?0:s*ri(1,9),I=INFO(a,p,k);
+    const one=u=>K(`x=${tnum(u)}`),two=(u,v)=>`${one(u)} ו־${one(v)}`,none='אין נקודות אפס';
+    const c=n===2?two(p-d,p+d):n===1?one(p):none,m=Math.abs(p);
+    const o=mk(c,n===2?[two(-p-d,-p+d),one(p),none,two(p-d-1,p+d+1)]:n===1?[one(-p),two(-m,m),none]:[two(p-d,p+d),one(p),two(-p-d,-p+d),two(p-d-1,p+d+1)]);
+    const sq=K(`${p===0?'x':shift(p)}^2=${tnum(-k/a)}`),eq=K(`${vertexTeX(a,p,k)}=0`),sh=p===0?'x':`x${p>0?'-':'+'}${m}`;
+    return {text:'מהן נקודות האפס של הפונקציה?',fx:FXK(a,p,k),...o,I,ex:{pts:n===2?[[p-d,0],[p+d,0]]:n===1?[[p,0]]:[]},
+      hint:`בנקודת אפס ${K('f(x)=0')}. אפשר גם לבדוק קודם איפה הקודקוד: מעל ציר ${K('x')}, עליו או מתחתיו?`,
+      explain:n===2?[`פותרים ${eq}.`,`מבודדים את הריבוע: ${sq}, ולכן ${K(`${sh}=${d}`)} או ${K(`${sh}=-${d}`)}.`,`שתי נקודות אפס: ${c}.`]
+        :n===1?[`פותרים ${eq}, ולכן ${K(`${sh}=0`)}.`,`הקודקוד ${VX(p,0)} נמצא על ציר ${K('x')}, לכן יש נקודת אפס אחת: ${c}.`]
+        :[`הפרבולה ${SH(a)} והקודקוד ${VX(p,k)} נמצא ${a>0?'מעל':'מתחת ל'}${a>0?' ':''}ציר ${K('x')}.`,'לכן הגרף לא חותך את הציר, ואין נקודות אפס.']};},
   sign(){const [a,p,k]=twoRoot(2),I=INFO(a,p,k),t=pick(['pos','neg']),o2=t==='pos'?'neg':'pos',M=INFO(a,-p,k);
     const o=mk(fmtSet(I[t]),[fmtSet(I[o2]),fmtSet(M[t]),fmtSet([[-INF,I.roots[0]]]),fmtSet([[I.roots[1],INF]]),fmtSet(M[o2])]);
     return {text:`באיזה תחום הפונקציה ${word(t)}?`,fx:FXK(a,p,k),...o,I,band:{set:I[t],cls:t==='pos'?'b-pos':'b-neg'},
@@ -695,7 +701,7 @@ const T={
 const PLAN=[
   ...Array(3).fill(['shapeVertex',0]),...Array(3).fill(['vertexTrap',0]),...Array(2).fill(['vertexZero',0]),...Array(2).fill(['graphVertex',0]),
   ...Array(4).fill(['mono',1]),...Array(3).fill(['monoGraph',1]),...Array(3).fill(['count',1]),
-  ...Array(3).fill(['rootsQ',2]),...Array(4).fill(['sign',2]),...Array(3).fill(['signGraph',2]),
+  ['zeros',2,2],['zeros',2,1],['zeros',2,0],...Array(4).fill(['sign',2]),...Array(3).fill(['signGraph',2]),
   ...Array(3).fill(['special',3]),...Array(3).fill(['graphFormula',3]),...Array(4).fill(['statement',3]),
   ['lineCount',4,true],['lineCount',4,true],['lineCount',4],['lineCount',4],['lineWhich',4],['lineWhich',4],['linePoints',4],['symPoint',4],['symPoint',4],['onGraph',4]];
 const STAGES=['קוראים את הנוסחה','עולה או יורדת','חיובית או שלילית','מקרים מיוחדים וגרפים','פרבולה וישר, ונקודות על הגרף'];
